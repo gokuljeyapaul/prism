@@ -33,9 +33,158 @@ function node(tag, text, cls) {
   if (cls) item.className = cls;
   return item;
 }
-let current, stage;
+let current, stage, custom, snapshot, operation;
+const provider = el("provider");
+const providers = window.PRISMProviders;
+for (const [id, adapter] of providers)
+  provider.add(new Option("Live · " + adapter.label, id));
+function specOf(episode) {
+  const { world, variant, seed, difficulty, skin, split } = episode;
+  return episode.spec || { world, variant, seed, difficulty, skin, split };
+}
+function busy(controller) {
+  operation = controller;
+  el("cancel").hidden = !controller;
+  el("generate").disabled = !!controller;
+  el("compare").disabled = !!controller || !!snapshot;
+}
+function stopOperation() {
+  operation?.abort();
+  busy(null);
+  el("status").textContent = "";
+  el("generation").textContent = "";
+}
+el("cancel").onclick = () => {
+  stopOperation();
+  el("status").textContent = "Cancelled.";
+};
+el("builder").onsubmit = async (event) => {
+  event.preventDefault();
+  const spec = Research.build(current.world);
+  show(stage);
+  const controller = new AbortController();
+  busy(controller);
+  el("generation").textContent =
+    "Generating in Pyodide… First use downloads the Python runtime.";
+  try {
+    const episode = await PRISMRuntime.generate(spec, controller.signal);
+    if (controller.signal.aborted) return;
+    custom = episode;
+    const select = el("scenario");
+    select.querySelector('[value="custom"]')?.remove();
+    select.add(
+      new Option("Custom · " + spec.difficulty + " · " + spec.seed, "custom"),
+    );
+    select.value = "custom";
+    changeCase();
+    el("generation").textContent =
+      "Custom case loaded. Run the current stage below.";
+  } catch (e) {
+    if (controller.signal.aborted) return;
+    busy(null);
+    el("generation").textContent = "Case unchanged. " + e.message;
+  }
+};
+function describeProvider() {
+  const id = provider.value;
+  const live = providers.has(id);
+  el("compare").textContent = live
+    ? "Run live"
+    : id === "engine"
+      ? "Run engine"
+      : "Play responses";
+  el("providerHelp").hidden = id === "replay";
+  el("providerHelp").textContent = live
+    ? "WebGPU · Downloads model files on first run. Three independent calls on your device. If unavailable, " +
+      (current === custom
+        ? "the engine runs alone."
+        : "the matching recording plays instead.")
+    : "Pyodide · Computes a new decision locally without calling an LLM. The first run downloads Python.";
+  el("source").textContent = live
+    ? "Live selected"
+    : id === "engine"
+      ? "Engine selected"
+      : "Recorded inference";
+  el("model").textContent = live
+    ? providers.get(id).label
+    : id === "engine"
+      ? "Python in browser"
+      : model +
+        " · " +
+        (current.split === "supplement"
+          ? "HackOrbit supplement"
+          : "Published trial");
+}
+function recorded() {
+  return { ...current.stages[stage], source: "Replay · " + model };
+}
+async function compareStage() {
+  const id = provider.value;
+  if (id === "replay") {
+    play(recorded());
+    return;
+  }
+  const controller = new AbortController();
+  const { signal } = controller;
+  busy(controller);
+  const spec = specOf(current);
+  const progress = (text) => {
+    if (!signal.aborted) el("status").textContent = text;
+  };
+  const adapter = providers.get(id);
+  try {
+    let result;
+    try {
+      const data = await PRISMRuntime.evaluate(
+        spec,
+        stage,
+        adapter,
+        progress,
+        signal,
+      );
+      result = {
+        ...data,
+        source: adapter ? "Live · " + id : "Engine alone · Pyodide",
+      };
+      progress("");
+    } catch (e) {
+      if (signal.aborted) return;
+      if (!adapter) throw e;
+      if (current !== custom) {
+        result = recorded();
+        progress(
+          "Live unavailable. " +
+            e.message +
+            " Showing the matching saved replay.",
+        );
+      } else {
+        const data = await PRISMRuntime.evaluate(
+          spec,
+          stage,
+          null,
+          progress,
+          signal,
+        );
+        result = { ...data, source: "Engine alone · Pyodide" };
+        progress(
+          "Live unavailable. " +
+            e.message +
+            " No custom replay exists. Showing the engine alone.",
+        );
+      }
+    }
+    if (!signal.aborted) play(result);
+  } catch (e) {
+    progress(e.message);
+  } finally {
+    if (!signal.aborted) busy(null);
+  }
+}
+
 el("model").textContent = model;
 function chooseWorld(world) {
+  Research.configure(world);
+  custom = null;
   for (const b of el("worlds").children)
     b.setAttribute("aria-pressed", b.dataset.key === world);
   el("scenario").replaceChildren();
@@ -69,7 +218,13 @@ function chooseVariant(key, step = 0) {
   changeCase(step);
 }
 function changeCase(step = 0) {
-  current = episodes[Number(el("scenario").value)];
+  current =
+    el("scenario").value === "custom"
+      ? custom
+      : episodes[Number(el("scenario").value)];
+  provider.options[0].disabled = current === custom;
+  if (current === custom && provider.value === "replay")
+    provider.value = "engine";
   el("category").textContent =
     "HackOrbit  /  " +
     String(worlds.indexOf(current.world) + 1).padStart(2, "0") +
@@ -82,6 +237,8 @@ function changeCase(step = 0) {
   show(Math.min(step, current.stages.length - 1));
 }
 function show(i) {
+  stopOperation();
+  snapshot = null;
   stage = i;
   const steps = current.stages;
   el("answers").hidden = true;
@@ -94,12 +251,7 @@ function show(i) {
   document.body.dataset.world = current.world;
   el("simulation").replaceChildren();
   PRISMLabs.mount(el("simulation"), current, i, chooseVariant);
-  el("model").textContent =
-    model +
-    "  ·  " +
-    (current.split === "supplement"
-      ? "HackOrbit supplement"
-      : "Published trial");
+  describeProvider();
   el("compare").disabled = false;
   el("next").disabled = stage === steps.length - 1;
   el("stage").textContent = "Stage " + (i + 1) + " of " + steps.length;
@@ -153,11 +305,19 @@ function answerCard(title, answer) {
   card.append(fields, node("p", answer.reason || ""));
   return card;
 }
-function play() {
-  const snapshot = current.stages[stage];
+function play(result) {
+  snapshot = result;
+  const [kind, ...details] = result.source.split(" · ");
+  el("source").textContent = kind;
+  el("model").textContent = details.join(" · ");
+  const measured = !!snapshot.results.direct;
+  el("prompted").parentElement.hidden = !measured;
+
   const card = (m) => answerCard(names[m], snapshot.results[m].answer);
-  el("pair").replaceChildren(card("direct"), card("prism"));
-  el("prompted").replaceChildren(card("prompted"));
+  el("pair").replaceChildren(
+    ...(measured ? [card("direct"), card("prism")] : [card("reference")]),
+  );
+  if (measured) el("prompted").replaceChildren(card("prompted"));
   const changes = Object.keys(snapshot.drift);
   el("diff").textContent = changes.length
     ? "Model differs from engine on " +
@@ -179,14 +339,15 @@ function play() {
   el("decisions").scrollIntoView({ block: "nearest" });
 }
 function judge() {
-  if (el("answers").hidden) return;
-  const snapshot = current.stages[stage];
+  if (el("answers").hidden || el("judge").disabled) return;
+  Research.log(specOf(current), stage, snapshot.source, snapshot);
   const box = el("verdict");
   box.replaceChildren(
     answerCard("Independent judge · one valid answer", snapshot.gold),
   );
   for (const [key, name] of Object.entries(names)) {
     const result = snapshot.results[key];
+    if (!result) continue;
     const line = node("p");
     line.append(
       node(
@@ -252,20 +413,26 @@ for (const key of worlds) {
   button.onclick = () => chooseWorld(key);
   el("worlds").append(button);
 }
-for (const tab of ["lab", "scores"]) {
+const tabs = ["lab", "research", "scores"];
+for (const tab of tabs) {
   el(tab + "Tab").onclick = () => {
-    for (const key of ["lab", "scores"]) {
-      el(key).hidden = tab !== key;
+    for (const key of tabs)
       el(key + "Tab").setAttribute("aria-pressed", tab === key);
+    el("research").hidden = tab !== "research";
+    el("lab").hidden = tab === "scores";
+    el("scores").hidden = tab !== "scores";
+    if (tab === "scores") {
+      if (operation) stopOperation();
+      score();
     }
-    if (tab === "scores") score();
   };
 }
+provider.onchange = () => show(stage);
 el("split").onchange = score;
 el("scenario").onchange = () => changeCase();
 el("previous").onclick = () => show(stage - 1);
 el("reset").onclick = () => show(0);
 el("next").onclick = () => show(stage + 1);
-el("compare").onclick = play;
+el("compare").onclick = compareStage;
 el("judge").onclick = judge;
 chooseWorld(worlds[0]);

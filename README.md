@@ -2,17 +2,55 @@
 
 PRISM runs staged decision experiments with fictional evidence. Compare a direct language model, a prompted comparator and the same model with explicit evidence checks. Inspect the tool recommendation separately from what the model actually chose.
 
-## Hackathon replay
+## [Open PRISM on GitHub Pages](https://gokuljeyapaul.github.io/prism/)
 
-The static viewer in [docs](docs) runs from a local HTTP server, with no Python dependencies beyond the standard library. It plays measured responses from the stronger model and lets judges change worlds, inspect evidence, step through cases and reveal independently scored results.
+**Simulations** and **Research Lab** share one stage, evidence stream, inference selector and independent evaluator. Start with Replay for immediate results. Select Live to download a model on the current device. Under Research Lab, change a seed, difficulty or parameter and select Generate case. For example, set East P2 to 6000 and corrected West P2 to 18000 under Water, choose medium and inspect the company total at stage 3. Preview controls inside the graphics leave model inputs unchanged.
+
+| Selection | Execution | If unavailable |
+|---|---|---|
+| Replay · Qwen 1.5B | Exact saved comparison for the selected case and stage | Disabled on custom cases |
+| Engine alone | Python core and judge via Pyodide 0.27.7 | Retry after checking the network |
+| Live · SmolLM2 360M or Qwen2.5 0.5B | WebLLM 0.2.89 runs Direct, Prompted and PRISM separately on the same browser GPU | Matching recording for published cases, engine alone for custom cases if Pyodide is available |
+
+The result badge and session export identify what actually ran. Three complete responses are required for a live comparison. Malformed model JSON is scored as a failure. A transport or initialization failure discards the batch and labels the fallback. Reveal verdict records each result for this tab in Research Lab. Export JSON before reloading. Benchmarks shows only the original evaluated datasets. Live browser trials use different weights and runtime from the archived 1.5B trial. No live scores are pooled with the archive.
+
+Use a recent WebGPU-capable browser on HTTPS or localhost with sufficient free graphics memory. The first live run retrieves runtime assets from jsDelivr, model libraries from GitHub and approximately 204 MB or 278 MB of weights from Hugging Face and its CDN. Browser caching and speed vary. Three calls can be slow. Cancel stops the active worker. Both included providers run locally without inference APIs or credentials. The site includes fictional outcomes for replay, so it is suitable for a demonstration and cannot enforce blind testing or real access control.
+
+To run the same frontend locally with Python's standard library, use
 
 ```bash
 python3 -m http.server 7862 --bind 127.0.0.1 --directory docs
 ```
 
-Open http://127.0.0.1:7862. For a venue without internet, keep the entire docs folder on the presentation laptop. No model or token is needed. The static files contain all fictional outcomes. Answers are hidden in the interface until reveal, but anyone reading the files can inspect them. Use the viewer for demonstrations and keep blind evaluations separate.
+Open http://127.0.0.1:7862/. Replay works with no external network when served locally. Pyodide and live inference need initial download access. The optional Gradio console below is a separate local application.
 
-For a free public link, [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) supports public repositories. The intended publishing source is main, /docs, under Settings → Pages → Deploy from a branch. Pages serves saved replays only. Use the local Python app for live inference and custom scenarios.
+### Swap inference providers
+
+The browser keeps adapter selection in [providers.js](docs/providers.js), independent of the simulation registry. To add a WebLLM model, add its prebuilt ID and display label to the models array and verify support for structured generation and the context length. For another runtime, register a trusted adapter before viewer.js loads. Use a unique ID other than replay or engine.
+
+```js
+window.PRISMProviders.set("my-local-runtime", {
+  label: "My local runtime",
+  async run({system, prompts, settings, schema}, progress, signal) {
+    const outputs = {};
+    for (const [mode, prompt] of Object.entries(prompts)) {
+      signal.throwIfAborted();
+      progress("Running " + mode);
+      // Implement this function with your runtime. Use a fresh chat per call.
+      outputs[mode] = await localCompletion({system, prompt, settings, schema, signal});
+    }
+    return outputs;
+  }
+});
+```
+
+Return raw JSON **strings** for direct, prompted and prism. Respect the signal and bound runtime, reject on infrastructure failure, and never silently substitute model outputs. Use identical settings for every arm. The Python bridge builds inputs from visible events and applies source restrictions and scoring after the responses arrive. Keep credentials and private data off Pages. The adapter boundary assumes trusted code. Never put a secret in a static client.
+
+### Publish and verify
+
+The public repository uses GitHub Actions as its Pages source. The [workflow](.github/workflows/pages.yml) checks the engine bundle and scripts, then publishes only docs from main. Run `python -m prism.package_browser` after changing Python modules included in the browser. Commit the regenerated docs/engine.json with the source changes. Run `python -m prism.export_demo` when changing saved replay displays.
+
+With Playwright and Chromium installed, run `python tests/browser_smoke.py` and `python tests/research_smoke.py` against the running local Gradio server. The research test downloads Pyodide and substitutes a controlled WebLLM test double to check fallback and cancellation. To verify real model execution, choose Live in a compatible browser, click Run live, wait for all three arms and confirm the result badge says Live before interpreting the verdict.
 
 ## Run locally
 

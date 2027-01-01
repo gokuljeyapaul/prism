@@ -39,3 +39,9 @@
 - A reproducibility test found unstable error-key ordering in summaries. Sorted errors and regenerated the supplemental summary. All 108 tests passed, including byte-for-byte static data regeneration. Gradio smoke passed. Headless Chromium exercised controls and all 76 cases / 204 stages, including mobile overflow and verdict gating, with no off-site viewer requests.
 - Independent xhigh review found 0 P0, 0 P1, 2 P2 and 2 P3 issues. Protected existing trial files and delayed writes until after validation, limited authorization to complete affirmative commands, corrected staff and source-preference diagnostics and clarified late-rejection replay availability. Re-scored the same 90 responses. Eight error lists changed and all prompts, answers, gold decisions and pass counts stayed identical. All 118 tests passed.
 - Independent xhigh re-review of 170088e through c5730d4 reported zero P0, P1, P2 and P3 findings. Both audits, 118 tests, Gradio smoke and Chromium (76 scenarios / 204 stages) passed again. The reviewer verified identical observations across modes on every stage. A clean archive also passed 118 tests. No deployment or paid services.
+
+## GitHub Pages browser runtime
+
+- Built the Pyodide bridge, swappable WebLLM providers, shared inference and research controls, export and Pages workflow. The repository owner selected GitHub Actions in Pages settings.
+- 132 pytest checks passed including exact parity with 612 archived prompts. Chromium replay checks covered all 76 scenarios and 204 stages. Research smoke covered real Pyodide on 13 generated stages, including a corrected water total of +20%, JSON export and an intercepted WebLLM test double for cancellation, failure handling and comparison isolation. Cloud browser tests used a test-only certificate override for the environment proxy.
+- A separate software WebGPU test downloaded SmolLM2 and entered generation. Completion is still under test. No paid inference services.
