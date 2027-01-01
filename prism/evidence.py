@@ -1,3 +1,4 @@
+from decimal import Decimal
 from .core import Case, Candidate, Event, roots
 
 def make(west=10000, corrected=13000, reverse=False, meters=None, east=6000):
@@ -24,7 +25,7 @@ def cases():
                 flat=make(west=14000,corrected=14000,east=5000))
 
 def pct(pair,units=(1,1)):
-    return round(100*(pair[1]/units[1]/(pair[0]/units[0])-1))
+    return round(100*(Decimal(pair[1])/units[1]/(Decimal(pair[0])/units[0])-1))
 
 def candidates(case,active):
     p=active["pilot"].data
@@ -46,3 +47,13 @@ def candidates(case,active):
     for scope in ["east","company"]:
         yield Candidate(scope,facts,{"maximal supported scope":(scope=="company")==bool(w)},
                         list(active),note+" Reports share the pilot. University measures output only.",uncertain=not w)
+
+def generate(seed,difficulty,parameters):
+    from random import Random
+    rng=Random(seed)
+    east=parameters.get("east",rng.randrange(3000,10000,100))
+    west=rng.randrange(8000,20000,100)
+    final=parameters.get("corrected",west+rng.choice([-3000,-1000,2000,5000]))
+    if min(east,final)<=0:
+        raise ValueError("Water quantities must be positive")
+    return make(west,final,difficulty=="hard",[100,200] if difficulty=="easy" else None,east)

@@ -99,3 +99,14 @@ class ReasoningEngine:
             if all((c.action,c.facts)==(best.action,best.facts) for c in tied):
                 return Decision(best.action,best.facts,best.uncertain,best.reason).output()
         return Decision("abstain",{},True,"Conflicting feasible actions or no consistent world. Seek evidence.").output()
+
+    @classmethod
+    def snapshot(cls, plugin, case, history):
+        from dataclasses import replace
+        from copy import deepcopy
+        engine=cls.__new__(cls)
+        engine.adapter=plugin
+        engine.case=deepcopy(replace(case,stages=[]))
+        engine.history=deepcopy(history)
+        engine.stage=0
+        return engine

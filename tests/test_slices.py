@@ -25,3 +25,7 @@ def test_camera():
 
 def test_cycle():
     assert not roots({'a':Event('a',{},parents=('a',))},'a')
+
+def test_rounding():
+    assert evidence.pct([20000,24900])==24
+    assert evidence.pct([20000,21900])==10

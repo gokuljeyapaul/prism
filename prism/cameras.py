@@ -39,3 +39,27 @@ def candidates(case,active):
     if len({c.action for c in options if all(c.checks.values())}) != 1:
         yield Candidate("abstain",dict(recall=False),{"identity unresolved":True},
                         list(active),"Timing cannot resolve identity. Request calibration.",(1,),True)
+
+def generate(seed,difficulty,parameters):
+    from random import Random
+    from dataclasses import replace
+    rng=Random(seed)
+    offset=parameters.get("offset",rng.choice([5,6,7]))
+    if offset not in (5,6,7):
+        raise ValueError("offset must be 5, 6 or 7")
+    # Sample a real pair of journeys, then project them onto two clock faces.
+    t=rng.randint(1,25)
+    gap=rng.randint(2,6)
+    direction=rng.choice(["circle","stripes"])
+    trips=[rng.randint(4,11),rng.randint(4,11)]
+    times=[t,t+gap,t+offset+trips[0],t+gap+offset+trips[1]]
+    if direction=="stripes":
+        times[2:]=times[2:][::-1]
+    offsets=(offset,) if difficulty=="easy" else (5,6,7)
+    case=make(offsets,offset,witness="stripes" if direction=="circle" else "circle")
+    for i,stamp in enumerate(times):
+        event=case.stages[0][i]
+        case.stages[0][i]=replace(event,issued_at=f"16:02:{stamp:02}")
+    if difficulty=="hard":
+        rng.shuffle(case.stages[0])
+    return case
