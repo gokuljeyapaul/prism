@@ -1,0 +1,11 @@
+[project]
+name="prism-hackorbit"
+version="0.1.0"
+requires-python=">=3.11"
+dependencies=["gradio==6.34.0","pytest>=8,<10"]
+[project.optional-dependencies]
+local=["llama-cpp-python==0.3.16"]
+[tool.setuptools]
+packages=["prism"]
+[tool.pytest.ini_options]
+pythonpath=["."]
