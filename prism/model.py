@@ -97,7 +97,8 @@ def load(path):
 
 
 class Provider:
-    def __init__(self):
+    def __init__(self, version=PROMPT_VERSION):
+        self.version = version
         self.path = os.getenv("PRISM_GGUF")
         self.name = Path(self.path).name if self.path else os.getenv("PRISM_MODEL")
         self.url = os.getenv("PRISM_URL")
@@ -115,7 +116,7 @@ class Provider:
                 role="system",
                 content="Solve the task. Return only the requested JSON object.",
             ),
-            dict(role="user", content=prompt(engine, mode)),
+            dict(role="user", content=prompt(engine, mode, self.version)),
         ]
         args = dict(messages=messages, **SETTINGS)
         if self.path:
@@ -155,7 +156,7 @@ class Provider:
         return dict(
             answer=answer,
             model=self.name,
-            prompt_version=PROMPT_VERSION,
+            prompt_version=self.version,
             finish_reason=res["choices"][0].get("finish_reason"),
             mode=mode,
             **SETTINGS,

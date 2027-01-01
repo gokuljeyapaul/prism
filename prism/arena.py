@@ -49,6 +49,7 @@ class World:
         parameters = dict(parameters or {})
         if difficulty not in LEVELS:
             raise ValueError("Unknown difficulty")
+        self.seed = seed
         self.settings = (variant, difficulty, parameters)
         self._case = (
             self.adapter.generate(seed, difficulty, parameters)

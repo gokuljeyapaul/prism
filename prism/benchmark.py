@@ -9,7 +9,7 @@ from pathlib import Path
 from time import perf_counter
 
 from .arena import dataset, registry
-from .model import Provider, prompt
+from .model import PROMPT_VERSION, Provider, prompt
 
 MODES = ("direct", "prompted", "prism")
 REPORTS = Path("reports")
@@ -32,7 +32,12 @@ def run_stage(w, modes, provider):
             record = provider.run(agent, mode)
         outputs.append(
             dict(
-                **record, prompt=prompt(agent, "prism" if mode == "reference" else mode)
+                **record,
+                prompt=prompt(
+                    agent,
+                    "prism" if mode == "reference" else mode,
+                    record.get("prompt_version", PROMPT_VERSION),
+                ),
             )
         )
     return outputs
@@ -74,7 +79,23 @@ def read(path):
 
 
 def replay(w, path):
-    records = read(path)
+    variant, difficulty, parameters = w.settings
+    # Distinct seeded cases can have the same visible prefix but different
+    # runtimes. Match trial identity before checking the serialized prompt.
+    records = [
+        r
+        for r in read(path)
+        if r["variant"] == variant
+        and r["stage"] == w.index + 1
+        and (
+            variant != "generated"
+            or (
+                r["seed"] == w.seed
+                and r["skin"] == parameters.get("skin")
+                and r["difficulty"] == difficulty
+            )
+        )
+    ]
     versions = {r.get("prompt_version", 1) for r in records}
     if len(versions) > 1:
         raise ValueError("Replay requires a single prompt version")
@@ -126,7 +147,7 @@ def save(rows, path):
     }
     path.with_suffix(".json").write_text(json.dumps(summary, indent=2) + "\n")
     with path.with_suffix(".csv").open("w", newline="") as out:
-        writer = csv.DictWriter(out, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         for row in rows:
             writer.writerow(
@@ -147,9 +168,24 @@ if __name__ == "__main__":
         help="Also evaluate receipt time in place of event time when available",
     )
     p.add_argument("--original", action="store_true")
+    p.add_argument(
+        "--world",
+        choices=list(registry.plugins),
+        action="append",
+        help="Filter by registered world. Repeat for multiple worlds.",
+    )
+    p.add_argument(
+        "--recheck",
+        type=int,
+        choices=[1, 2],
+        help="PRISM only, original stages in selected worlds, using prompt version 1 or 2",
+    )
     p.add_argument("--trials", type=int, default=1)
     p.add_argument("--out", default="reports/run")
     args = p.parse_args()
+    if args.recheck:
+        if not args.live or args.ablate or args.original:
+            p.error("--recheck requires --live and is a standalone diagnostic")
     modes = (
         MODES + (("receipt_only",) if args.ablate else ())
         if args.live
@@ -162,5 +198,11 @@ if __name__ == "__main__":
     if args.trials < 1:
         p.error("At least one trial required")
     specs = [s for s in dataset() if not args.original or s.split == "original"]
-    for row in save(run(specs, modes, args.trials), args.out):
+    if args.world:
+        specs = [s for s in specs if s.world in args.world]
+    if args.recheck:
+        modes = ("prism",)
+        specs = [s for s in specs if s.split == "original"]
+    provider = Provider(args.recheck or PROMPT_VERSION)
+    for row in save(run(specs, modes, args.trials, provider), args.out):
         print(row)
