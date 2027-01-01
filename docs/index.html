@@ -18,7 +18,9 @@
     <script defer src="providers.js"></script>
     <script defer src="runtime.js"></script>
     <script defer src="research.js"></script>
+    <link rel="stylesheet" href="story.css" />
     <script defer src="viewer.js"></script>
+    <script defer src="story.js"></script>
   </head>
   <body>
     <header>
@@ -31,7 +33,8 @@
           >PRISM <span>Arena</span>
         </div>
         <nav>
-          <button id="labTab" aria-pressed="true">Simulations</button
+          <button id="storyTab" aria-pressed="true">Story</button
+          ><button id="labTab" aria-pressed="false">Simulations</button
           ><button id="researchTab" aria-pressed="false">Research Lab</button
           ><button id="scoresTab" aria-pressed="false">Benchmarks</button>
         </nav>
@@ -39,7 +42,35 @@
       </div>
     </header>
     <main class="wrap">
-      <section id="lab">
+      <section id="story" aria-label="Guided introduction">
+        <div id="journey"></div>
+        <div class="spread" id="storyNav">
+          <button id="storyBack">← Back</button>
+          <div id="chapters" aria-label="Story chapters"></div>
+          <button id="storyOpen">Open simulation →</button>
+        </div>
+        <div class="storyLinks">
+          <button id="listen">Listen to the story · 2 min 57 s</button>
+          <audio
+            id="narrator"
+            controls
+            hidden
+            preload="none"
+            aria-label="Narrated story"
+          ></audio>
+          <span id="audioNote"
+            >Five fictional challenges, one evidence engine</span
+          >
+          <a href="https://github.com/gokuljeyapaul/prism/releases/latest"
+            >Download walkthroughs →</a
+          >
+        </div>
+      </section>
+      <section id="lab" hidden>
+        <p class="guideHint" id="labHint">
+          Choose a case. Follow the evidence, play the recorded answers, then
+          reveal the verdict to see what passed.
+        </p>
         <div class="worlds" id="worlds" aria-label="World"></div>
         <section id="research" class="panel" hidden>
           <div class="bar">
@@ -165,6 +196,12 @@
           <div>
             <div class="eyebrow">Independent evaluation</div>
             <h1>Stage results</h1>
+            <p class="guideHint">
+              Each stage is a decision. Direct gets the facts, Prompted adds a
+              checklist, and PRISM adds a checked recommendation. Engine alone
+              skips the language model. A pass requires the whole structured
+              decision to be correct.
+            </p>
           </div>
           <label
             >Dataset<select id="split">

@@ -22,6 +22,7 @@ with sync_playwright() as runner:
         lambda r: problems.append(r.url) if not r.url.startswith(base) else None,
     )
     p.goto(base)
+    p.click("#labTab")
     p.set_default_timeout(5000)
 
     def world(key):

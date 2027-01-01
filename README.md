@@ -4,6 +4,8 @@ PRISM runs staged decision experiments with fictional evidence. Compare a direct
 
 ## [Open PRISM on GitHub Pages](https://gokuljeyapaul.github.io/prism/)
 
+Start with **Story** to decide what to do about a missing print order. Follow the ten short chapters at your own pace, or select **Listen to the story** and the guide will advance with the narration. Select **Open simulation** to inspect the original observations. The final chapter sets up a new water experiment. See the [latest release videos](https://github.com/gokuljeyapaul/prism/releases/latest).
+
 **Simulations** and **Research Lab** share one stage, evidence stream, inference selector and independent evaluator. Start with Replay for immediate results. Select Live to download a model on the current device. Under Research Lab, change a seed, difficulty or parameter and select Generate case. For example, set East P2 to 6000 and corrected West P2 to 18000 under Water, choose medium and inspect the company total at stage 3. Preview controls inside the graphics leave model inputs unchanged.
 
 | Selection | Execution | If unavailable |
@@ -52,6 +54,24 @@ Return raw JSON **strings** for direct, prompted and prism. Respect the signal a
 The public repository uses GitHub Actions as its Pages source. The [workflow](.github/workflows/pages.yml) checks the engine bundle and scripts, then publishes only docs from main. Run `python -m prism.package_browser` after changing Python modules included in the browser. Commit the regenerated docs/engine.json with the source changes. Run `python -m prism.export_demo` when changing saved replay displays.
 
 With Playwright and Chromium installed, run `python tests/browser_smoke.py` and `python tests/research_smoke.py` against the running local Gradio server. The research test downloads Pyodide and substitutes a controlled WebLLM test double to check fallback and cancellation. To verify real model execution, choose Live in a compatible browser, click Run live, wait for all three arms and confirm the result badge says Live before interpreting the verdict.
+
+### Release recordings
+
+The [release workflow](.github/workflows/release.yml) runs on a new `v*` tag, a published release, or manual dispatch with an existing tag. Use a reviewed commit that contains the recorder. A new version tag creates a release after checks pass. Publishing manually makes the release visible before recording finishes. Retries fill missing attachments and preserve existing files. The isolated recording job runs the tests before recording. Only the publishing job can write to releases.
+
+- **PRISM-tour.mp4** is the three-minute guided story recorded in Playwright. The narration covers the challenge, implementation, model comparison, limitations and how to reproduce a change. Captions are burned in and **PRISM-tour.srt** is provided separately.
+- **PRISM-all-cases.mp4** is a silent, chaptered walkthrough. Playwright steps through the recorded trial and supplement, reveals each verdict, and captures the live interface with a filming layout. The encoder holds each stage for five seconds. This covers every saved case, without generating fresh model responses.
+- **coverage.json** indexes each case and stage by start time in seconds. Case indices in the cases array are zero-based. Stage records use one-based case and stage numbers.
+
+To regenerate locally on Linux with FFmpeg and ffprobe installed, from the repository root run
+
+```bash
+python -m pip install -e . playwright==1.56.0
+python -m playwright install chromium ffmpeg
+python tools/record.py --out dist
+```
+
+Use `--only tour` or `--only cases` for a single recording. Set `PRISM_CHROMIUM` to a local Chromium executable if needed. For a missing attachment on an existing tag, run `gh workflow run release.yml --ref main -f tag=v0.1.0` with the relevant tag. The release job uses the checked-in synthetic narration rendered locally with Kokoro v1.0 (af_heart). When the story or benchmark changes, review the script in tools/narration.txt, docs/voice.mp3 and docs/timing.json together before tagging. The three sentence timings per chapter drive the story and the recording.
 
 ## Run locally
 

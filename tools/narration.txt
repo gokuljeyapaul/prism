@@ -1,0 +1,39 @@
+You ordered eighty red posters. The connection dropped. Now the producer wants navy.
+The order list looks empty, but you can only afford one run. Would you send another order?
+Look at the time. That empty list was ten seconds old when you clicked print.
+
+This is Prism. It helps an AI decide what the evidence actually supports.
+The shop confirms printing started. Then a message arrives saying the order is still queued.
+That message was written earlier. Prism keeps the red order, even though the older news arrived last.
+
+How did we build it? One Python engine serves five simulations.
+It tracks when facts were recorded, where they came from, and which actions are still allowed.
+The same language model sees the same evidence, with or without a recommendation. A separate judge checks the answer afterwards.
+
+In the museum, a visitor asks about a ferry and some blue ribbons.
+An interview is withdrawn. Removing a name would still leave its story in translations and cached captions.
+Prism traces each claim back to its source. The public timetable still supports the six o'clock departure.
+
+Now consider a headline. Five reports claim water use fell forty percent.
+All five rely on one mill. It used less water per metre, but more water in total.
+A corrected reading from the second mill brings the company wide saving down to just five percent.
+
+At the loading dock, which van took the projector? Two cameras disagree on the time.
+Before calibration, either route fits. The direct model chose the striped case. The assisted model held off.
+A shared flash reveals a seven second offset. Now only the round mark fits the northbound trip.
+
+Three teams need one graphics processor. A maintenance outage takes away an hour.
+The teams share available times while keeping their research notes private. Everyone gets a result.
+When one offer changes, the teams renegotiate. Two still get full runs, but a different team takes the shorter slot.
+
+We tested sixty five scenarios, with a fresh decision at each of a hundred and seventy four stages.
+A strict pass requires the right action, supporting facts, and uncertainty. The direct model passed one stage. With Prism, it passed a hundred and sixty nine.
+The engine alone passed every stage. We measured the value of giving the model evidence checks. We did not show that the model improves the engine.
+
+What about the five misses? Here's a real one from a different camera case.
+The engine recommended the circle. The language model described that route, yet selected stripes.
+Prism shows the disagreement and keeps the failed answer in the results.
+
+Try your own experiment. Open the Research Lab, choose Water, and set the corrected reading to eighteen thousand litres.
+Generate a case. Run the engine in your browser, or try live AI on a compatible graphics processor.
+At the last step, the five percent saving becomes a twenty percent increase. One new fact can change the whole decision.

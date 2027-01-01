@@ -415,13 +415,16 @@ for (const key of worlds) {
   button.onclick = () => chooseWorld(key);
   el("worlds").append(button);
 }
-const tabs = ["lab", "research", "scores"];
+const tabs = ["story", "lab", "research", "scores"];
 for (const tab of tabs) {
   el(tab + "Tab").onclick = () => {
     for (const key of tabs)
       el(key + "Tab").setAttribute("aria-pressed", tab === key);
     el("research").hidden = tab !== "research";
-    el("lab").hidden = tab === "scores";
+    el("lab").hidden = tab === "scores" || tab === "story";
+    el("story").hidden = tab !== "story";
+    el("labHint").hidden = tab !== "lab";
+    if (tab === "story" && operation) stopOperation();
     el("scores").hidden = tab !== "scores";
     if (tab === "scores") {
       if (operation) stopOperation();

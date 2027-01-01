@@ -47,6 +47,7 @@ with sync_playwright() as runner:
         """window.PRISMProviders = new Map([["cpu-test", {label:"CPU fixture"}]])"""
     )
     p.goto(url)
+    p.click("#researchTab")
     p.select_option("#provider", value="cpu-test")
     assert "WebGPU" not in p.inner_text("#providerHelp")
     p.select_option("#provider", value="replay")
