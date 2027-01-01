@@ -1,5 +1,7 @@
 import json
+
 import pytest
+
 from prism.arena import Spec, dataset, registry
 from prism.audit import audit, disagreement
 from prism.benchmark import REPORTS, read
@@ -50,3 +52,20 @@ def test_recommendation_keeps_fields_aligned():
             assert result["recommendation"] == e.decide()
             assert "hypotheses" not in result
             w.step({})
+
+
+def test_mill_and_bid_walkthroughs():
+    water = registry.start(Spec("evidence"))
+    answer = {"east_intensity": 20, "east_total": 20, "company_total": 20}
+    before = water.agent().explain(answer)
+    assert "50 → 30 L/m · -40% change · model +20%" in before[1]
+    assert "unknown" not in before[0]
+    assert "-20% change" in water.step({}).explain(answer)[2]
+    assert "-5% change" in water.step({}).explain(answer)[2]
+    gpu = registry.start(Spec("gpu"))
+    suggestion = {"action": "ABB-CC"}
+    best, selected = gpu.agent().explain(suggestion)
+    assert best.endswith("A (1) + B (2) = 3")
+    assert selected.endswith("B (2) + C (0) = 2")
+    assert "offline" in gpu.agent().explain({"action": "ABBCCC"})[1]
+    assert gpu.step({}).explain(suggestion)[0].endswith("B (2) + C (0) = 2")

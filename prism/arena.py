@@ -37,6 +37,8 @@ class World:
         self.variants = list(adapter.cases())
         self.title = adapter.cases()["base"].name
         self.plugin = SimpleNamespace(candidates=adapter.candidates)
+        if hasattr(adapter, "explain"):
+            self.plugin.explain = adapter.explain
         if hasattr(adapter, "sanitize"):
             self.plugin.sanitize = adapter.sanitize
         self.settings = ("base", "medium", {})

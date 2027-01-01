@@ -5,21 +5,37 @@ import os
 os.environ["GRADIO_ANALYTICS_ENABLED"] = "False"
 import gradio as gr
 
-from .arena import LEVELS, Spec, registry
+from .arena import LEVELS, Spec, dataset, registry
+from .audit import disagreement
 from .benchmark import MODES, REPORTS, Provider, aggregate, read, replay, run, run_stage
 
 REFERENCE = "Deterministic reference"
-REPLAY = "Replay · local Qwen"
+REPLAY = "Replay · Qwen 0.5B"
+FULL = "Replay · Qwen 1.5B"
+TRIAL = REPORTS / "full.jsonl"
+HAS_FULL = TRIAL.exists() and TRIAL.with_suffix(".json").exists()
+RECORDED = {
+    (s.world, f"Recorded {s.skin or s.split} · {s.seed} · {s.difficulty}"): s
+    for s in dataset()
+    if s.variant == "generated" and HAS_FULL
+}
 LIVE = "Live inference"
 FIRST = next(iter(registry.plugins))
 
 
 def options(name):
     w = registry.create(name)
-    return w.variants + ["generated"] + ["transfer / " + s for s in w.skins]
+    return (
+        w.variants
+        + ["generated"]
+        + ["transfer / " + s for s in w.skins]
+        + [title for key, title in RECORDED if key == name]
+    )
 
 
 def scenario(name, variant, seed, level):
+    if (name, variant) in RECORDED:
+        return RECORDED[name, variant]
     skin = variant.split(" / ")[1] if variant.startswith("transfer / ") else None
     return Spec(name, "generated" if skin else variant, int(seed), level, skin)
 
@@ -37,7 +53,7 @@ def describe(state):
     agent = w.agent()
     return (
         f"### {agent.case.name} · Stage {w.index + 1} of {w.length}\n"
-        f"**{agent.case.audience} / {agent.case.purpose}** · {agent.case.task}",
+        f"**{agent.case.audience} / {agent.case.purpose}** · {agent.case.task} {agent.case.guidance}",
         agent.visible_history(),
     )
 
@@ -69,9 +85,9 @@ def advance(state):
 
 def execute(state, kind):
     w = restore(state)
-    if kind == REPLAY:
+    if kind in (REPLAY, FULL):
         try:
-            batch = replay(w, REPORTS / "live.jsonl")
+            batch = replay(w, TRIAL if kind == FULL else REPORTS / "live.jsonl")
         except ValueError as exc:
             raise gr.Error(str(exc))
     elif kind == LIVE:
@@ -87,7 +103,14 @@ def execute(state, kind):
         r["mode"]: dict(source=kind, model=r["model"], decision=r["answer"])
         for r in batch
     }
-    trace = w.agent().assess()
+    agent = w.agent()
+    trace = agent.assess()
+    if "prism" in answers:
+        proposed = answers["prism"]["decision"]
+        diff = disagreement(agent, proposed)
+        if diff:
+            answers["prism"]["Review differences from the engine"] = diff
+        trace["calculations"] = agent.explain(proposed)
     trace["recommendation"] = w.agent().decide()
     trace["claims"] = w.agent().claims()
     return (
@@ -139,7 +162,7 @@ def build():
         )
         if not Provider().ready:
             gr.Markdown(
-                "**Offline** · Use the deterministic reference or saved base replays. Live inference requires "
+                "**Offline** · Use the deterministic reference or saved replays. Live inference requires "
                 "`PRISM_GGUF` or `PRISM_URL`, `PRISM_MODEL` and `PRISM_API_KEY`."
             )
         state = gr.State(start)
@@ -157,13 +180,23 @@ def build():
         with gr.Tab("Decision lab"):
             with gr.Row():
                 kind = gr.Radio(
-                    [REFERENCE, REPLAY, LIVE],
-                    value=REPLAY if (REPORTS / "live.jsonl").exists() else REFERENCE,
+                    [REFERENCE, REPLAY, FULL, LIVE]
+                    if HAS_FULL
+                    else [REFERENCE, REPLAY, LIVE],
+                    value=FULL
+                    if HAS_FULL
+                    else REPLAY
+                    if (REPORTS / "live.jsonl").exists()
+                    else REFERENCE,
                     label="Source",
                 )
                 clear = gr.Button("Reset", size="sm")
                 more = gr.Button("Reveal next event")
                 go = gr.Button("Run agents", variant="primary")
+            if HAS_FULL:
+                gr.Markdown(
+                    "Qwen 1.5B covers base and Recorded scenarios. Qwen 0.5B covers base only. Recorded presets fix their own seed and difficulty. Use the reference or live inference for custom seeds."
+                )
             question = gr.Markdown(task)
             with gr.Accordion("Received evidence · arrival order", open=True):
                 events = gr.JSON(history, label="Observations", open=1, max_height=255)
@@ -213,8 +246,13 @@ def build():
                 "False certainty / uncertain",
                 "Error counts",
             ]
+            if HAS_FULL:
+                gr.Markdown("### Qwen 1.5B · all 65 scenarios · prompt v2")
+                gr.Dataframe(
+                    value=table(read(TRIAL)), headers=headers, interactive=False
+                )
             gr.Markdown(
-                "### Saved experiments\nReference uses the full dataset. LLM results cover canonical stages only. "
+                "### Qwen 0.5B · prompt v1 and deterministic reference\nReference uses the full dataset. The 0.5B run covers canonical stages only. "
                 "0/0 means no eligible stages. Errors can overlap. Blocked selections were withheld."
             )
             saved = read(REPORTS / "live.jsonl") + read(REPORTS / "reference.jsonl")

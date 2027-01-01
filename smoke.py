@@ -6,7 +6,7 @@ from urllib.request import urlopen
 from gradio_client import Client
 
 from prism.arena import Spec, registry
-from prism.benchmark import MODES
+from prism.benchmark import MODES, REPORTS
 
 
 def main():
@@ -25,7 +25,10 @@ def main():
         for stage in range(w.length):
             if stage:
                 call("advance")
-            call("execute", "Replay · local Qwen")
+            call("execute", "Replay · Qwen 0.5B")
+            assert set(call("verdict")) == set(MODES)
+            if (REPORTS / "full.json").exists():
+                call("execute", "Replay · Qwen 1.5B")
             scores = call("verdict")
             assert set(scores) == set(MODES)
             print(name, stage + 1, {k: r["passed"] for k, r in scores.items()})

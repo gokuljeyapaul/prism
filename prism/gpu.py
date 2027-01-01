@@ -200,3 +200,50 @@ def candidates(case: Case, active: dict[str, Event]):
             rank, Candidate(action, facts, checks, list(active), reason, rank)
         )
     return sorted(finalists.values(), key=lambda c: c.rank, reverse=True)[:3]
+
+
+def explain(active, answer):
+    """Audit scores from public bids alone, without running the gold scheduler."""
+    offers = {e.data["group"]: e.data for e in active.values() if e.kind == "offer"}
+    calendar = active["calendar"].data
+    best = max(
+        (c for c in candidates(None, active) if all(c.checks.values())),
+        key=lambda c: c.rank,
+        default=None,
+    )
+    lines = []
+    for name, plan in (
+        ("Engine", best.action if best else None),
+        ("Model", answer.get("action")),
+    ):
+        if (
+            not isinstance(plan, str)
+            or len(plan) != 6
+            or set(plan) - set(offers) - {"-"}
+        ):
+            lines.append(f"{name} · no valid six-slot plan")
+            continue
+        issues = []
+        full = {}
+        covered = 0
+        for i, symbol in enumerate(plan, 1):
+            if i in calendar["offline"] and symbol != "-":
+                issues.append(f"slot {i} offline")
+            elif str(i) in calendar["used"] and symbol != calendar["used"][str(i)]:
+                issues.append(f"slot {i} already used")
+            elif symbol != "-" and i not in offers[symbol]["limited"]:
+                issues.append(f"{symbol} unavailable in slot {i}")
+        if issues:
+            lines.append(f"{name} {plan} · " + ", ".join(issues))
+            continue
+        for group, offer in sorted(offers.items()):
+            slots = {str(i) for i, owner in enumerate(plan, 1) if owner == group}
+            covered += bool(slots)
+            if any(set(pair) <= slots for pair in offer["full"]):
+                full[group] = offer["shortfalls"]
+        terms = " + ".join(f"{g} ({weight})" for g, weight in full.items()) or "none"
+        lines.append(
+            f"{name} {plan} · {covered} covered · {len(full)} full · "
+            f"fairness {terms} = {sum(full.values())}"
+        )
+    return lines

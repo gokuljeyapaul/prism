@@ -144,6 +144,10 @@ class ReasoningEngine:
         engine.stage = 0
         return engine
 
+    def explain(self, answer):
+        explain = getattr(self.adapter, "explain", None)
+        return explain(self.active(), answer) if explain else []
+
     def claims(self):
         return [
             asdict(Claim(e.id, key, value, self.case.audience, self.case.purpose))

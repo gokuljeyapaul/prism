@@ -128,3 +128,37 @@ def generate(seed, difficulty, parameters):
         [100, 200] if difficulty == "easy" else None,
         east,
     )
+
+
+def explain(active, answer):
+    """Show the operands behind each signed field using only active records."""
+    east = active["pilot"].data
+    west = next((e.data for e in active.values() if "West_L" in e.data), None)
+    lines = []
+    for scope in ("east", "company"):
+        if scope == "company" and not west:
+            lines.append("Company totals and intensity require West records.")
+            continue
+        litres = east["East_L"]
+        metres = east["East_m"]
+        if scope == "company":
+            litres = [a + b for a, b in zip(litres, west["West_L"])]
+            metres = (
+                [a + b for a, b in zip(metres, west["West_m"])]
+                if west["West_m"]
+                else None
+            )
+        for kind, units in (("total", [1, 1]), ("intensity", metres)):
+            title = f"{scope.capitalize()} {kind}"
+            if not units:
+                lines.append(f"{title} is unknown because West metres are missing.")
+                continue
+            old, new = (Decimal(a) / b for a, b in zip(litres, units))
+            label = "L" if kind == "total" else "L/m"
+            claimed = answer.get(scope + "_" + kind)
+            reported = f"{claimed:+d}%" if type(claimed) is int else "unknown"
+            lines.append(
+                f"{title} · {old:,} → {new:,} {label} · "
+                f"{pct(litres, units):+d}% change · model {reported}"
+            )
+    return lines

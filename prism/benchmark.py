@@ -85,7 +85,7 @@ def replay(w, path):
         r = by_prompt.get((mode, prompt(w.agent(), mode, version)))
         if not r:
             raise ValueError(
-                "No matching replay. Choose a canonical base stage or deterministic reference."
+                "No matching replay. Choose a recorded case for this model or use the deterministic reference."
             )
         batch.append({k: r[k] for k in ("mode", "model", "answer", "seconds", "usage")})
     return batch
