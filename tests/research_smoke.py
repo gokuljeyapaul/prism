@@ -43,7 +43,13 @@ with sync_playwright() as runner:
     p.set_default_timeout(20000)
     issues = []
     p.on("pageerror", lambda exc: issues.append(str(exc)))
+    p.add_init_script(
+        """window.PRISMProviders = new Map([["cpu-test", {label:"CPU fixture"}]])"""
+    )
     p.goto(url)
+    p.select_option("#provider", value="cpu-test")
+    assert "WebGPU" not in p.inner_text("#providerHelp")
+    p.select_option("#provider", value="replay")
 
     def click(selector):
         p.locator(selector).click()
@@ -83,6 +89,7 @@ with sync_playwright() as runner:
                 ]
                 == 20
             )
+            assert "corrected=18000" in p.locator("#history").text_content()
         p.set_viewport_size(dict(width=360, height=850))
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
     p.set_viewport_size(dict(width=1320, height=900))
@@ -97,7 +104,7 @@ with sync_playwright() as runner:
     # and a matching replay on measured cases.
     pattern = "**/@mlc-ai/web-llm@*/lib/index.js"
     p.route(pattern, lambda route: route.abort())
-    p.select_option("#provider", index=2)
+    p.select_option("#provider", value="SmolLM2-360M-Instruct-q4f32_1-MLC")
     run()
     assert "Engine alone" in p.inner_text(
         "#source"

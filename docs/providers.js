@@ -67,5 +67,9 @@
   }
 
   for (const [id, label] of models)
-    providers.set(id, { label, run: run.bind(null, id) });
+    providers.set(id, {
+      label,
+      help: "WebGPU · Downloads model files on first run. Three independent calls on your device.",
+      run: run.bind(null, id),
+    });
 })();

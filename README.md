@@ -31,6 +31,7 @@ The browser keeps adapter selection in [providers.js](docs/providers.js), indepe
 ```js
 window.PRISMProviders.set("my-local-runtime", {
   label: "My local runtime",
+  help: "Uses the installed local CPU runtime.",
   async run({system, prompts, settings, schema}, progress, signal) {
     const outputs = {};
     for (const [mode, prompt] of Object.entries(prompts)) {

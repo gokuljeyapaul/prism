@@ -78,7 +78,14 @@ window.Research = (() => {
     const row = get("history").insertRow(0);
     const desc =
       spec.variant === "generated"
-        ? [spec.skin || spec.world, spec.seed, spec.difficulty].join(" · ")
+        ? [
+            spec.skin || spec.world,
+            spec.seed,
+            spec.difficulty,
+            ...Object.entries(spec.parameters || {}).map(
+              ([k, v]) => k + "=" + JSON.stringify(v),
+            ),
+          ].join(" · ")
         : spec.world + " · " + spec.variant;
     for (const v of [
       desc,

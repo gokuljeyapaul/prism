@@ -95,7 +95,9 @@ function describeProvider() {
       : "Play responses";
   el("providerHelp").hidden = id === "replay";
   el("providerHelp").textContent = live
-    ? "WebGPU · Downloads model files on first run. Three independent calls on your device. If unavailable, " +
+    ? (providers.get(id).help ||
+        "Runs a three-way comparison with the selected provider.") +
+      " If unavailable, " +
       (current === custom
         ? "the engine runs alone."
         : "the matching recording plays instead.")
