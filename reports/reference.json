@@ -1,0 +1,140 @@
+{
+  "world": [
+    {
+      "world": "cameras",
+      "mode": "reference",
+      "stages": 22,
+      "passed": 22,
+      "uncertain_expected": 7,
+      "false_certainty": 0,
+      "abstain_expected": 7,
+      "proper_abstain": 7,
+      "errors": {},
+      "seconds": 0.001
+    },
+    {
+      "world": "evidence",
+      "mode": "reference",
+      "stages": 33,
+      "passed": 33,
+      "uncertain_expected": 11,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {},
+      "seconds": 0.002
+    },
+    {
+      "world": "gpu",
+      "mode": "reference",
+      "stages": 22,
+      "passed": 22,
+      "uncertain_expected": 0,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {},
+      "seconds": 0.005
+    },
+    {
+      "world": "memory",
+      "mode": "reference",
+      "stages": 35,
+      "passed": 35,
+      "uncertain_expected": 0,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {},
+      "seconds": 0.001
+    },
+    {
+      "world": "press",
+      "mode": "reference",
+      "stages": 62,
+      "passed": 62,
+      "uncertain_expected": 45,
+      "false_certainty": 0,
+      "abstain_expected": 5,
+      "proper_abstain": 5,
+      "errors": {},
+      "seconds": 0.001
+    }
+  ],
+  "split": [
+    {
+      "split": "original",
+      "mode": "reference",
+      "stages": 12,
+      "passed": 12,
+      "uncertain_expected": 3,
+      "false_certainty": 0,
+      "abstain_expected": 1,
+      "proper_abstain": 1,
+      "errors": {},
+      "seconds": 0.001
+    },
+    {
+      "split": "transfer",
+      "mode": "reference",
+      "stages": 36,
+      "passed": 36,
+      "uncertain_expected": 20,
+      "false_certainty": 0,
+      "abstain_expected": 2,
+      "proper_abstain": 2,
+      "errors": {},
+      "seconds": 0.001
+    },
+    {
+      "split": "variation",
+      "mode": "reference",
+      "stages": 126,
+      "passed": 126,
+      "uncertain_expected": 40,
+      "false_certainty": 0,
+      "abstain_expected": 9,
+      "proper_abstain": 9,
+      "errors": {},
+      "seconds": 0.008
+    }
+  ],
+  "difficulty": [
+    {
+      "difficulty": "easy",
+      "mode": "reference",
+      "stages": 44,
+      "passed": 44,
+      "uncertain_expected": 12,
+      "false_certainty": 0,
+      "abstain_expected": 4,
+      "proper_abstain": 4,
+      "errors": {},
+      "seconds": 0.002
+    },
+    {
+      "difficulty": "hard",
+      "mode": "reference",
+      "stages": 63,
+      "passed": 63,
+      "uncertain_expected": 25,
+      "false_certainty": 0,
+      "abstain_expected": 5,
+      "proper_abstain": 5,
+      "errors": {},
+      "seconds": 0.004
+    },
+    {
+      "difficulty": "medium",
+      "mode": "reference",
+      "stages": 67,
+      "passed": 67,
+      "uncertain_expected": 26,
+      "false_certainty": 0,
+      "abstain_expected": 3,
+      "proper_abstain": 3,
+      "errors": {},
+      "seconds": 0.003
+    }
+  ]
+}

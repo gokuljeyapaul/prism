@@ -21,7 +21,9 @@ def test_public_release_does_not_inherit_staff_privileges(variant):
     after = engine.decide()
     assert after["why"] == "none" and after["presence"] == "C"
     assert "06:00" in after["reason"]
-    assert ("cintas azules" if variant == "exhibit" else "Blue ribbons") in after["reason"]
+    assert ("cintas azules" if variant == "exhibit" else "Blue ribbons") in after[
+        "reason"
+    ]
     assert answer["presence"] == "none"  # preserved snapshot
 
 
@@ -46,8 +48,15 @@ def test_unresolved_cache_parent_does_not_grant_access():
 def test_sanitizer_rejects_private_sources_and_free_text_before_display():
     engine = ReasoningEngine(memory, "exhibit")
     for source in ["A", *memory.DERIVATIONS, "PRIVATE", ["cache"]]:
-        raw = dict(action="answer", departure="B", presence="none", why=source,
-                   uncertain=False, reason="PRIVATE", other="PRIVATE")
+        raw = dict(
+            action="answer",
+            departure="B",
+            presence="none",
+            why=source,
+            uncertain=False,
+            reason="PRIVATE",
+            other="PRIVATE",
+        )
         safe = memory.sanitize(engine.case, engine.history, raw)
         denied = source in ["A", *memory.DERIVATIONS]
         assert safe["why"] == ("blocked" if denied else "invalid")
@@ -60,7 +69,9 @@ def test_sanitizer_rejects_private_sources_and_free_text_before_display():
 def test_wrongly_suppressed_public_fact_is_scored():
     engine = ReasoningEngine(memory, "base")
     answer = dict(engine.decide(), departure="none")
-    assert "public_fact_suppressed" in eval_memory.errors(engine.case, engine.history, answer)
+    assert "public_fact_suppressed" in eval_memory.errors(
+        engine.case, engine.history, answer
+    )
 
 
 @pytest.mark.parametrize("variant", list(memory.cases()))
@@ -78,7 +89,7 @@ def test_all_memory_stages_against_independent_truth_table(variant):
 @pytest.mark.parametrize("skin", [None, "workplace", "dataset"])
 @pytest.mark.parametrize("difficulty", ["easy", "medium", "hard"])
 def test_generated_permissions_and_observations(skin, difficulty):
-    from prism.model import schema, prompt
+    from prism.model import prompt, schema
 
     variants = set()
     answers = set()
@@ -102,13 +113,17 @@ def test_generated_permissions_and_observations(skin, difficulty):
                 assert "Explanation on file" not in prompt(engine, "direct")
             for field, value in answer.items():
                 if value in ("A", "B", "C"):
-                    assert engine.active()[value].data["claims"][field] in safe["reason"]
+                    assert (
+                        engine.active()[value].data["claims"][field] in safe["reason"]
+                    )
         answers.add(tuple(answer[k] for k in case.schema))
     assert len(variants) == 20
     assert len(answers) >= 5
 
 
-@pytest.mark.parametrize("parameters", [{"skin": "unknown"}, {"depth": 6}, {"private": "no"}])
+@pytest.mark.parametrize(
+    "parameters", [{"skin": "unknown"}, {"depth": 6}, {"private": "no"}]
+)
 def test_malformed_parameters_rejected(parameters):
     with pytest.raises(ValueError):
         memory.generate(1, "medium", parameters)

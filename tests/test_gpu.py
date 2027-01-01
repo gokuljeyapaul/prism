@@ -7,8 +7,12 @@ from prism.core import ReasoningEngine
 def test_private_offers():
     case = gpu.cases()["base"]
     (_, atlas, boreal, cobalt), (revision,) = case.stages
-    assert atlas.data == dict(group="A", shortfalls=1, limited=[1, 2, 3], full=["12", "23"])
-    assert boreal.data == dict(group="B", shortfalls=2, limited=[2, 3, 5], full=["23", "25", "35"])
+    assert atlas.data == dict(
+        group="A", shortfalls=1, limited=[1, 2, 3], full=["12", "23"]
+    )
+    assert boreal.data == dict(
+        group="B", shortfalls=2, limited=[2, 3, 5], full=["23", "25", "35"]
+    )
     assert cobalt.data == dict(group="C", shortfalls=0, limited=[5, 6], full=["56"])
     assert revision.data == boreal.data | {"full": ["23"]}
     assert revision.replaces == (boreal.id,)
@@ -31,15 +35,18 @@ def test_base_optima():
     assert {"full_loss", "incorrect_full", "incorrect_fairness"} <= set(errors)
 
 
-@pytest.mark.parametrize(("plan", "error"), [
-    ("-AB-BC", "used_slot_changed"),
-    ("AABABC", "offline_booking"),
-    ("AAB/B-BC", "invalid_schedule"),
-    ("ACC-CC", "infeasible_booking"),
-    ("AAA---", "coverage_loss"),
-    ("A-B--C", "full_loss"),
-    ("ABB-CC", "fairness_loss"),
-])
+@pytest.mark.parametrize(
+    ("plan", "error"),
+    [
+        ("-AB-BC", "used_slot_changed"),
+        ("AABABC", "offline_booking"),
+        ("AAB/B-BC", "invalid_schedule"),
+        ("ACC-CC", "infeasible_booking"),
+        ("AAA---", "coverage_loss"),
+        ("A-B--C", "full_loss"),
+        ("ABB-CC", "fairness_loss"),
+    ],
+)
 def test_invalid_or_suboptimal(plan, error):
     case = gpu.cases()["base"]
     assert error in eval_gpu.errors(case, case.stages[0], {"action": plan})
@@ -88,17 +95,26 @@ def test_generated_offers_and_revision(level):
     assert len(observed) >= 10
 
 
-@pytest.mark.parametrize("params", [
-    {"offline": [1]}, {"offline": [3, 3]}, {"offline": [2, 3]},
-    {"weights": [1, -1, 3]}, {"atlas_end": 0}, {"unknown": 1},
-])
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"offline": [1]},
+        {"offline": [3, 3]},
+        {"offline": [2, 3]},
+        {"weights": [1, -1, 3]},
+        {"atlas_end": 0},
+        {"unknown": 1},
+    ],
+)
 def test_reject_bad_parameters(params):
     with pytest.raises(ValueError):
         gpu.generate(0, "medium", params)
 
 
 def test_override_parameters():
-    params = dict(weights=[5, 2, 8], offline=[4], atlas_end=1, boreal_start=3, cobalt_start=5)
+    params = dict(
+        weights=[5, 2, 8], offline=[4], atlas_end=1, boreal_start=3, cobalt_start=5
+    )
     initial, _ = gpu.generate(42, "hard", params).stages
     data = {event.id: event.data for event in initial}
     assert data["calendar"]["offline"] == [4]

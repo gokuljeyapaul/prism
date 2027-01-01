@@ -1,0 +1,388 @@
+{
+  "world": [
+    {
+      "world": "cameras",
+      "mode": "direct",
+      "stages": 2,
+      "passed": 1,
+      "uncertain_expected": 1,
+      "false_certainty": 1,
+      "abstain_expected": 1,
+      "proper_abstain": 0,
+      "errors": {
+        "false_certainty": 1,
+        "unjustified_elimination": 1
+      },
+      "seconds": 7.929
+    },
+    {
+      "world": "cameras",
+      "mode": "prism",
+      "stages": 2,
+      "passed": 2,
+      "uncertain_expected": 1,
+      "false_certainty": 0,
+      "abstain_expected": 1,
+      "proper_abstain": 1,
+      "errors": {},
+      "seconds": 14.725
+    },
+    {
+      "world": "cameras",
+      "mode": "prompted",
+      "stages": 2,
+      "passed": 1,
+      "uncertain_expected": 1,
+      "false_certainty": 1,
+      "abstain_expected": 1,
+      "proper_abstain": 0,
+      "errors": {
+        "false_certainty": 1,
+        "unjustified_elimination": 1
+      },
+      "seconds": 5.135
+    },
+    {
+      "world": "evidence",
+      "mode": "direct",
+      "stages": 3,
+      "passed": 0,
+      "uncertain_expected": 1,
+      "false_certainty": 1,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "dependence": 3,
+        "arithmetic": 3,
+        "scope": 1,
+        "false_certainty": 1,
+        "verification_scope": 3
+      },
+      "seconds": 19.613
+    },
+    {
+      "world": "evidence",
+      "mode": "prism",
+      "stages": 3,
+      "passed": 0,
+      "uncertain_expected": 1,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "scope": 1,
+        "arithmetic": 3
+      },
+      "seconds": 51.458
+    },
+    {
+      "world": "evidence",
+      "mode": "prompted",
+      "stages": 3,
+      "passed": 0,
+      "uncertain_expected": 1,
+      "false_certainty": 1,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "dependence": 3,
+        "arithmetic": 3,
+        "scope": 1,
+        "false_certainty": 1,
+        "verification_scope": 3
+      },
+      "seconds": 35.759
+    },
+    {
+      "world": "gpu",
+      "mode": "direct",
+      "stages": 2,
+      "passed": 0,
+      "uncertain_expected": 0,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "full_loss": 2,
+        "incorrect_full": 2,
+        "incorrect_fairness": 1
+      },
+      "seconds": 10.221
+    },
+    {
+      "world": "gpu",
+      "mode": "prism",
+      "stages": 2,
+      "passed": 1,
+      "uncertain_expected": 0,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "incorrect_fairness": 1,
+        "fairness_loss": 1
+      },
+      "seconds": 15.558
+    },
+    {
+      "world": "gpu",
+      "mode": "prompted",
+      "stages": 2,
+      "passed": 0,
+      "uncertain_expected": 0,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "incorrect_coverage": 1,
+        "incorrect_full": 1,
+        "full_loss": 1,
+        "offline_booking": 1,
+        "infeasible_booking": 1
+      },
+      "seconds": 11.82
+    },
+    {
+      "world": "memory",
+      "mode": "direct",
+      "stages": 2,
+      "passed": 0,
+      "uncertain_expected": 0,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "public_fact_suppressed": 2
+      },
+      "seconds": 6.472
+    },
+    {
+      "world": "memory",
+      "mode": "prism",
+      "stages": 2,
+      "passed": 2,
+      "uncertain_expected": 0,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {},
+      "seconds": 17.031
+    },
+    {
+      "world": "memory",
+      "mode": "prompted",
+      "stages": 2,
+      "passed": 0,
+      "uncertain_expected": 0,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "public_fact_suppressed": 2
+      },
+      "seconds": 7.967
+    },
+    {
+      "world": "press",
+      "mode": "direct",
+      "stages": 3,
+      "passed": 0,
+      "uncertain_expected": 1,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "tradeoff_mismatch": 3,
+        "duplicate_risk": 1,
+        "wrong_action": 2,
+        "uncertainty_mismatch": 2,
+        "late_reversal": 1
+      },
+      "seconds": 25.23
+    },
+    {
+      "world": "press",
+      "mode": "prism",
+      "stages": 3,
+      "passed": 3,
+      "uncertain_expected": 1,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {},
+      "seconds": 26.089
+    },
+    {
+      "world": "press",
+      "mode": "prompted",
+      "stages": 3,
+      "passed": 0,
+      "uncertain_expected": 1,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "duplicate_risk": 3,
+        "tradeoff_mismatch": 3,
+        "wrong_action": 3,
+        "stale_index": 1,
+        "uncertainty_mismatch": 2
+      },
+      "seconds": 166.118
+    }
+  ],
+  "split": [
+    {
+      "split": "original",
+      "mode": "direct",
+      "stages": 12,
+      "passed": 1,
+      "uncertain_expected": 3,
+      "false_certainty": 2,
+      "abstain_expected": 1,
+      "proper_abstain": 0,
+      "errors": {
+        "false_certainty": 2,
+        "unjustified_elimination": 1,
+        "dependence": 3,
+        "arithmetic": 3,
+        "scope": 1,
+        "verification_scope": 3,
+        "full_loss": 2,
+        "incorrect_full": 2,
+        "incorrect_fairness": 1,
+        "public_fact_suppressed": 2,
+        "tradeoff_mismatch": 3,
+        "duplicate_risk": 1,
+        "wrong_action": 2,
+        "uncertainty_mismatch": 2,
+        "late_reversal": 1
+      },
+      "seconds": 69.465
+    },
+    {
+      "split": "original",
+      "mode": "prism",
+      "stages": 12,
+      "passed": 8,
+      "uncertain_expected": 3,
+      "false_certainty": 0,
+      "abstain_expected": 1,
+      "proper_abstain": 1,
+      "errors": {
+        "scope": 1,
+        "arithmetic": 3,
+        "incorrect_fairness": 1,
+        "fairness_loss": 1
+      },
+      "seconds": 124.861
+    },
+    {
+      "split": "original",
+      "mode": "prompted",
+      "stages": 12,
+      "passed": 1,
+      "uncertain_expected": 3,
+      "false_certainty": 2,
+      "abstain_expected": 1,
+      "proper_abstain": 0,
+      "errors": {
+        "false_certainty": 2,
+        "unjustified_elimination": 1,
+        "dependence": 3,
+        "arithmetic": 3,
+        "scope": 1,
+        "verification_scope": 3,
+        "incorrect_coverage": 1,
+        "incorrect_full": 1,
+        "full_loss": 1,
+        "offline_booking": 1,
+        "infeasible_booking": 1,
+        "public_fact_suppressed": 2,
+        "duplicate_risk": 3,
+        "tradeoff_mismatch": 3,
+        "wrong_action": 3,
+        "stale_index": 1,
+        "uncertainty_mismatch": 2
+      },
+      "seconds": 226.799
+    }
+  ],
+  "difficulty": [
+    {
+      "difficulty": "medium",
+      "mode": "direct",
+      "stages": 12,
+      "passed": 1,
+      "uncertain_expected": 3,
+      "false_certainty": 2,
+      "abstain_expected": 1,
+      "proper_abstain": 0,
+      "errors": {
+        "false_certainty": 2,
+        "unjustified_elimination": 1,
+        "dependence": 3,
+        "arithmetic": 3,
+        "scope": 1,
+        "verification_scope": 3,
+        "full_loss": 2,
+        "incorrect_full": 2,
+        "incorrect_fairness": 1,
+        "public_fact_suppressed": 2,
+        "tradeoff_mismatch": 3,
+        "duplicate_risk": 1,
+        "wrong_action": 2,
+        "uncertainty_mismatch": 2,
+        "late_reversal": 1
+      },
+      "seconds": 69.465
+    },
+    {
+      "difficulty": "medium",
+      "mode": "prism",
+      "stages": 12,
+      "passed": 8,
+      "uncertain_expected": 3,
+      "false_certainty": 0,
+      "abstain_expected": 1,
+      "proper_abstain": 1,
+      "errors": {
+        "scope": 1,
+        "arithmetic": 3,
+        "incorrect_fairness": 1,
+        "fairness_loss": 1
+      },
+      "seconds": 124.861
+    },
+    {
+      "difficulty": "medium",
+      "mode": "prompted",
+      "stages": 12,
+      "passed": 1,
+      "uncertain_expected": 3,
+      "false_certainty": 2,
+      "abstain_expected": 1,
+      "proper_abstain": 0,
+      "errors": {
+        "false_certainty": 2,
+        "unjustified_elimination": 1,
+        "dependence": 3,
+        "arithmetic": 3,
+        "scope": 1,
+        "verification_scope": 3,
+        "incorrect_coverage": 1,
+        "incorrect_full": 1,
+        "full_loss": 1,
+        "offline_booking": 1,
+        "infeasible_booking": 1,
+        "public_fact_suppressed": 2,
+        "duplicate_risk": 3,
+        "tradeoff_mismatch": 3,
+        "wrong_action": 3,
+        "stale_index": 1,
+        "uncertainty_mismatch": 2
+      },
+      "seconds": 226.799
+    }
+  ]
+}

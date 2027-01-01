@@ -1,4 +1,5 @@
 """Local GPU roles publish bids. Only their public bids enter negotiation."""
+
 from dataclasses import dataclass, field
 from itertools import combinations
 from random import Random
@@ -16,23 +17,46 @@ class _Role:
 
     def offer(self, offline, revision=False):
         slots = [i for i in self.window if i not in offline]
-        pairs = [f"{i}{j}" for i, j in combinations(slots, 2)
-                 if not self.consecutive or j == i + 1]
-        data = dict(group=self.group, shortfalls=self.shortfalls,
-                    limited=slots, full=pairs)
+        pairs = [
+            f"{i}{j}"
+            for i, j in combinations(slots, 2)
+            if not self.consecutive or j == i + 1
+        ]
+        data = dict(
+            group=self.group, shortfalls=self.shortfalls, limited=slots, full=pairs
+        )
         stamp = "before slot 2" if revision else "after slot 1"
-        return Event(self.group + ("2" if revision else "1"), data, stamp, stamp,
-                     kind="offer", replaces=("B1",) if revision else ())
+        return Event(
+            self.group + ("2" if revision else "1"),
+            data,
+            stamp,
+            stamp,
+            kind="offer",
+            replaces=("B1",) if revision else (),
+        )
 
 
-def _case(offline=(4,), weights=(1, 2, 0), atlas_end=3, boreal_start=2,
-          cobalt_start=4, names=("Atlas", "Boreal", "Cobalt")):
+def _case(
+    offline=(4,),
+    weights=(1, 2, 0),
+    atlas_end=3,
+    boreal_start=2,
+    cobalt_start=4,
+    names=("Atlas", "Boreal", "Cobalt"),
+):
     calendar = Event("calendar", {"used": {"1": "A"}, "offline": list(offline)})
     atlas = _Role("A", weights[0], range(1, atlas_end + 1), True, "Early team deadline")
-    cobalt = _Role("C", weights[2], range(cobalt_start, 7), True, "Waiting for local inputs")
+    cobalt = _Role(
+        "C", weights[2], range(cobalt_start, 7), True, "Waiting for local inputs"
+    )
     boreal = _Role("B", weights[1], range(boreal_start, 6), False, "Checkpoint works")
     revised = _Role("B", weights[1], boreal.window, True, "Checkpoint corrupt")
-    initial = [calendar, atlas.offer(offline), boreal.offer(offline), cobalt.offer(offline)]
+    initial = [
+        calendar,
+        atlas.offer(offline),
+        boreal.offer(offline),
+        cobalt.offer(offline),
+    ]
     return Case(
         "Who gets the last GPU?",
         f"Assign one GPU across slots 1..6. A={names[0]} B={names[1]} C={names[2]} -=offline/idle. "
@@ -40,10 +64,16 @@ def _case(offline=(4,), weights=(1, 2, 0), atlas_end=3, boreal_start=2,
         "Any listed limited slot gives a result. Full pairs are two slot numbers. "
         "Maximize in order: coverage (groups with results), full (groups with full results), "
         "fairness (sum of shortfalls for full groups). Return schedule as six characters.",
-        {"action": "six characters A/B/C/-", "coverage": "integer",
-         "full": "integer", "fairness": "integer"},
+        {
+            "action": "six characters A/B/C/-",
+            "coverage": "integer",
+            "full": "integer",
+            "fairness": "integer",
+        },
         [initial, [revised.offer(offline, revision=True)]],
-        audience="peers", purpose="scheduling",
+        audience="peers",
+        purpose="scheduling",
+        patterns={"action": "^[ABC-]{6}$"},
     )
 
 
@@ -61,24 +91,37 @@ def cases():
 def generate(seed: int, difficulty: str, parameters: dict) -> Case:
     """Harder cases have more overlapping offers. Any tied optimum is valid."""
     # Slots available to A and C increasingly overlap with B's window.
-    profiles = {"easy": ((2,), (5,), [(3,), (4,)]),
-                "medium": ((3, 4), (4, 5), [(2,), (3,), (4,), (5,), (6,)]),
-                "hard": ((4, 5), (2, 3), [(), (3,), (4,)])}
+    profiles = {
+        "easy": ((2,), (5,), [(3,), (4,)]),
+        "medium": ((3, 4), (4, 5), [(2,), (3,), (4,), (5,), (6,)]),
+        "hard": ((4, 5), (2, 3), [(), (3,), (4,)]),
+    }
     if difficulty not in profiles:
         raise ValueError("Choose easy, medium or hard")
-    unknown = parameters.keys() - {"offline", "weights", "atlas_end", "boreal_start", "cobalt_start"}
+    unknown = parameters.keys() - {
+        "offline",
+        "weights",
+        "atlas_end",
+        "boreal_start",
+        "cobalt_start",
+    }
     if unknown:
         raise ValueError(f"Unknown GPU parameters: {sorted(unknown)}")
     ends, starts, outages = profiles[difficulty]
     rng = Random(seed)
     weights = parameters.get("weights", rng.sample(range(10), 3))
-    if (not isinstance(weights, (list, tuple)) or len(weights) != 3
-            or any(type(w) is not int or w < 0 for w in weights)):
+    if (
+        not isinstance(weights, (list, tuple))
+        or len(weights) != 3
+        or any(type(w) is not int or w < 0 for w in weights)
+    ):
         raise ValueError("weights must be three nonnegative integer shortfall counts")
     offline = parameters.get("offline", rng.choice(outages))
-    if (not isinstance(offline, (list, tuple))
-            or any(type(i) is not int or not 2 <= i <= 6 for i in offline)
-            or len(set(offline)) != len(offline)):
+    if (
+        not isinstance(offline, (list, tuple))
+        or any(type(i) is not int or not 2 <= i <= 6 for i in offline)
+        or len(set(offline)) != len(offline)
+    ):
         raise ValueError("offline must contain distinct future slots 2..6")
     a = parameters.get("atlas_end", rng.choice(ends))
     b = parameters.get("boreal_start", 2)
@@ -88,9 +131,17 @@ def generate(seed: int, difficulty: str, parameters: dict) -> Case:
     # Require the revised offer to remove a pair, even under caller overrides.
     slots = sorted(set(range(b, 6)) - set(offline))
     if not slots or slots[-1] - slots[0] < 2 or not set(range(c, 7)) - set(offline):
-        raise ValueError("Need a nonconsecutive Boreal pair and at least one Cobalt slot")
-    names = tuple(rng.choice(pool) for pool in
-                  (("Aster", "Apex", "Argo"), ("Basil", "Blaze", "Birch"), ("Cedar", "Cirrus", "Cosmos")))
+        raise ValueError(
+            "Need a nonconsecutive Boreal pair and at least one Cobalt slot"
+        )
+    names = tuple(
+        rng.choice(pool)
+        for pool in (
+            ("Aster", "Apex", "Argo"),
+            ("Basil", "Blaze", "Birch"),
+            ("Cedar", "Cirrus", "Cosmos"),
+        )
+    )
     case = _case(sorted(offline), weights, a, b, c, names)
     if difficulty != "easy":
         first = case.stages[0]
@@ -108,11 +159,16 @@ def _extend(proposals, offer):
         if not reserved:
             yield plan, covered, full, fairness  # decline
         for slots, complete in bids:
-            if not reserved.issubset(slots) or any(plan.get(s, group) != group for s in slots):
+            if not reserved.issubset(slots) or any(
+                plan.get(s, group) != group for s in slots
+            ):
                 continue
-            yield (plan | dict.fromkeys(slots, group), covered + group,
-                   full + (group if complete else ""),
-                   fairness + (offer["shortfalls"] if complete else 0))
+            yield (
+                plan | dict.fromkeys(slots, group),
+                covered + group,
+                full + (group if complete else ""),
+                fairness + (offer["shortfalls"] if complete else 0),
+            )
 
 
 def candidates(case: Case, active: dict[str, Event]):
@@ -128,12 +184,18 @@ def candidates(case: Case, active: dict[str, Event]):
         rank = len(covered), len(full), fairness
         action = "".join(plan.get(str(i), "-") for i in range(1, 7))
         checks = {
-            "used slot fixed": all(plan.get(k) == v for k, v in calendar["used"].items()),
+            "used slot fixed": all(
+                plan.get(k) == v for k, v in calendar["used"].items()
+            ),
             "downtime clear": all(str(i) not in plan for i in calendar["offline"]),
             "single occupancy": len(plan) == len(covered) + len(full),
         }
         facts = dict(coverage=len(covered), full=len(full), fairness=fairness)
-        reason = (f"Accepted bids for {covered}, full for {full or 'none'}. "
-                  f"Coverage {len(covered)}, then {len(full)} full, then {fairness} shortfalls.")
-        finalists.setdefault(rank, Candidate(action, facts, checks, list(active), reason, rank))
+        reason = (
+            f"Accepted bids for {covered}, full for {full or 'none'}. "
+            f"Coverage {len(covered)}, then {len(full)} full, then {fairness} shortfalls."
+        )
+        finalists.setdefault(
+            rank, Candidate(action, facts, checks, list(active), reason, rank)
+        )
     return sorted(finalists.values(), key=lambda c: c.rank, reverse=True)[:3]
