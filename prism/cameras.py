@@ -43,6 +43,11 @@ def cases():
     )
 
 
+def clock(stamp):
+    h, m, s = map(int, stamp.split(":"))
+    return (h * 60 + m) * 60 + s
+
+
 def worlds(case, active):
     timing = active["timing"].data
     lo, hi = timing["transit"]
@@ -51,12 +56,12 @@ def worlds(case, active):
             checks = {}
             if "flash" in active:
                 f = active["flash"].data
-                checks["flash agrees"] = int(f["B"][-2:]) - int(f["A"][-2:]) == offset
+                checks["flash agrees"] = clock(f["B"]) - clock(f["A"]) == offset
             for van, item in [("north", north), ("south", south)]:
                 seconds = (
-                    int(active[van].issued_at[-2:])
+                    clock(active[van].issued_at)
                     - offset
-                    - int(active[item].issued_at[-2:])
+                    - clock(active[item].issued_at)
                 )
                 checks[f"{item} to {van} in {seconds}s"] = lo <= seconds <= hi
             yield Candidate(

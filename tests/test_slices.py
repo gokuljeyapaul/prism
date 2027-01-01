@@ -40,3 +40,7 @@ def test_cycle():
 def test_rounding():
     assert evidence.pct([20000, 24900]) == 24
     assert evidence.pct([20000, 21900]) == 10
+
+
+def test_minute_boundary():
+    assert cameras.clock("16:03:02") - cameras.clock("16:02:55") == 7

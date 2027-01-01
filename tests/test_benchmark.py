@@ -88,8 +88,8 @@ def test_stage_gate():
 
 
 def test_all_replays_are_matched_and_rescore():
-    from prism.benchmark import REPORTS, replay
     from prism.arena import dataset
+    from prism.benchmark import REPORTS, replay
     from prism.model import prompt
 
     records = read(REPORTS / "live.jsonl")
