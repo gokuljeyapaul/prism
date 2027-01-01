@@ -5,7 +5,7 @@ import subprocess
 
 SECONDS = 5
 STYLE = """
-header,footer,#lab>*:not(#simulation),#story,#scores {display:none!important}
+header,footer,#guide,#lab>*:not(#simulation),#story,#scores {display:none!important}
 body{margin:0;padding:22px 44px;background:#f1f4f7;}
 main.wrap{width:100%;margin:0}
 #simulation{zoom:.82;box-shadow:none}

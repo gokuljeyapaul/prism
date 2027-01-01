@@ -50,7 +50,7 @@ header .bar {
   font-family: ui-monospace, Consolas, monospace;
 }
 .worlds span {
-  color: #6d798c;
+  color: var(--muted);
   font-size: 12px;
 }
 .worlds button[aria-pressed="true"] {

@@ -116,6 +116,7 @@ with sync_playwright() as runner:
     assert "Replay" in p.inner_text("#source") and "Live unavailable" in p.inner_text(
         "#status"
     )
+    assert "Live unavailable. Showing Replay" in p.inner_text("#decisionSource")
     p.unroute(pattern)
     p.route(
         pattern,

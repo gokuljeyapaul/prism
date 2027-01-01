@@ -56,7 +56,7 @@ def tour(browser, url, out, tmp, issues):
     page.goto(url)
     page.add_style_tag(
         content="""
-      #storyNav,.storyLinks,footer{display:none!important}
+      #guide,#storyNav,.storyLinks,footer{display:none!important}
       #story{padding-top:34px}
       .canvas{max-height:494px}
       .canvas.c5{gap:7px;padding:18px}

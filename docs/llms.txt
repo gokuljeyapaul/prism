@@ -1,0 +1,26 @@
+# PRISM Arena
+
+> A HackOrbit research prototype about making decisions with incomplete, delayed or restricted evidence. Five fictional simulations share one evidence engine. No orders, purchases or allocations are executed.
+
+## Explore
+
+- [Interactive application](https://gokuljeyapaul.github.io/prism/): A single page with four tabs. Story opens first. Choose an answer, follow the explanation, or use Listen to the story.
+- [Story transcript](https://raw.githubusercontent.com/gokuljeyapaul/prism/main/tools/narration.txt): Plain text introduction to all five challenges and the evaluation.
+- [Project documentation](https://github.com/gokuljeyapaul/prism#readme): Architecture, setup, model settings and limitations.
+- [Release recordings](https://github.com/gokuljeyapaul/prism/releases/latest): Narrated tour, subtitles, all-case walkthrough and coverage index.
+
+## Simulations
+
+Press checks a stale status before risking a duplicate print run. Memory tracks which material may appear in a public translation after withdrawal. Water checks whether a percentage claim uses the right totals. Cameras reconciles inconsistent clocks and ambiguous routes. GPU checks feasible allocations and fairness.
+
+In Simulations, choose a world and Scenario. With Replay, select Play responses, compare the saved decisions, Reveal verdict, then Next evidence. Each stage reveals more facts. Skipping a stage skips its verdict. The final stage offers Restart case. Visual previews do not change the recorded input.
+
+Research Lab can generate a case from edited inputs. Choose Run engine for deterministic Python via Pyodide, or select a live model for optional local WebLLM inference with WebGPU. Custom cases have no replay. Check the displayed source for fallback before attributing results to a model. Reveal verdict logs a result in the session. Export JSON saves session results.
+
+## Evidence and evaluation
+
+- [Published replay data](https://gokuljeyapaul.github.io/prism/data.js): JavaScript data for 65 episodes, 174 scored stages.
+- [Supplemental replay data](https://gokuljeyapaul.github.io/prism/supplement.js): 11 additional episodes, 30 stages, reported separately.
+- [Source and evaluators](https://github.com/gokuljeyapaul/prism/tree/main/prism): The engine checks visible evidence and supplies a recommendation. Independent evaluation uses the answer key after decisions. Replay files contain gold answers and must not be used as model prompts.
+
+Benchmarks reports strict structured decision passes, not prose quality. The recorded Qwen2.5 1.5B trial scored Direct 1/174, Prompted 0/174, PRISM with the model 169/174 and Engine alone 174/174. Stages within a case share evidence. These recorded results do not establish general model performance or an advantage over the engine alone. They are not fresh browser inference.

@@ -8,6 +8,12 @@
       content="Explore HackOrbit's five fictional problems with staged evidence, browser inference and replay."
     />
     <link rel="icon" href="data:," />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="llms.txt"
+      title="PRISM guide for language models"
+    />
     <title>PRISM Arena · HackOrbit</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="labs.css" />
@@ -19,6 +25,8 @@
     <script defer src="runtime.js"></script>
     <script defer src="research.js"></script>
     <link rel="stylesheet" href="story.css" />
+    <link rel="stylesheet" href="guide.css" />
+    <script defer src="guide.js"></script>
     <script defer src="viewer.js"></script>
     <script defer src="story.js"></script>
   </head>
@@ -38,10 +46,24 @@
           ><button id="researchTab" aria-pressed="false">Research Lab</button
           ><button id="scoresTab" aria-pressed="false">Benchmarks</button>
         </nav>
-        <a href="https://github.com/gokuljeyapaul/prism">GitHub</a>
+        <div class="utilities">
+          <a href="https://github.com/gokuljeyapaul/prism">GitHub</a>
+          <select id="theme" aria-label="Color theme">
+            <option value="light">☀ Light</option>
+            <option value="dark">☾ Dark</option>
+            <option value="contrast">◐ High contrast</option>
+          </select>
+        </div>
       </div>
     </header>
     <main class="wrap">
+      <aside id="guide" aria-label="Quick start">
+        <details>
+          <summary>How to use</summary>
+          <p id="tips"></p>
+        </details>
+        <ol id="steps"></ol>
+      </aside>
       <section id="story" aria-label="Guided introduction">
         <div id="journey"></div>
         <div class="spread" id="storyNav">
@@ -67,10 +89,6 @@
         </div>
       </section>
       <section id="lab" hidden>
-        <p class="guideHint" id="labHint">
-          Choose a case. Follow the evidence, play the recorded answers, then
-          reveal the verdict to see what passed.
-        </p>
         <div class="worlds" id="worlds" aria-label="World"></div>
         <section id="research" class="panel" hidden>
           <div class="bar">
@@ -175,6 +193,7 @@
               previews. Use Research Lab to generate new inputs.
             </p>
             <div id="answers" hidden>
+              <p id="decisionSource"></p>
               <div id="verdict" hidden aria-live="polite"></div>
               <div id="pair"></div>
               <details>
@@ -242,7 +261,8 @@
     </main>
     <footer class="wrap">
       HackOrbit · Fictional cases · Browser inference, verified replays and
-      deterministic tools · No live transactions
+      deterministic tools · No live transactions ·
+      <a href="llms.txt">LLM guide</a>
     </footer>
     <dialog id="zoom">
       <form method="dialog"><button>Close still</button></form>

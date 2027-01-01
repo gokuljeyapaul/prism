@@ -46,7 +46,7 @@ function busy(controller) {
   operation = controller;
   el("cancel").hidden = !controller;
   el("generate").disabled = !!controller;
-  el("compare").disabled = !!controller || !!snapshot;
+  el("compare").disabled = !!controller;
 }
 function stopOperation() {
   operation?.abort();
@@ -254,6 +254,7 @@ function show(i) {
   el("simulation").replaceChildren();
   PRISMLabs.mount(el("simulation"), current, i, chooseVariant);
   describeProvider();
+  if (el("labTab").getAttribute("aria-pressed") === "true") showGuide("lab");
   el("compare").disabled = false;
   el("next").disabled = stage === steps.length - 1;
   el("stage").textContent = "Stage " + (i + 1) + " of " + steps.length;
@@ -312,6 +313,9 @@ function play(result) {
   const [kind, ...details] = result.source.split(" · ");
   el("source").textContent = kind;
   el("model").textContent = details.join(" · ");
+  const fallback = providers.has(provider.value) && kind !== "Live";
+  el("decisionSource").textContent =
+    (fallback ? "Live unavailable. Showing " : "") + snapshot.source;
   const measured = !!snapshot.results.direct;
   el("prompted").parentElement.hidden = !measured;
 
@@ -336,9 +340,11 @@ function play(result) {
   );
   el("empty").hidden = true;
   el("answers").hidden = false;
-  el("compare").disabled = true;
+  el("compare").disabled = false;
+  el("compare").textContent = "Reveal verdict";
   el("judge").disabled = false;
-  el("decisions").scrollIntoView({ block: "nearest" });
+  el("judge").focus({ preventScroll: true });
+  el("decisions").scrollIntoView({ block: "start" });
 }
 function judge() {
   if (el("answers").hidden || el("judge").disabled) return;
@@ -364,7 +370,26 @@ function judge() {
   }
   box.hidden = false;
   el("judge").disabled = true;
-  box.scrollIntoView({ block: "nearest" });
+  el("compare").textContent = "View verdict";
+  const last = el("next").disabled;
+  const forward = node(
+    "button",
+    last ? "Restart case ↻" : "Next evidence →",
+    "primary",
+  );
+  forward.id = "continueStage";
+  forward.onclick = () => el(last ? "reset" : "next").click();
+  box.append(
+    node(
+      "p",
+      last
+        ? "Final stage. Restart or choose another scenario."
+        : el("stage").textContent,
+    ),
+    forward,
+  );
+  forward.focus({ preventScroll: true });
+  el("decisionSource").scrollIntoView({ block: "start" });
 }
 function score() {
   const subset = episodes.filter((e) =>
@@ -423,7 +448,7 @@ for (const tab of tabs) {
     el("research").hidden = tab !== "research";
     el("lab").hidden = tab === "scores" || tab === "story";
     el("story").hidden = tab !== "story";
-    el("labHint").hidden = tab !== "lab";
+    showGuide(tab);
     if (tab === "story" && operation) stopOperation();
     el("scores").hidden = tab !== "scores";
     if (tab === "scores") {
@@ -435,9 +460,20 @@ for (const tab of tabs) {
 provider.onchange = () => show(stage);
 el("split").onchange = score;
 el("scenario").onchange = () => changeCase();
-el("previous").onclick = () => show(stage - 1);
-el("reset").onclick = () => show(0);
-el("next").onclick = () => show(stage + 1);
-el("compare").onclick = compareStage;
+function revisit(index) {
+  show(index);
+  el("title").tabIndex = -1;
+  el("title").focus({ preventScroll: true });
+  el("title").scrollIntoView({ block: "start" });
+}
+el("previous").onclick = () => revisit(stage - 1);
+el("reset").onclick = () => revisit(0);
+el("next").onclick = () => revisit(stage + 1);
+el("compare").onclick = () => {
+  if (!snapshot) return compareStage();
+  if (el("verdict").hidden) return judge();
+  el("continueStage").focus({ preventScroll: true });
+  el("decisionSource").scrollIntoView({ block: "start" });
+};
 el("judge").onclick = judge;
 chooseWorld(worlds[0]);

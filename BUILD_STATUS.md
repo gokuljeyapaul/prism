@@ -56,3 +56,10 @@
 - First xhigh review reported 0 P0, 0 P1, 0 P2 and 2 P3 findings. Corrected the public caption graph and brought chapter text back into view during mobile narration. The expanded mobile test passed including seeks to 20, 90 and 135 seconds, plus the matching visitor replay link. Research checks passed across 13 generated stages with real Pyodide and a WebLLM double.
 - Independent xhigh re-review through 0b30cf3 found 0 P0, 0 P1, 0 P2 and 0 P3 issues. Final pytest passed 133 tests. Actionlint passed on the release workflow.
 - GitHub Pages published the guide. The public story test passed with narration and all 22 served assets matched the repository. The first release run stopped before publishing because Playwright 1.56 could not install dependencies on Ubuntu 26.04. Pinned the recording job to Ubuntu 24.04 and kept the reviewed tag immutable.
+
+## Guided controls and accessibility
+
+- Reproduced the disabled replay action. Added a verdict action, continuation, final restart, visible fallback source, four tab guides, persistent Light/Dark/High contrast choices and a linked llms.txt.
+- Local pytest passed 133 tests. Playwright checked all 76 cases and 204 stages, release frame layout across 204 stages, story audio and interactions, and keyboard replay and preference persistence at 320, 820 and 1280 pixels. Sampled axe checks for contrast, labels, select and button names across three themes returned no violations after correcting the world numbers. This is a partial accessibility check.
+- Research smoke passed 13 generated stages, export, simulated WebLLM, cancellation and fallback. Chromium rejected the CDN certificate here. Playwright intercepted only pinned Pyodide CDN requests and fulfilled them with the actual files fetched using curl with system trust. No production network behavior changed.
+- Independent xhigh review caught Next evidence contrast and fallback visibility after scrolling. Both fixed. Re-review returned zero P0, P1, P2 and P3 findings.

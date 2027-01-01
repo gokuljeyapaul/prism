@@ -1,0 +1,291 @@
+.utilities,
+#steps,
+#steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#theme {
+  margin: 0;
+  width: auto;
+  background: #202f47;
+  border-color: #8291aa;
+  color: white;
+  padding: 8px;
+  font-size: 13px;
+}
+#guide {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 16px;
+  padding: 10px 16px;
+  background: var(--tint);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+#guide details[open],
+#guide details[open] + #steps {
+  grid-column: 1 / -1;
+}
+#guide summary {
+  color: var(--green);
+  padding: 4px 0;
+}
+#tips {
+  color: var(--ink);
+  margin: 0 0 4px;
+  max-width: 97ch;
+}
+#steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;
+  column-gap: 22px;
+  counter-reset: step;
+}
+#steps li {
+  font-weight: 550;
+  font-size: 14px;
+  gap: 8px;
+}
+#steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  background: var(--green);
+  color: var(--on-green, white);
+  border-radius: 50%;
+  font: bold 12px/22px system-ui;
+  text-align: center;
+  min-width: 22px;
+}
+#story {
+  padding-top: 16px;
+}
+#decisionSource {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+#decisions,
+#decisionSource,
+#title {
+  scroll-margin-top: 14px;
+}
+footer a {
+  color: var(--green);
+}
+:focus-visible {
+  outline: 3px solid #1262dc;
+  outline-offset: 2px;
+}
+:is(header, #simulation) :focus-visible {
+  outline-color: #ffe379;
+}
+@media (max-width: 960px) {
+  header .bar {
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+  }
+  nav button {
+    flex: 1;
+  }
+}
+@media (max-width: 740px) {
+  #guide {
+    display: block;
+    padding: 7px 12px;
+  }
+  #steps {
+    gap: 6px 12px;
+    margin: 6px 0;
+  }
+  #steps li {
+    font-size: 13px;
+    gap: 5px;
+  }
+  #steps li::before {
+    min-width: 18px;
+    line-height: 18px;
+  }
+  .utilities {
+    gap: 6px;
+  }
+  .brand span {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  .utilities a {
+    font-size: 12px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 3px;
+  }
+  .brand svg {
+    width: 28px;
+  }
+  #theme {
+    padding: 7px 3px;
+    font-size: 12px;
+  }
+  #decisions .bar {
+    flex-wrap: wrap;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0c1423;
+  --surface: #172439;
+  --border: #61758c;
+  --ink: #f1f6ff;
+  --muted: #c4d0e1;
+  --green: #86e7cf;
+  --on-green: #062f29;
+  --tint: #123937;
+  --purple: #d3c4ff;
+  --alt: #282742;
+  --warn: #ffcf9e;
+  --warn-bg: #43281c;
+}
+:root[data-theme="contrast"] {
+  --page: black;
+  --surface: black;
+  --border: white;
+  --ink: white;
+  --muted: white;
+  --green: #ffec60;
+  --on-green: black;
+  --tint: #102239;
+  --purple: #8fefff;
+  --alt: black;
+  --warn: #8fefff;
+  --warn-bg: black;
+}
+:root:is([data-theme="dark"], [data-theme="contrast"]) {
+  color-scheme: dark;
+  & body,
+  & pre {
+    background: var(--page);
+  }
+  & .panel,
+  & button,
+  & select,
+  & #builder :is(input, select),
+  & #status:not(:empty) {
+    background: var(--surface);
+  }
+  & .worlds span,
+  & .chapter p {
+    color: var(--muted);
+  }
+  & #next,
+  & .chapter .lede {
+    color: var(--ink);
+  }
+  & .lesson,
+  & #pair article + article {
+    background: var(--tint);
+    color: var(--ink);
+    border-color: var(--green);
+  }
+  & article {
+    background: var(--alt);
+  }
+  & .bad,
+  & #diff:not(:empty) {
+    color: var(--warn);
+    background: var(--warn-bg);
+  }
+  & .primary,
+  & .worlds button[aria-pressed="true"],
+  & nav button[aria-pressed="true"] {
+    background: var(--green);
+    color: var(--on-green);
+    border-color: var(--green);
+  }
+  & .worlds button[aria-pressed="true"] span {
+    color: inherit;
+  }
+  & #progress i:not(.on),
+  & #chapters button[aria-pressed="false"]:after {
+    background: var(--border);
+  }
+  & :focus-visible {
+    outline-color: #ffdc67;
+  }
+}
+[data-theme="contrast"] {
+  & body {
+    font-size: 18px;
+  }
+  & header,
+  & #theme,
+  & #simulation,
+  & .canvas {
+    background: black;
+    border: 1px solid white;
+  }
+  & button,
+  & select,
+  & label,
+  & summary,
+  & #steps li,
+  & #stage,
+  & #builder :is(input, select),
+  & #verdict p,
+  & .event p,
+  & article p,
+  & dt,
+  & dd,
+  & #research p,
+  & #simulation small {
+    font-size: max(16px, 1rem);
+  }
+  & nav {
+    flex-wrap: wrap;
+  }
+  & nav button,
+  & #simulation button,
+  & #simulation select {
+    border-color: white;
+  }
+  & button[aria-pressed="true"] {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & #simulation button[aria-pressed="true"]:not(.network button) {
+    background: #ffec60;
+    color: black;
+  }
+  & #progress .on,
+  & #chapters button[aria-pressed="true"]:after {
+    outline: 2px solid white;
+  }
+  & #progress i:not(.on),
+  & #chapters button[aria-pressed="false"]:after {
+    background: #666;
+  }
+  & button:disabled {
+    opacity: 0.7;
+    border-style: dashed;
+  }
+  & .bar,
+  & .toolbar {
+    flex-wrap: wrap;
+  }
+  & .toolbar button {
+    white-space: normal;
+  }
+  & :focus-visible {
+    outline: 3px dashed #8fefff;
+  }
+}
+.posterScene aside p {
+  color: #365069;
+}

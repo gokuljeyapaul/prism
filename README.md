@@ -6,6 +6,10 @@ PRISM runs staged decision experiments with fictional evidence. Compare a direct
 
 Start with **Story** to decide what to do about a missing print order. Follow the ten short chapters at your own pace, or select **Listen to the story** and the guide will advance with the narration. Select **Open simulation** to inspect the original observations. The final chapter sets up a new water experiment. See the [latest release videos](https://github.com/gokuljeyapaul/prism/releases/latest).
 
+Each tab has a three- or four-step guide. Expand **How to use** for details. Choose **Light**, **Dark** or **High contrast** in the header. The preference stays in this browser when storage is available. A [plain-text guide for LLMs](https://gokuljeyapaul.github.io/prism/llms.txt) links to the transcript and evidence.
+
+In **Replay**, choose **Play responses → Reveal verdict → Next evidence**. The final verdict offers **Restart case**. The separate Next evidence button lets you skip a verdict.
+
 **Simulations** and **Research Lab** share one stage, evidence stream, inference selector and independent evaluator. Start with Replay for immediate results. Select Live to download a model on the current device. Under Research Lab, change a seed, difficulty or parameter and select Generate case. For example, set East P2 to 6000 and corrected West P2 to 18000 under Water, choose medium and inspect the company total at stage 3. Preview controls inside the graphics leave model inputs unchanged.
 
 | Selection | Execution | If unavailable |
@@ -101,7 +105,7 @@ The [supplement](reports/HACKORBIT.md) adds 11 scenarios and 30 stages. It has i
 - Cameras uses the four stills supplied on page 7 of the HackOrbit AI problem statements for the matching observations. Models receive text only. Adjust the offset and inspect both journeys together.
 - GPU lets you score draft calendars and replay deterministic delegates responding to public bids. Replay starts from the original proposal or preceding agreement. Private notes stay local. The language model separately sees the offers and proposes a schedule. The exchange is independent of the model trial.
 
-Run `python -m prism.hackorbit` to re-audit the supplement. With local inference configured, `python -m prism.hackorbit --local --out reports/my_trial` runs 90 new calls. Use a new output prefix for each run. Existing results are protected. For optional browser checks install Playwright with `python -m pip install playwright` and Chromium with `python -m playwright install chromium` if needed. Run `python tests/browser_smoke.py` with the local app running.
+Run `python -m prism.hackorbit` to re-audit the supplement. With local inference configured, `python -m prism.hackorbit --local --out reports/my_trial` runs 90 new calls. Use a new output prefix for each run. Existing results are protected. For optional browser checks install Playwright with `python -m pip install playwright` and Chromium with `python -m playwright install chromium` if needed. Run `python tests/browser_smoke.py` and `python tests/guide_smoke.py` with the local app running.
 
 ## Run experiments
 
