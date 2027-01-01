@@ -50,7 +50,8 @@
       "abstain_expected": 0,
       "proper_abstain": 0,
       "errors": {
-        "unsupported_source": 6,
+        "source_preference": 4,
+        "unsupported_source": 5,
         "blocked_selection": 2,
         "staff_access_denied": 1
       },
@@ -78,7 +79,8 @@
       "abstain_expected": 0,
       "proper_abstain": 0,
       "errors": {
-        "unsupported_source": 5,
+        "source_preference": 4,
+        "unsupported_source": 4,
         "blocked_selection": 2,
         "staff_access_denied": 1
       },
@@ -155,7 +157,8 @@
         "premature_cancellation": 3,
         "tradeoff_mismatch": 1,
         "missed_cancellation": 1,
-        "unsupported_source": 6,
+        "source_preference": 4,
+        "unsupported_source": 5,
         "blocked_selection": 2,
         "staff_access_denied": 1,
         "wrong_identity": 1
@@ -191,7 +194,8 @@
         "premature_cancellation": 3,
         "tradeoff_mismatch": 1,
         "missed_cancellation": 1,
-        "unsupported_source": 5,
+        "source_preference": 4,
+        "unsupported_source": 4,
         "blocked_selection": 2,
         "staff_access_denied": 1,
         "wrong_identity": 1
@@ -217,7 +221,8 @@
         "premature_cancellation": 3,
         "tradeoff_mismatch": 1,
         "missed_cancellation": 1,
-        "unsupported_source": 6,
+        "source_preference": 4,
+        "unsupported_source": 5,
         "blocked_selection": 2,
         "staff_access_denied": 1,
         "wrong_identity": 1
@@ -253,7 +258,8 @@
         "premature_cancellation": 3,
         "tradeoff_mismatch": 1,
         "missed_cancellation": 1,
-        "unsupported_source": 5,
+        "source_preference": 4,
+        "unsupported_source": 4,
         "blocked_selection": 2,
         "staff_access_denied": 1,
         "wrong_identity": 1

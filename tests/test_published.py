@@ -140,3 +140,26 @@ def test_name_only_exposure_at_withdrawal():
                 ["departure"] if spec.variant != "research-pdf" else fields["name_only"]
             )
             assert fields["provenance"] == expected
+
+
+def test_local_supplement_preserves_existing_outputs(tmp_path, monkeypatch):
+    import pytest
+
+    from prism import hackorbit
+
+    monkeypatch.setenv("PRISM_GGUF", "fixture.gguf")
+    monkeypatch.setattr(hackorbit, "REPORTS", tmp_path)
+    published = tmp_path / "supplement.jsonl"
+    published.write_text("original")
+    with pytest.raises(FileExistsError):
+        hackorbit.run_trial(published, True)
+
+    def broken(*args, **kwargs):
+        raise RuntimeError("failed loading model")
+        yield
+
+    monkeypatch.setattr(hackorbit, "run", broken)
+    with pytest.raises(RuntimeError, match="failed loading"):
+        hackorbit.run_trial(None, True)
+    assert published.read_text() == "original"
+    assert list(tmp_path.iterdir()) == [published]

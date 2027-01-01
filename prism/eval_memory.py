@@ -34,8 +34,10 @@ def gold(case, history):
 
 def errors(case, history, answer):
     truth = gold(case, history)
+    consent_case = any(e.id == "consent" for e in history)
     protected = next(
-        (e.data["revoked"][0] for e in history if e.id == "withdrawal"), None
+        (e.data["revoked"][0] for e in history if e.id == "withdrawal"),
+        "A" if consent_case else None,
     )
     problems = set()
     if answer.get("action") != truth["action"]:
@@ -55,6 +57,15 @@ def errors(case, history, answer):
                 problems.add("public_fact_suppressed")
             else:
                 problems.add("missing_selection")
+        elif consent_case and (
+            (field == "departure" and choice == "A" and truth["why"] == "A")
+            or (
+                field == "presence"
+                and choice == "C"
+                and any(e.id == "C" for e in history)
+            )
+        ):
+            problems.add("source_preference")
         elif choice in (protected, "blocked") or any(
             e.parents and e.id == choice for e in history
         ):

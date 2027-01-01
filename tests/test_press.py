@@ -148,3 +148,20 @@ def test_instruction_variations(key, expected):
 )
 def test_bounded_interpretation(text, policy):
     assert press.interpret(text) == policy
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Don't ever switch to navy.",
+        "Should I switch to navy?",
+        "I did not say switch to navy.",
+        "Do not call off R17.",
+        "Switch to navy?",
+        "Cancel only after my approval.",
+        "Use navy. Actually, don't.",
+        "We may have to stop.",
+    ],
+)
+def test_no_authority_from_embedded_commands(text):
+    assert press.interpret(text) == "ask"

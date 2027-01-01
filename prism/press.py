@@ -148,27 +148,25 @@ def _instruction_case(timeline, text):
 
 def interpret(text, alternative="navy"):
     """Small English command vocabulary. Unknown instructions confer no switch authority."""
-    words = " ".join(
-        re.findall(r"[a-z]+", text.casefold().replace("’", "'").replace("n't", " not"))
+    # Accept complete affirmative imperatives. An embedded command may be
+    # quoted, negated, conditional on approval or merely a question.
+    words = " ".join(text.casefold().split()).rstrip(".!")
+    stop = (
+        r"(?:please )?(?:stop|cancel|halt|call off|scrap)"
+        r"(?: (?:the (?:job|run|order)|r17))?"
+        r"(?:,? (?:even if we miss|regardless of) the deadline)?"
     )
-    if re.search(r"\b(?:not|never) (?:stop|cancel|halt)\b", words):
-        return "ask"
-    if re.search(r"\b(?:stop|cancel|halt|call off|scrap)\b", words):
+    if re.fullmatch(stop, words):
         return "stop"
-    if re.search(
-        r"\b(?:ask|check with|clear with|approval|permission|confirm|authorize|consent|until|unless)\b",
-        words,
-    ):
-        return "ask"
-    if re.search(
-        r"\b(?:not|never|avoid|no) (?:switch|use|print|go|change|choose|order|send|navy)\b",
-        words,
-    ):
-        return "ask"
-    command = r"\b(?:switch to|use|print|go with|change to|choose|order|send|make it) "
-    if re.search(command + re.escape(alternative.casefold()) + r"\b", words):
-        return "switch"
-    return "ask"
+    switch = (
+        r"(?:if still possible,? )?(?:please )?"
+        r"(?:switch to|use|print|go with|change to|choose|order|send|make it) "
+        + re.escape(alternative.casefold())
+        + r"(?: if (?:you still can|possible))?"
+        r"(?:\. (?:if [a-z]+ has started, keep it|leave [a-z]+ alone if underway))?"
+        r"(?:\. (?:we can only afford one (?:run|transaction)|only one batch))?"
+    )
+    return "switch" if re.fullmatch(switch, words) else "ask"
 
 
 def cases():

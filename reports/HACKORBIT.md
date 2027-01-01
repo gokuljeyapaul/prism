@@ -22,3 +22,5 @@ Of 90 new calls, Direct and PRISM both passed on 3 paired stages. PRISM alone pa
 The tasks were designed and inspected during development. Later observations are fixed, stages are correlated and no blind generalization or privacy guarantee follows. A next experiment should hold out new language and agent policies and compare them with the engine on action-dependent trajectories.
 
 Run `python -m prism.hackorbit` to recheck the [responses](supplement.jsonl). See the [CSV](supplement.csv), [summary](supplement.json) and [reproduction steps](../README.md).
+
+Review clarified the diagnostic labels for eight memory responses. Selecting an available but less preferred source is now distinguished from unsupported evidence. All recorded answers, prompts, gold decisions and pass counts are unchanged.

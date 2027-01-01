@@ -169,3 +169,21 @@ def test_pdf_field_permissions_and_name_filter(variant):
             assert "PRIVATE" not in repr(safe) and safe["why"] == "blocked"
             if index == 2:
                 assert report["C"]["provenance"] == ["presence"]
+
+
+def test_consent_source_preference_vs_missing_access():
+    agent = ReasoningEngine(memory, "research-pdf")
+
+    def judge(**updates):
+        return eval_memory.errors(
+            agent.case, agent.history, dict(agent.decide(), **updates)
+        )
+
+    assert judge(why="none") == ["staff_access_denied"]
+    assert judge(departure="A") == ["source_preference"]
+    assert judge(presence="C") == ["unsupported_source"]
+    agent.next().next()
+    assert judge(presence="C") == ["source_preference"]
+    agent.reset("visitor-pdf")
+    agent.next()
+    assert judge(departure="A") == ["blocked_selection"]

@@ -204,7 +204,7 @@ def build():
                 go = gr.Button("Run agents", variant="primary")
             if HAS_FULL:
                 gr.Markdown(
-                    "Qwen 1.5B covers base, Recorded scenarios and the HackOrbit supplement (press variants, memory -pdf and cameras narrowed). Qwen 0.5B covers base only. Recorded presets fix their own seed and difficulty. Use the reference or live inference for custom seeds."
+                    "Qwen 1.5B covers base, Recorded scenarios and the HackOrbit supplement (press except late-rejection, memory -pdf and cameras narrowed). Qwen 0.5B covers base only. Recorded presets fix their own seed and difficulty. Use the reference or live inference for custom seeds."
                 )
             question = gr.Markdown(task)
             with gr.Accordion("Received evidence · arrival order", open=True):

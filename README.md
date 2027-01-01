@@ -42,7 +42,7 @@ The [supplement](reports/HACKORBIT.md) adds 11 scenarios and 30 stages. It has i
 - Cameras uses the four stills supplied on page 7 of the HackOrbit AI problem statements for the matching observations. Models receive text only. Adjust the offset and inspect both journeys together.
 - GPU lets you score draft calendars and replay deterministic delegates responding to public bids. Replay starts from the original proposal or preceding agreement. Private notes stay local. The language model separately sees the offers and proposes a schedule. The exchange is independent of the model trial.
 
-Run `python -m prism.hackorbit` to re-audit the supplement. With local inference configured, `python -m prism.hackorbit --local --out reports/my_trial` runs 90 new calls. For optional browser checks install Playwright with `python -m pip install playwright` and Chromium with `python -m playwright install chromium` if needed. Run `python tests/browser_smoke.py` with the local app running.
+Run `python -m prism.hackorbit` to re-audit the supplement. With local inference configured, `python -m prism.hackorbit --local --out reports/my_trial` runs 90 new calls. Use a new output prefix for each run. Existing results are protected. For optional browser checks install Playwright with `python -m pip install playwright` and Chromium with `python -m playwright install chromium` if needed. Run `python tests/browser_smoke.py` with the local app running.
 
 ## Run experiments
 
