@@ -26,13 +26,17 @@ def main():
             if stage:
                 call("advance")
             call("execute", "Replay · Qwen 0.5B")
-            assert set(call("verdict")) == set(MODES)
+            assert set(call("verdict")) == set(MODES) | {"reference"}
             if (REPORTS / "full.json").exists():
                 call("execute", "Replay · Qwen 1.5B")
             scores = call("verdict")
-            assert set(scores) == set(MODES)
+            assert set(scores) == set(MODES) | {"reference"}
             print(name, stage + 1, {k: r["passed"] for k, r in scores.items()})
     call("lambda", "memory")
+    call("reset", "memory", "visitor-pdf", 7, "medium")
+    call("advance")
+    call("execute", "Replay · Qwen 1.5B")
+    assert call("verdict")["reference"]["passed"]
     call("reset", "memory", "exhibit", 7, "medium")
     call("execute", "Deterministic reference")
     assert call("verdict")["reference"]["passed"]

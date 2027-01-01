@@ -22,9 +22,12 @@ class _Role:
             for i, j in combinations(slots, 2)
             if not self.consecutive or j == i + 1
         ]
-        data = dict(
-            group=self.group, shortfalls=self.shortfalls, limited=slots, full=pairs
-        )
+        data = {
+            "group": self.group,
+            "shortfalls": self.shortfalls,
+            "limited": slots,
+            "full": pairs,
+        }
         stamp = "before slot 2" if revision else "after slot 1"
         return Event(
             self.group + ("2" if revision else "1"),
@@ -191,7 +194,7 @@ def candidates(case: Case, active: dict[str, Event]):
             "downtime clear": all(str(i) not in plan for i in calendar["offline"]),
             "single occupancy": len(plan) == len(covered) + len(full),
         }
-        facts = dict(coverage=len(covered), full=len(full), fairness=fairness)
+        facts = {"coverage": len(covered), "full": len(full), "fairness": fairness}
         reason = (
             f"Accepted bids for {covered}, full for {full or 'none'}. "
             f"Coverage {len(covered)}, then {len(full)} full, then {fairness} shortfalls."
@@ -247,3 +250,110 @@ def explain(active, answer):
             f"fairness {terms} = {sum(full.values())}"
         )
     return lines
+
+
+@dataclass(frozen=True)
+class _Delegate:
+    """One local voting context. Only this group's current bid is available."""
+
+    group: str
+    limited: list[int]
+    full: list[str]
+    shortfalls: int
+
+    def review(self, schedule):
+        slots = "".join(str(i) for i, g in enumerate(schedule, 1) if g == self.group)
+        if slots in self.full:
+            return (1, 1, self.shortfalls), f"full in {slots}"
+        if not slots:
+            return (0, 0, 0), "no booking"
+        if len(slots) == 1 and int(slots) in self.limited:
+            return (1, 0, 0), f"limited in {slots}"
+        return None, f"cannot commit to {slots}"
+
+    def reply(self, schedule, counter):
+        score, detail = self.review(schedule)
+        if score is None:
+            return (
+                False,
+                f"Decline · {detail}. Counteroffer · {self.review(counter)[1]}.",
+            )
+        return True, f"Accept · {detail}."
+
+
+def negotiate(active, proposal=None):
+    """Replay public bidding, then require each delegate's vote on the settlement.
+
+    This is a separate local simulation. It never appends votes to model evidence.
+    """
+    calendar = active["calendar"].data
+    bids = {e.data["group"]: e for e in active.values() if e.kind == "offer"}
+    delegates = [_Delegate(**bids[g].data) for g in "ABC"]
+    messages = []
+
+    def say(speaker, text):
+        messages.append({"speaker": speaker, "text": text})
+
+    def best(events):
+        return max(
+            (c for c in candidates(None, events) if all(c.checks.values())),
+            key=lambda c: c.rank,
+        )
+
+    if proposal is None:
+        proposal = "AABBCC"
+        if "B1" in bids["B"].replaces:
+            # active() drops B1. In this world its public offer was all pairs
+            # from the same single-slot bid. Rebuild that offer, not a gold plan.
+            data = bids["B"].data
+            pairs = [f"{i}{j}" for i, j in combinations(data["limited"], 2)]
+            prior = Event("B1", dict(data, full=pairs), kind="offer")
+            old = {e.id: e for e in (active["calendar"], bids["A"], prior, bids["C"])}
+            proposal = negotiate(old, "AABBCC")["schedule"]
+
+    winner = best(dict(sorted(active.items())))
+    if (
+        not isinstance(proposal, str)
+        or len(proposal) != 6
+        or set(proposal) - set("ABC-")
+    ):
+        say("Calendar", "Decline · expected six slot assignments.")
+    else:
+        say("Calendar", f"Proposal · {proposal}")
+        feasible = all(proposal[int(i) - 1] == g for i, g in calendar["used"].items())
+        feasible &= all(proposal[i - 1] == "-" for i in calendar["offline"])
+        if not feasible:
+            say("Calendar", "Decline · conflicts with used slots or downtime.")
+        for peer in delegates:
+            accepted, text = peer.reply(proposal, winner.action)
+            say(peer.group, text)
+            feasible &= accepted
+        if feasible:
+            scores = tuple(map(sum, zip(*(p.review(proposal)[0] for p in delegates))))
+            if scores == winner.rank:
+                return {
+                    "messages": messages,
+                    "schedule": proposal,
+                    "scores": list(scores),
+                    "accepted": True,
+                }
+            say(
+                "Calendar",
+                f"Decline · {scores} is below {winner.rank} by the lab rules.",
+            )
+
+    say(
+        "Calendar",
+        f"Counteroffer · {winner.action} · coverage, full, fairness {winner.rank}",
+    )
+    votes = []
+    for peer in delegates:
+        accepted, text = peer.reply(winner.action, winner.action)
+        say(peer.group, text)
+        votes.append(accepted)
+    return {
+        "messages": messages,
+        "schedule": winner.action,
+        "scores": list(winner.rank),
+        "accepted": all(votes),
+    }

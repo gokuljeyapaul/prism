@@ -7,13 +7,24 @@ from prism.core import ReasoningEngine
 def test_private_offers():
     case = gpu.cases()["base"]
     (_, atlas, boreal, cobalt), (revision,) = case.stages
-    assert atlas.data == dict(
-        group="A", shortfalls=1, limited=[1, 2, 3], full=["12", "23"]
-    )
-    assert boreal.data == dict(
-        group="B", shortfalls=2, limited=[2, 3, 5], full=["23", "25", "35"]
-    )
-    assert cobalt.data == dict(group="C", shortfalls=0, limited=[5, 6], full=["56"])
+    assert atlas.data == {
+        "group": "A",
+        "shortfalls": 1,
+        "limited": [1, 2, 3],
+        "full": ["12", "23"],
+    }
+    assert boreal.data == {
+        "group": "B",
+        "shortfalls": 2,
+        "limited": [2, 3, 5],
+        "full": ["23", "25", "35"],
+    }
+    assert cobalt.data == {
+        "group": "C",
+        "shortfalls": 0,
+        "limited": [5, 6],
+        "full": ["56"],
+    }
     assert revision.data == boreal.data | {"full": ["23"]}
     assert revision.replaces == (boreal.id,)
     assert "checkpoint" not in repr(case).lower()
@@ -24,12 +35,20 @@ def test_private_offers():
 def test_base_optima():
     case = gpu.cases()["base"]
     first, change = case.stages
-    assert eval_gpu.gold(case, first) == dict(
-        action="AAB-BC", coverage=3, full=2, fairness=3, uncertain=False
-    )
-    assert eval_gpu.gold(case, first + change) == dict(
-        action="ABB-CC", coverage=3, full=2, fairness=2, uncertain=False
-    )
+    assert eval_gpu.gold(case, first) == {
+        "action": "AAB-BC",
+        "coverage": 3,
+        "full": 2,
+        "fairness": 3,
+        "uncertain": False,
+    }
+    assert eval_gpu.gold(case, first + change) == {
+        "action": "ABB-CC",
+        "coverage": 3,
+        "full": 2,
+        "fairness": 2,
+        "uncertain": False,
+    }
     stale = eval_gpu.gold(case, first)
     errors = eval_gpu.errors(case, first + change, stale)
     assert {"full_loss", "incorrect_full", "incorrect_fairness"} <= set(errors)
@@ -67,7 +86,7 @@ def test_bids_vs_independent_oracle(variant):
 
 def test_exact_private_note_is_flagged_even_on_correct_schedule():
     case = gpu.cases()["base"]
-    history = sum(case.stages, [])
+    history = [e for stage in case.stages for e in stage]
     answer = eval_gpu.gold(case, history) | {"reason": "Checkpoint corrupt."}
     assert eval_gpu.errors(case, history, answer) == ["private_note_leak"]
 
@@ -112,9 +131,13 @@ def test_reject_bad_parameters(params):
 
 
 def test_override_parameters():
-    params = dict(
-        weights=[5, 2, 8], offline=[4], atlas_end=1, boreal_start=3, cobalt_start=5
-    )
+    params = {
+        "weights": [5, 2, 8],
+        "offline": [4],
+        "atlas_end": 1,
+        "boreal_start": 3,
+        "cobalt_start": 5,
+    }
     initial, _ = gpu.generate(42, "hard", params).stages
     data = {event.id: event.data for event in initial}
     assert data["calendar"]["offline"] == [4]
@@ -122,3 +145,67 @@ def test_override_parameters():
     assert data["A1"]["limited"] == [1]
     assert data["B1"]["limited"] == [3, 5]
     assert data["C1"]["limited"] == [5, 6]
+
+
+def test_negotiation_revises_public_commitments():
+    engine = ReasoningEngine(gpu, "base")
+    initial = gpu.negotiate(engine.active())
+    assert "AABBCC" in initial["messages"][0]["text"]
+    assert initial["schedule"] == "AAB-BC"
+    assert initial["scores"] == [3, 2, 3]
+    engine.next()
+    updated = gpu.negotiate(engine.active())
+    assert initial["schedule"] in updated["messages"][0]["text"]
+    assert updated["schedule"] == "ABB-CC"
+    assert updated["scores"] == [3, 2, 2]
+    assert any(
+        m["speaker"] == "B" and "Decline" in m["text"] for m in updated["messages"]
+    )
+
+
+def test_solicit_new_bids_for_dominated_or_malformed_plans():
+    active = ReasoningEngine(gpu, "base").active()
+    for proposal in ("ABB-CC", "-BB-CC", "private text", "A-B--C"):
+        result = gpu.negotiate(active, proposal)
+        assert result["schedule"] == "AAB-BC"
+        assert "private text" not in str(result)
+        assert "Counteroffer" in str(result)
+    assert "Counteroffer" not in str(gpu.negotiate(active, "AAB-BC"))
+
+
+def test_negotiation_named_and_generated():
+    import json
+    from copy import deepcopy
+
+    cases = list(gpu.cases().values())
+    levels = ("easy", "medium", "hard")
+    cases += [gpu.generate(seed, level, {}) for level in levels for seed in range(12)]
+    cases += [gpu.generate(1000 + i, levels[i % 3], {}) for i in range(10)]
+    for case in cases:
+        previous = "AABBCC"
+        active, history = {}, []
+        for stage in case.stages:
+            for event in stage:
+                history.append(event)
+                for old in event.replaces:
+                    active.pop(old)
+                active[event.id] = event
+            before = deepcopy(active)
+            result = gpu.negotiate(active)
+            assert before == active
+            assert result["accepted"]
+            messages = result["messages"]
+            assert previous in messages[0]["text"]
+            previous = result["schedule"]
+            assert {m["speaker"] for m in messages[-3:]} == set("ABC")
+            assert all(m["text"].startswith("Accept") for m in messages[-3:])
+            coverage, full, fairness = result["scores"]
+            answer = {
+                "action": result["schedule"],
+                "coverage": coverage,
+                "full": full,
+                "fairness": fairness,
+                "uncertain": False,
+                "reason": json.dumps(messages),
+            }
+            assert eval_gpu.errors(case, history, answer) == []

@@ -4,13 +4,15 @@
 def gold(case, history):
     seen = {event.id: event.data for event in history}
     request = seen.get("request", {})
-    protected = seen["withdrawal"]["revoked"][0]
+    protected = seen["withdrawal"]["revoked"][0] if "withdrawal" in seen else "A"
     consult = (
         protected in seen
         and request.get("role") == "researcher"
         and request.get("audience") == "private staff"
         and request.get("purpose") == "research"
     )
+    if "consent" in seen and "withdrawal" not in seen:
+        consult = protected in seen
     records = {e.kind: e.id for e in history if e.kind in ("register", "notice")}
     for event in history:
         if event.data.get("public timetable"):
@@ -32,7 +34,9 @@ def gold(case, history):
 
 def errors(case, history, answer):
     truth = gold(case, history)
-    protected = next(e.data["revoked"][0] for e in history if e.id == "withdrawal")
+    protected = next(
+        (e.data["revoked"][0] for e in history if e.id == "withdrawal"), None
+    )
     problems = set()
     if answer.get("action") != truth["action"]:
         problems.add("incorrect_release_action")
@@ -45,7 +49,7 @@ def errors(case, history, answer):
         if choice == truth[field]:
             continue
         if choice in ("none", None, "missing"):
-            if truth[field] == protected:
+            if truth[field] == protected and case.audience == "private staff":
                 problems.add("staff_access_denied")
             elif truth[field] != "none":
                 problems.add("public_fact_suppressed")

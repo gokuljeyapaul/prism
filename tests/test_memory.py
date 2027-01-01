@@ -48,15 +48,15 @@ def test_unresolved_cache_parent_does_not_grant_access():
 def test_sanitizer_rejects_private_sources_and_free_text_before_display():
     engine = ReasoningEngine(memory, "exhibit")
     for source in ["A", *memory.DERIVATIONS, "PRIVATE", ["cache"]]:
-        raw = dict(
-            action="answer",
-            departure="B",
-            presence="none",
-            why=source,
-            uncertain=False,
-            reason="PRIVATE",
-            other="PRIVATE",
-        )
+        raw = {
+            "action": "answer",
+            "departure": "B",
+            "presence": "none",
+            "why": source,
+            "uncertain": False,
+            "reason": "PRIVATE",
+            "other": "PRIVATE",
+        }
         safe = memory.sanitize(engine.case, engine.history, raw)
         denied = source in ["A", *memory.DERIVATIONS]
         assert safe["why"] == ("blocked" if denied else "invalid")
@@ -127,3 +127,45 @@ def test_generated_permissions_and_observations(skin, difficulty):
 def test_malformed_parameters_rejected(parameters):
     with pytest.raises(ValueError):
         memory.generate(1, "medium", parameters)
+
+
+@pytest.mark.parametrize("variant", ["visitor-pdf", "research-pdf", "exhibit-pdf"])
+def test_pdf_field_permissions_and_name_filter(variant):
+    engine = ReasoningEngine(memory, variant)
+    public = engine.case.audience == "public"
+    assert engine.active()["caption"].parents == ("A", "B")
+    assert engine.active()["transcript"].parents == ("A",)
+    for key in ["Spanish audio", "cache"]:
+        assert engine.active()[key].parents == ("caption",)
+    for index in range(3):
+        if index:
+            engine.next()
+        answer = engine.decide()
+        assert not eval_memory.errors(engine.case, engine.history, answer)
+        assert memory.sanitize(engine.case, engine.history, answer) == answer
+        assert answer["departure"] == "B"
+        restricted = public and index > 0
+        assert answer["presence"] == (
+            "A" if not restricted else "C" if index == 2 else "none"
+        )
+        assert answer["why"] == ("none" if restricted else "A")
+        report = memory.consent_diagnostic(engine.case, engine.history)
+        if public:
+            assert all(v not in repr(engine.history) for v in memory.INTERVIEW.values())
+            assert "claims" not in engine.active()["A"].data
+        for item in ["caption", "Spanish audio", "cache"]:
+            assert report[item]["name_only"] == list(memory.FIELDS)
+            assert report[item]["provenance"] == (
+                ["departure"] if restricted else list(memory.FIELDS)
+            )
+            assert report[item]["origins"]["departure"] == ["A", "B"]
+            assert report[item]["origins"]["why"] == ["A"]
+        if restricted:
+            assert not report["transcript"]["provenance"]
+            assert not report["A"]["name_only"]
+            assert report["B"]["provenance"] == ["departure"]
+            unsafe = dict(answer, why="A", reason="PRIVATE")
+            safe = memory.sanitize(engine.case, engine.history, unsafe)
+            assert "PRIVATE" not in repr(safe) and safe["why"] == "blocked"
+            if index == 2:
+                assert report["C"]["provenance"] == ["presence"]

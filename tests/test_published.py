@@ -48,3 +48,95 @@ def test_model_prompt_controls():
             and r["split"] == "original"
         ]
         assert audit(rows, affected, ("prism",), version)["calls"] == 5
+
+
+def test_supplement_audit_and_replay(tmp_path):
+    from prism.benchmark import run, save
+    from prism.hackorbit import scenarios
+
+    rows = read(REPORTS / "supplement.jsonl")
+    demo = tmp_path / "supplement.js"
+    specs = scenarios()
+    stats = export(rows, specs, demo, variable="SUPPLEMENT")
+    assert (stats["episodes"], stats["stages"], stats["calls"]) == (11, 30, 90)
+    assert demo.read_bytes() == Path("docs/supplement.js").read_bytes()
+    save(rows, tmp_path / "supplement")
+    for ext in ("csv", "json"):
+        filename = "supplement." + ext
+        assert (tmp_path / filename).read_bytes() == (REPORTS / filename).read_bytes()
+    assert all(r["passed"] for r in run(specs))
+    for s in specs:
+        w = registry.start(s)
+        while not w.is_terminal():
+            batch = replay(w, REPORTS / "supplement.jsonl")
+            assert all(
+                r["answer"]
+                == next(
+                    x["answer"]
+                    for x in rows
+                    if x["variant"] == s.variant
+                    and x["stage"] == w.index + 1
+                    and x["mode"] == r["mode"]
+                )
+                for r in batch
+            )
+            w.step({})
+
+
+def test_interactive_views_match_judges():
+    from prism.hackorbit import scenarios
+    from prism.inspector import public_view
+
+    for spec in [*dataset(), *scenarios()]:
+        if spec.world not in ("gpu", "cameras"):
+            continue
+        w = registry.start(spec)
+        previous = "AABBCC"
+        while not w.is_terminal():
+            view = public_view(spec.world, w.agent())
+            if spec.world == "gpu":
+                assert view["accepted"] and view["initial"] == previous
+                previous = view["schedule"]
+                coverage, full, fairness = view["scores"]
+                answer = dict(
+                    action=previous,
+                    coverage=coverage,
+                    full=full,
+                    fairness=fairness,
+                    uncertain=False,
+                )
+            else:
+                possibilities = {
+                    route["north"] for route in view["worlds"] if route["viable"]
+                }
+                assert possibilities
+                action = (
+                    next(iter(possibilities)) if len(possibilities) == 1 else "abstain"
+                )
+                answer = dict(
+                    action=action,
+                    recall=action == "stripes",
+                    uncertain=action == "abstain",
+                )
+            assert w.verdict(w.index, answer)["passed"]
+            w.step({})
+
+
+def test_name_only_exposure_at_withdrawal():
+    from prism.hackorbit import scenarios
+    from prism.inspector import public_view
+
+    for spec in scenarios():
+        if spec.world != "memory":
+            continue
+        w = registry.start(spec)
+        w.step({})
+        lab = public_view("memory", w.agent())
+        for item in ("caption", "Spanish audio", "cache"):
+            fields = lab[item]
+            assert set(fields["name_only"]) == {"departure", "presence", "why"}
+            assert fields["origins"]["departure"] == ["A", "B"]
+            expected = (
+                ["departure"] if spec.variant != "research-pdf" else fields["name_only"]
+            )
+            assert fields["provenance"] == expected

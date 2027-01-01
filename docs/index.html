@@ -1,54 +1,146 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Inspect staged evidence and compare recorded language model decisions in PRISM Arena.">
-<title>PRISM · Evidence lab</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="data.js"></script>
-<script defer src="viewer.js"></script>
-</head>
-<body>
-<header><div class="wrap bar">
-<div class="brand"><svg width="50" height="44" viewBox="0 0 60 50" aria-hidden="true">
-<path fill="#a5f0da" d="M1 44 25 3 30 12 12 44Z"/><path fill="#9d9af8" d="M17 44 33 17 39 26 28 44Z"/><path fill="#ffac74" d="M33 44 42 30 51 44Z"/>
-</svg>PRISM <span>Arena</span></div>
-<nav><button id="labTab" aria-pressed="true">Replay lab</button><button id="scoresTab" aria-pressed="false">Benchmarks</button></nav>
-<a href="https://github.com/gokuljeyapaul/prism">GitHub</a>
-</div></header>
-<main class="wrap">
-<div class="meta"><strong>● &nbsp; Recorded inference</strong><span id="model"></span></div>
-<section id="lab">
-<div class="worlds" id="worlds" aria-label="World"></div>
-<div class="headline"><div><div class="eyebrow" id="category"></div><h1 id="title"></h1></div>
-<label>Scenario<select id="scenario"></select></label></div>
-<div class="toolbar">
-<div id="progress"></div><span id="stage"></span>
-<button id="reset">Reset</button><button id="next">Next evidence →</button>
-</div>
-<details id="instructions"><summary>Task and decision rules</summary><p id="task"></p></details>
-<div class="grid">
-<section class="panel"><h2>Evidence <span class="sub" id="count"></span></h2><div id="events"></div></section>
-<section class="panel"><div class="bar"><h2>Decisions</h2><button id="compare" class="primary">Play responses</button></div>
-<p id="empty">Inspect the evidence, then play the three recorded responses for this stage.</p>
-<div id="answers" hidden>
-<div id="pair"></div>
-<details><summary>Prompted baseline</summary><div id="prompted"></div></details>
-<details><summary>Engine recommendation and checks</summary><div id="diff"></div><div id="math"></div><pre id="trace"></pre></details>
-<button class="primary" id="judge">Reveal verdict</button>
-<div id="verdict" hidden aria-live="polite"></div>
-</div></section>
-</div>
-</section>
-<section id="scores" hidden>
-<div class="headline"><div><div class="eyebrow">Independent evaluation</div><h1>Stage results</h1></div>
-<label>Dataset<select id="split"><option value="">All scenarios</option><option value="original">Originals</option><option value="variation">Generated</option><option value="transfer">Domain transfer</option></select></label></div>
-<div class="panel"><h2 id="totals"></h2><div class="scroll"><table><thead><tr><th>World</th><th>Direct</th><th>Prompted</th><th>PRISM</th></tr></thead><tbody id="summary"></tbody></table></div>
-<p id="paired"></p>
-<p>Each cell counts passes out of scored stages. A pass requires correct structured fields including uncertainty. Stages share evidence, so these observations are correlated. The judge does not grade prose quality.</p></div>
-</section>
-</main>
-<footer class="wrap">Fictional simulations · One fixed-seed trial · Replay only · No live requests or real transactions</footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore HackOrbit's five fictional problems with staged evidence and locally recorded model responses."
+    />
+    <title>PRISM Arena · HackOrbit</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="labs.css" />
+    <script defer src="data.js"></script>
+    <script defer src="supplement.js"></script>
+    <script defer src="labs.js"></script>
+    <script defer src="viewer.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="46" height="42" viewBox="0 0 60 50" aria-hidden="true">
+            <path fill="#a5f0da" d="M1 44 25 3 30 12 12 44Z" />
+            <path fill="#9d9af8" d="M17 44 33 17 39 26 28 44Z" />
+            <path fill="#ffac74" d="M33 44 42 30 51 44Z" /></svg
+          >PRISM <span>Arena</span>
+        </div>
+        <nav>
+          <button id="labTab" aria-pressed="true">Simulations</button
+          ><button id="scoresTab" aria-pressed="false">Benchmarks</button>
+        </nav>
+        <a href="https://github.com/gokuljeyapaul/prism">GitHub</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="lab">
+        <div class="worlds" id="worlds" aria-label="World"></div>
+        <div class="headline">
+          <div>
+            <div class="eyebrow" id="category"></div>
+            <h1 id="title"></h1>
+          </div>
+          <label>Scenario<select id="scenario"></select></label>
+        </div>
+        <div id="simulation"></div>
+        <div class="toolbar">
+          <button id="reset">Reset</button
+          ><button id="previous" aria-label="Previous evidence">Back</button>
+          <div id="progress"></div>
+          <span id="stage" aria-live="polite"></span>
+          <button id="next">Next evidence →</button>
+          <button id="compare" class="primary">Play responses</button>
+        </div>
+        <div class="meta">
+          <strong>● &nbsp; Recorded inference</strong><span id="model"></span>
+        </div>
+        <details id="instructions">
+          <summary>Task and decision rules</summary>
+          <p id="task"></p>
+        </details>
+        <div class="grid">
+          <section class="panel">
+            <h2>Evidence <span class="sub" id="count"></span></h2>
+            <div id="events"></div>
+          </section>
+          <section class="panel" id="decisions">
+            <div class="bar">
+              <h2>Decisions</h2>
+              <button id="judge" class="primary" disabled>
+                Reveal verdict
+              </button>
+            </div>
+            <p id="empty">
+              Explore the simulation, then play the recorded responses. Your
+              experiments do not change the model inputs.
+            </p>
+            <div id="answers" hidden>
+              <div id="verdict" hidden aria-live="polite"></div>
+              <div id="pair"></div>
+              <details>
+                <summary>Prompted baseline</summary>
+                <div id="prompted"></div>
+              </details>
+              <details>
+                <summary>Engine alone · recommendation and checks</summary>
+                <div id="diff"></div>
+                <div id="math"></div>
+                <pre id="trace"></pre>
+              </details>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="scores" hidden>
+        <div class="headline">
+          <div>
+            <div class="eyebrow">Independent evaluation</div>
+            <h1>Stage results</h1>
+          </div>
+          <label
+            >Dataset<select id="split">
+              <option value="">Published 65 scenarios</option>
+              <option value="original">Originals</option>
+              <option value="variation">Generated</option>
+              <option value="transfer">Domain transfer</option>
+              <option value="supplement">HackOrbit supplement</option>
+            </select></label
+          >
+        </div>
+        <div class="panel">
+          <h2 id="totals"></h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>World</th>
+                  <th>Direct</th>
+                  <th>Prompted</th>
+                  <th>PRISM + LLM</th>
+                  <th>Engine alone</th>
+                </tr>
+              </thead>
+              <tbody id="summary"></tbody>
+            </table>
+          </div>
+          <p id="paired"></p>
+          <p>
+            Passes out of scored stages. The judge checks structured facts,
+            actions and uncertainty. It does not grade prose. Stages share
+            evidence and are correlated. The model with PRISM receives the
+            engine’s recommendation. Engine alone uses no language model.
+          </p>
+          <p id="scoreNote"></p>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      HackOrbit · Fictional cases · Recorded local Qwen responses and
+      deterministic tools · No live transactions
+    </footer>
+    <dialog id="zoom">
+      <form method="dialog"><button>Close still</button></form>
+      <img id="large" alt="" />
+    </dialog>
+  </body>
 </html>

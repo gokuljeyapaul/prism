@@ -117,7 +117,7 @@ def aggregate(rows, dimensions=("world", "mode")):
     for r in rows:
         groups[tuple(r[k] for k in dimensions)].append(r)
     for group, batch in sorted(groups.items()):
-        errors = Counter(e for r in batch for e in set(r["errors"]))
+        errors = Counter(e for r in batch for e in sorted(set(r["errors"])))
         required = [r for r in batch if r["gold"]["action"] == "abstain"]
         unknown = [r for r in batch if r["gold"]["uncertain"]]
         yield dict(

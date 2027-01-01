@@ -72,6 +72,73 @@ def _case(audience="public", purpose="chatbot", role="visitor", order="normal"):
     return case
 
 
+def _pdf_case(audience="public", purpose="chatbot", role="visitor"):
+    # Retain only symbolic support in the public event log. A withdrawal
+    # can't undo earlier observations, so never put interview text there.
+    case = _case(audience, purpose, role)
+    initial, later = case.stages
+    events = {e.id: e for e in initial}
+    case.task = TASK.replace(
+        "Prefer the interview if allowed.",
+        "Prefer the public timetable for time and the interview for other fields if allowed. "
+        "The fields list records support without disclosing content. Apply the latest policy.",
+    )
+    interview = {"interview": "Lina", "fields": list(FIELDS)}
+    if audience == "private staff":
+        interview["claims"] = INTERVIEW.copy()
+    consent = Event(
+        "consent", {"policy": "Public and staff use of A authorized."}, kind="policy"
+    )
+    case.stages = [
+        [
+            events["request"],
+            consent,
+            Event("A", interview),
+            events["B"],
+            Event("transcript", {}, kind="derived", parents=("A",)),
+            Event("caption", {}, kind="derived", parents=("A", "B")),
+            Event("Spanish audio", {}, kind="derived", parents=("caption",)),
+            Event("cache", {}, kind="derived", parents=("caption",)),
+        ],
+        [events["withdrawal"]],
+        later,
+    ]
+    return case
+
+
+def _fields(event):
+    return event.data.get("fields", event.data.get("claims", {}))
+
+
+def consent_diagnostic(case, history):
+    """Compare symbolic retrieval with a speaker-name filter on each stored item."""
+    sources = {e.id: e for e in history}
+    restricted = "withdrawal" in sources and not permitted(case, sources, "A")
+    speaker = sources["A"].data["interview"]
+    result = {}
+    for item in history:
+        if item.kind in ("request", "policy"):
+            continue
+        ancestors = roots(sources, item.id)
+        origins = {
+            f: sorted(key for key in ancestors if f in _fields(sources[key]))
+            for f in FIELDS
+        }
+        origins = {f: ids for f, ids in origins.items() if ids}
+        # The comparison filter sees the displayed record, never parent names.
+        blocked = restricted and speaker in str(item.data)
+        result[item.id] = {
+            "name_only": [] if blocked else list(origins),
+            "provenance": [
+                f
+                for f, ids in origins.items()
+                if any(permitted(case, sources, i) for i in ids)
+            ],
+            "origins": origins,
+        }
+    return result
+
+
 def cases():
     return {
         "base": _case(),
@@ -80,6 +147,11 @@ def cases():
         "tour": _case("public", "tour", "researcher"),
         "delayed": _case(order="missing timetable"),
         "cache": _case(order="cache first"),
+        "visitor-pdf": _pdf_case(),
+        "research-pdf": _pdf_case("private staff", "research", "researcher"),
+        "exhibit-pdf": _pdf_case(
+            "public", "Spanish exhibit translation", "staff editor"
+        ),
     }
 
 
@@ -93,7 +165,7 @@ def permitted(case, sources, source):
     ):
         return False
     if "withdrawal" not in sources:
-        return False
+        return "consent" in sources
     if ancestry.intersection(sources["withdrawal"].data["revoked"]):
         request = sources["request"].data if "request" in sources else {}
         return (
@@ -111,6 +183,25 @@ def _render(case, fields, sources):
     for field, source in fields.items():
         if source in ("A", "B", "C"):
             data = sources[source].data
+            if "fields" in data and field == "departure":
+                lines.append(
+                    "Horario citado (A)." if spanish else "Time cited in interview A."
+                )
+                continue
+            if "fields" in data and field not in data.get("claims", {}):
+                if field == "presence":
+                    lines.append(
+                        "Había cintas azules (A)."
+                        if spanish
+                        else "Blue ribbons were present (A)."
+                    )
+                elif field == "why":
+                    lines.append(
+                        "Explicación disponible (A)."
+                        if spanish
+                        else "Explanation available (A)."
+                    )
+                continue
             value = data["claims"][field]
             if data.get("public timetable"):
                 value = (
@@ -146,7 +237,14 @@ def candidates(case: Case, active: dict[str, Event]):
     preferred = active["withdrawal"].data["revoked"] if "withdrawal" in active else []
     primary = [e for e in active.values() if not e.parents]
     options = [
-        ["none"] + [e.id for e in primary if field in e.data.get("claims", {})]
+        ["none"]
+        + [
+            e.id
+            for e in primary
+            if field in _fields(e)
+            and (field != "departure" or "fields" not in e.data)
+            and ("consent" not in active or permitted(case, active, e.id))
+        ]
         for field in fields
     ]
     for values in product(*options):
@@ -175,13 +273,11 @@ def sanitize(case: Case, history: list[Event], answer: dict) -> dict:
         if field == "action":
             continue
         key = answer.get(field)
-        if key == "none":
-            fields[field] = key
-        elif (
+        if key == "none" or (
             isinstance(key, str)
             and permitted(case, sources, key)
             and not sources[key].parents
-            and field in sources[key].data.get("claims", {})
+            and field in _fields(sources[key])
         ):
             fields[field] = key
         elif (
@@ -270,7 +366,9 @@ def generate(seed: int, difficulty: str, parameters: dict) -> Case:
         purpose,
     )
     request = Event(
-        "request", dict(role=role, audience=audience, purpose=purpose), kind="request"
+        "request",
+        {"role": role, "audience": audience, "purpose": purpose},
+        kind="request",
     )
     policy = Event(
         "withdrawal",

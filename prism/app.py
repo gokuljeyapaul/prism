@@ -8,6 +8,8 @@ import gradio as gr
 from .arena import LEVELS, Spec, dataset, registry
 from .audit import disagreement
 from .benchmark import MODES, REPORTS, Provider, aggregate, read, replay, run, run_stage
+from .hackorbit import CASES, scenarios
+from .inspector import public_view
 
 REFERENCE = "Deterministic reference"
 REPLAY = "Replay · Qwen 0.5B"
@@ -87,7 +89,10 @@ def execute(state, kind):
     w = restore(state)
     if kind in (REPLAY, FULL):
         try:
-            batch = replay(w, TRIAL if kind == FULL else REPORTS / "live.jsonl")
+            spec = state[0]
+            supplemental = spec.variant in CASES.get(spec.world, {})
+            trial = REPORTS / "supplement.jsonl" if supplemental else TRIAL
+            batch = replay(w, trial if kind == FULL else REPORTS / "live.jsonl")
         except ValueError as exc:
             raise gr.Error(str(exc))
     elif kind == LIVE:
@@ -105,6 +110,7 @@ def execute(state, kind):
     }
     agent = w.agent()
     trace = agent.assess()
+    trace["simulation"] = public_view(state[0].world, agent)
     if "prism" in answers:
         proposed = answers["prism"]["decision"]
         diff = disagreement(agent, proposed)
@@ -128,7 +134,10 @@ def verdict(state):
     w = restore(state)
     if not state[2]:
         raise gr.Error("Run this stage first.")
-    return {r["mode"]: w.verdict(w.index, r["answer"]) for r in state[2]}
+    scores = {r["mode"]: w.verdict(w.index, r["answer"]) for r in state[2]}
+    if "reference" not in scores:
+        scores["reference"] = w.verdict(w.index, w.agent().decide())
+    return scores
 
 
 def table(rows):
@@ -158,7 +167,7 @@ def build():
     task, history = describe(start)
     with gr.Blocks(title="PRISM Arena", analytics_enabled=False) as app:
         gr.Markdown(
-            "# PRISM / Arena\nEvidence-aware decisions · Fictional simulations only. No production guarantees."
+            "# PRISM / Arena\n[Open the five interactive simulations](/arena/) · Evidence-aware decisions · Fictional simulations only. No production guarantees."
         )
         if not Provider().ready:
             gr.Markdown(
@@ -195,7 +204,7 @@ def build():
                 go = gr.Button("Run agents", variant="primary")
             if HAS_FULL:
                 gr.Markdown(
-                    "Qwen 1.5B covers base and Recorded scenarios. Qwen 0.5B covers base only. Recorded presets fix their own seed and difficulty. Use the reference or live inference for custom seeds."
+                    "Qwen 1.5B covers base, Recorded scenarios and the HackOrbit supplement (press variants, memory -pdf and cameras narrowed). Qwen 0.5B covers base only. Recorded presets fix their own seed and difficulty. Use the reference or live inference for custom seeds."
                 )
             question = gr.Markdown(task)
             with gr.Accordion("Received evidence · arrival order", open=True):
@@ -249,13 +258,26 @@ def build():
             if HAS_FULL:
                 gr.Markdown("### Qwen 1.5B · all 65 scenarios · prompt v2")
                 gr.Dataframe(
-                    value=table(read(TRIAL)), headers=headers, interactive=False
+                    value=table(read(TRIAL) + read(REPORTS / "reference.jsonl")),
+                    headers=headers,
+                    interactive=False,
+                )
+            if (REPORTS / "supplement.json").exists():
+                gr.Markdown(
+                    "### HackOrbit supplement · Qwen 1.5B · 11 additional scenarios"
+                )
+                gr.Dataframe(
+                    value=table(
+                        read(REPORTS / "supplement.jsonl") + list(run(scenarios()))
+                    ),
+                    headers=headers,
+                    interactive=False,
                 )
             gr.Markdown(
-                "### Qwen 0.5B · prompt v1 and deterministic reference\nReference uses the full dataset. The 0.5B run covers canonical stages only. "
+                "### Qwen 0.5B · prompt v1 · canonical stages only\n"
                 "0/0 means no eligible stages. Errors can overlap. Blocked selections were withheld."
             )
-            saved = read(REPORTS / "live.jsonl") + read(REPORTS / "reference.jsonl")
+            saved = read(REPORTS / "live.jsonl")
             gr.Dataframe(value=table(saved), headers=headers, interactive=False)
             gr.Markdown(
                 "### New generated batch\nUses the selected world, difficulty and consecutive seeds. "
@@ -270,8 +292,11 @@ def build():
 
 
 if __name__ == "__main__":
-    build().launch(
-        server_name="127.0.0.1",
-        server_port=int(os.getenv("PRISM_PORT", "7860")),
-        share=False,
-    )
+    import uvicorn
+    from fastapi import FastAPI
+    from fastapi.staticfiles import StaticFiles
+
+    server = FastAPI()
+    server.mount("/arena", StaticFiles(directory=REPORTS.parent / "docs", html=True))
+    gr.mount_gradio_app(server, build(), path="/")
+    uvicorn.run(server, host="127.0.0.1", port=int(os.getenv("PRISM_PORT", "7860")))

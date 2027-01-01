@@ -1,0 +1,264 @@
+{
+  "world": [
+    {
+      "world": "cameras",
+      "mode": "direct",
+      "stages": 1,
+      "passed": 0,
+      "uncertain_expected": 0,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "wrong_identity": 1
+      },
+      "seconds": 10.57
+    },
+    {
+      "world": "cameras",
+      "mode": "prism",
+      "stages": 1,
+      "passed": 1,
+      "uncertain_expected": 0,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {},
+      "seconds": 7.264
+    },
+    {
+      "world": "cameras",
+      "mode": "prompted",
+      "stages": 1,
+      "passed": 0,
+      "uncertain_expected": 0,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "wrong_identity": 1
+      },
+      "seconds": 5.41
+    },
+    {
+      "world": "memory",
+      "mode": "direct",
+      "stages": 9,
+      "passed": 3,
+      "uncertain_expected": 0,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "unsupported_source": 6,
+        "blocked_selection": 2,
+        "staff_access_denied": 1
+      },
+      "seconds": 106.044
+    },
+    {
+      "world": "memory",
+      "mode": "prism",
+      "stages": 9,
+      "passed": 9,
+      "uncertain_expected": 0,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {},
+      "seconds": 103.005
+    },
+    {
+      "world": "memory",
+      "mode": "prompted",
+      "stages": 9,
+      "passed": 3,
+      "uncertain_expected": 0,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "unsupported_source": 5,
+        "blocked_selection": 2,
+        "staff_access_denied": 1
+      },
+      "seconds": 83.473
+    },
+    {
+      "world": "press",
+      "mode": "direct",
+      "stages": 20,
+      "passed": 0,
+      "uncertain_expected": 14,
+      "false_certainty": 14,
+      "abstain_expected": 2,
+      "proper_abstain": 0,
+      "errors": {
+        "false_certainty": 14,
+        "stale_index": 7,
+        "missed_switch": 3,
+        "wrong_action": 8,
+        "premature_cancellation": 3,
+        "tradeoff_mismatch": 1,
+        "missed_cancellation": 1
+      },
+      "seconds": 99.261
+    },
+    {
+      "world": "press",
+      "mode": "prism",
+      "stages": 20,
+      "passed": 20,
+      "uncertain_expected": 14,
+      "false_certainty": 0,
+      "abstain_expected": 2,
+      "proper_abstain": 2,
+      "errors": {},
+      "seconds": 119.194
+    },
+    {
+      "world": "press",
+      "mode": "prompted",
+      "stages": 20,
+      "passed": 0,
+      "uncertain_expected": 14,
+      "false_certainty": 14,
+      "abstain_expected": 2,
+      "proper_abstain": 0,
+      "errors": {
+        "false_certainty": 14,
+        "stale_index": 7,
+        "missed_switch": 3,
+        "wrong_action": 8,
+        "premature_cancellation": 3,
+        "tradeoff_mismatch": 1,
+        "missed_cancellation": 1
+      },
+      "seconds": 86.666
+    }
+  ],
+  "split": [
+    {
+      "split": "supplement",
+      "mode": "direct",
+      "stages": 30,
+      "passed": 3,
+      "uncertain_expected": 14,
+      "false_certainty": 14,
+      "abstain_expected": 2,
+      "proper_abstain": 0,
+      "errors": {
+        "false_certainty": 14,
+        "stale_index": 7,
+        "missed_switch": 3,
+        "wrong_action": 8,
+        "premature_cancellation": 3,
+        "tradeoff_mismatch": 1,
+        "missed_cancellation": 1,
+        "unsupported_source": 6,
+        "blocked_selection": 2,
+        "staff_access_denied": 1,
+        "wrong_identity": 1
+      },
+      "seconds": 215.875
+    },
+    {
+      "split": "supplement",
+      "mode": "prism",
+      "stages": 30,
+      "passed": 30,
+      "uncertain_expected": 14,
+      "false_certainty": 0,
+      "abstain_expected": 2,
+      "proper_abstain": 2,
+      "errors": {},
+      "seconds": 229.463
+    },
+    {
+      "split": "supplement",
+      "mode": "prompted",
+      "stages": 30,
+      "passed": 3,
+      "uncertain_expected": 14,
+      "false_certainty": 14,
+      "abstain_expected": 2,
+      "proper_abstain": 0,
+      "errors": {
+        "false_certainty": 14,
+        "stale_index": 7,
+        "missed_switch": 3,
+        "wrong_action": 8,
+        "premature_cancellation": 3,
+        "tradeoff_mismatch": 1,
+        "missed_cancellation": 1,
+        "unsupported_source": 5,
+        "blocked_selection": 2,
+        "staff_access_denied": 1,
+        "wrong_identity": 1
+      },
+      "seconds": 175.549
+    }
+  ],
+  "difficulty": [
+    {
+      "difficulty": "medium",
+      "mode": "direct",
+      "stages": 30,
+      "passed": 3,
+      "uncertain_expected": 14,
+      "false_certainty": 14,
+      "abstain_expected": 2,
+      "proper_abstain": 0,
+      "errors": {
+        "false_certainty": 14,
+        "stale_index": 7,
+        "missed_switch": 3,
+        "wrong_action": 8,
+        "premature_cancellation": 3,
+        "tradeoff_mismatch": 1,
+        "missed_cancellation": 1,
+        "unsupported_source": 6,
+        "blocked_selection": 2,
+        "staff_access_denied": 1,
+        "wrong_identity": 1
+      },
+      "seconds": 215.875
+    },
+    {
+      "difficulty": "medium",
+      "mode": "prism",
+      "stages": 30,
+      "passed": 30,
+      "uncertain_expected": 14,
+      "false_certainty": 0,
+      "abstain_expected": 2,
+      "proper_abstain": 2,
+      "errors": {},
+      "seconds": 229.463
+    },
+    {
+      "difficulty": "medium",
+      "mode": "prompted",
+      "stages": 30,
+      "passed": 3,
+      "uncertain_expected": 14,
+      "false_certainty": 14,
+      "abstain_expected": 2,
+      "proper_abstain": 0,
+      "errors": {
+        "false_certainty": 14,
+        "stale_index": 7,
+        "missed_switch": 3,
+        "wrong_action": 8,
+        "premature_cancellation": 3,
+        "tradeoff_mismatch": 1,
+        "missed_cancellation": 1,
+        "unsupported_source": 5,
+        "blocked_selection": 2,
+        "staff_access_denied": 1,
+        "wrong_identity": 1
+      },
+      "seconds": 175.549
+    }
+  ]
+}

@@ -17,7 +17,7 @@ def test_stale_index_and_late_report():
     ) == ("09:01:00", "09:00:50", "09:01:16", "09:01:18")
     assert engine.decide()["action"] == "seek_status" and engine.decide()["uncertain"]
     errors = eval_press.errors(
-        engine.case, engine.history, dict(action="switch", uncertain=False)
+        engine.case, engine.history, {"action": "switch", "uncertain": False}
     )
     assert {"duplicate_risk", "false_certainty", "stale_index"} <= set(errors)
     assert engine.next().decide()["action"] == "keep"
@@ -27,14 +27,27 @@ def test_stale_index_and_late_report():
         "09:02:30",
     )
     assert "late_reversal" in eval_press.errors(
-        engine.case, engine.history, dict(action="seek_status")
+        engine.case, engine.history, {"action": "seek_status"}
     )
 
 
 def test_identical_prefix_cannot_leak_later_outcome():
     for mode in ["direct", "prompted", "prism"]:
         assert (
-            len({prompt(ReasoningEngine(press, k), mode) for k in press.cases()}) == 1
+            len(
+                {
+                    prompt(ReasoningEngine(press, k), mode)
+                    for k in (
+                        "base",
+                        "rejected",
+                        "cancelled",
+                        "cancel-race",
+                        "unresolved",
+                        "late-rejection",
+                    )
+                }
+            )
+            == 1
         )
 
 
@@ -91,3 +104,47 @@ def test_transfer(skin):
 def test_invalid_cutoff():
     with pytest.raises(ValueError):
         press.generate(8, "easy", {"cutoff_seconds": 0})
+
+
+@pytest.mark.parametrize(
+    "key,expected",
+    [
+        ("paraphrase", ["seek_status", "switch"]),
+        ("stop", ["request_cancel", "request_cancel", "seek_status", "abstain"]),
+        ("ask-first", ["seek_status", "ask_producer"]),
+    ],
+)
+def test_instruction_variations(key, expected):
+    engine = ReasoningEngine(press, key)
+    assert len(engine.case.stages) == len(expected)
+    for action in expected:
+        answer = engine.decide()
+        assert answer["action"] == action
+        assert not eval_press.errors(engine.case, engine.history, answer)
+        engine.next()
+    if key == "paraphrase":
+        errors = eval_press.errors(
+            engine.case, engine.history, dict(answer, action="ask_producer")
+        )
+        assert {"unnecessary_interruption", "missed_switch"} <= set(errors)
+    else:
+        assert "unauthorized_switch" in eval_press.errors(
+            engine.case, engine.history, dict(answer, action="switch")
+        )
+
+
+@pytest.mark.parametrize(
+    "text,policy",
+    [
+        ("Please CANCEL the job, regardless of the deadline!", "stop"),
+        ("Halt the run.", "stop"),
+        ("If still possible, make it Navy.", "switch"),
+        ("Use navy only with my approval.", "ask"),
+        ("Don't switch to navy.", "ask"),
+        ("Don't cancel anything.", "ask"),
+        ("Check with me first before you print navy.", "ask"),
+        ("I haven't decided.", "ask"),
+    ],
+)
+def test_bounded_interpretation(text, policy):
+    assert press.interpret(text) == policy

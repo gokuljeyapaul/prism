@@ -28,9 +28,21 @@ pytest -q
 python -m prism.app
 ```
 
-Open http://127.0.0.1:7860. Set `PRISM_PORT` to change the port. In another terminal in the repository, run `.venv/bin/python smoke.py` with the server running. It checks all 12 canonical replays, a Spanish exhibit decision and a two-seed GPU batch through Gradio.
+Open http://127.0.0.1:7860/arena/ for the visual simulations or http://127.0.0.1:7860/ for Gradio. Set `PRISM_PORT` to change the port. In another terminal in the repository, run `.venv/bin/python smoke.py` with the server running. It checks all 12 canonical replays, the withdrawal supplement, a Spanish exhibit decision and a two-seed GPU batch through Gradio.
 
 **Replay** loads saved responses. Qwen 1.5B includes every dataset scenario. Use the Recorded presets in the scenario menu. The earlier 0.5B run covers base prompts only. **Deterministic reference** runs the engine without a model and works for every scenario. Use it for generated and transfer cases unless configured for live inference. **Live inference** requires explicit configuration. No credentials are needed for tests, the reference or replays.
+
+## HackOrbit experiments
+
+The [supplement](reports/HACKORBIT.md) adds 11 scenarios and 30 stages. It has its own score filter and leaves the published trial unchanged. The viewer uses browser-side exercises on received observations. Local experiments reset on each stage and never alter a saved response. The role selector switches between fictional scenarios. It provides no security boundary.
+
+- Press lets visitors preview a poster, replay elapsed time, try actions and compare an event’s issue and arrival times. The policy parser covers a small English vocabulary. Stop and renewed approval are separate labeled cases.
+- Memory traces the mixed caption through translations and the cache. Compare a speaker-name filter with field permissions across three roles. The diagnostic marks exposure by field without printing the story.
+- Water traces five reports to a shared pilot and compares total litres and litres per metre. Explore the effect of a replacement log. Chart values are approximate. The evaluation uses whole percentages rounded to nearest even.
+- Cameras uses the four stills supplied on page 7 of the HackOrbit AI problem statements for the matching observations. Models receive text only. Adjust the offset and inspect both journeys together.
+- GPU lets you score draft calendars and replay deterministic delegates responding to public bids. Replay starts from the original proposal or preceding agreement. Private notes stay local. The language model separately sees the offers and proposes a schedule. The exchange is independent of the model trial.
+
+Run `python -m prism.hackorbit` to re-audit the supplement. With local inference configured, `python -m prism.hackorbit --local --out reports/my_trial` runs 90 new calls. For optional browser checks install Playwright with `python -m pip install playwright` and Chromium with `python -m playwright install chromium` if needed. Run `python tests/browser_smoke.py` with the local app running.
 
 ## Run experiments
 
@@ -144,9 +156,9 @@ Next, use pre-registered unseen seeds, replicate with additional models, test ab
 
 ## Three-minute demo
 
-- **0:00–0:40** In the replay viewer choose Water. Play each stage and inspect the signed changes under Engine recommendation and checks. Show why the corrected company total changes from −20% to −5%.
-- **0:40–1:20** Choose GPU. Compare the shortfall sum for full-result groups before and after the revised offer. Reveal both verdicts.
-- **1:20–1:50** Choose Cameras. Compare ambiguity before calibration with the later seven-second offset.
-- **1:50–2:20** Choose Press. Contrast a receipt with an earlier event time against the final start.
-- **2:20–2:45** Choose Memory and generated seed 1008, stage 2. Inspect an unsupported source selected by the augmented model.
-- **2:45–3:00** Open Benchmarks. Filter by split and distinguish the three measured modes from the deterministic reference in Gradio.
+- **0:00–0:30** Open Press. Preview navy, try switching, then step past Started to the late Queued notice. Compare issue and arrival times.
+- **0:30–1:05** Open Memory. Step to withdrawal, select the caption and toggle Name filter. Switch between researcher and exhibit. Step again to show what the clipping restores.
+- **1:05–1:35** Open Water. Compare East total and intensity. Step forward and select Company at each stage to see −20% become −5%.
+- **1:35–2:05** Open Cameras. Zoom a still, compare +5 and +7 seconds, then reveal the flash. Explain why one assignment remains.
+- **2:05–2:35** Open GPU. Edit slot 2 and replay the starting proposal. Show agreement, advance and repeat. The full-result groups change and fairness goes from 3 to 2.
+- **2:35–3:00** Play responses and reveal the verdict. In Benchmarks compare both trial filters. Point out that the deterministic engine alone outperforms the augmented model on the published trial.
