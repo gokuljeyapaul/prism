@@ -73,3 +73,11 @@
 - Branch review fixes passed 188 tests and the three-theme browser smoke test. At 375×670, choosing C in episode 16 and restarting after the verdict both return focus to the visible task above the evidence. The final move focuses the result heading.
 - Added registration for compatible two-turn worlds, generators and judges outside the staged benchmark. The independent second and third reviews identified missing registration and hardcoded v1 UI labels. The medium-effort fixes include a second registration test and single-episode browser test. All 189 pytest tests passed. The frozen score report and recorded outputs were unchanged by these fixes.
 - Fourth independent xhigh review returned zero P0, P1, P2 or P3 findings. Final local run passed 189 tests and the browser challenge checks.
+
+## Branch v2
+
+- Froze the trial design and inference code before sampling in c7fe762. Two independently assigned domain authors produced ferry and festival generators with separate payoff implementations. Both mechanics agreed with the alternative judges across 36,000 development outcomes.
+- 59 deterministic v2 checks passed on development and new transfer inputs. The suite checks disjoint optimal moves, strict fixed-response loss, evidence isolation, all four selector choices and bounded verification. Started the matched local runs using pinned 1.5B and 7B GGUF checkpoints.
+- Both runs completed without retries. Replayed 179 small-model and 187 large-model calls. Verified prompt counts and digests with both pinned checkpoint vocabularies. The 7B primary comparison tied at 2/24. Checking direct 7B proposals scored 4/24. Full symbolic search scored 24/24.
+- All 250 pytest checks passed. The v2 Playwright test verified 648 policies and 192 model/aid views in each of three viewport/theme combinations.
+- First independent xhigh review reported one P3 methods wording issue. A medium-effort agent corrected the distinction between verifier scores and independent optimality flags, and documented the constant-A diagnostic. A separate second xhigh review returned zero P0–P3 findings. Final pytest passed 250 tests. V1, original replay, story, mobile guides and accessibility theme smoke checks remained green.

@@ -56,3 +56,47 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+#plans {
+  margin-top: 20px;
+  border-left: 5px solid var(--purple);
+}
+#plans summary,
+#plans a {
+  color: var(--purple);
+  font-size: 16px;
+  font-weight: 700;
+}
+#plans .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#plans label {
+  min-width: 0;
+  max-width: 100%;
+}
+#plans select {
+  min-width: 58px;
+}
+#plans pre {
+  max-height: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#plans tr:last-child {
+  background: transparent;
+  font-weight: normal;
+}
+#plans td,
+#plans th {
+  padding: 9px 6px;
+}
+#plans .branchGrid section {
+  min-width: 0;
+}
+#plans .branchGrid p {
+  color: var(--ink);
+}
+#plans #planTry {
+  margin-bottom: 0;
+}

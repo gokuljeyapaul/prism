@@ -32,6 +32,8 @@
     <script defer src="branch-data.js"></script>
     <script defer src="branch.js"></script>
     <link rel="stylesheet" href="branch.css" />
+    <script defer src="plans-data.js"></script>
+    <script defer src="plans.js"></script>
   </head>
   <body>
     <header>
@@ -214,8 +216,98 @@
         </div>
       </section>
       <section id="scores" hidden>
+        <details id="plans" class="panel">
+          <summary>Branch v2 · Can the model plan for both outcomes?</summary>
+          <p>
+            Choose a model and episode, inspect the proposed moves, then try a
+            different plan. This replay uses recorded local decisions. A pass
+            requires the best guaranteed start and the best response to each
+            shock.
+          </p>
+          <div class="filters">
+            <label
+              >Model<select id="planSize">
+                <option>7B</option>
+                <option>1.5B</option>
+              </select></label
+            >
+            <label>Episode<select id="planCase"></select></label>
+            <label
+              >Evidence aid<select id="planMode">
+                <option value="adaptive">Model-selected tool</option>
+                <option value="fixed">Fixed balances</option>
+                <option value="sham">Whitespace control</option>
+                <option value="direct">Direct</option>
+              </select></label
+            >
+          </div>
+          <div class="branchGrid">
+            <div>
+              <h2>What the model saw</h2>
+              <pre id="planFacts"></pre>
+              <p id="planTool"></p>
+              <pre id="planAid"></pre>
+            </div>
+            <section>
+              <h2>Three proposals</h2>
+              <p>
+                AYZ means start A, use Y if P happens and Z if Q happens. The
+                checker picks the highest lower score among these proposals.
+                Ties favor the larger sum, then earlier order.
+              </p>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Plan</th>
+                      <th>If P</th>
+                      <th>If Q</th>
+                      <th>Worst</th>
+                    </tr>
+                  </thead>
+                  <tbody id="proposals"></tbody>
+                </table>
+              </div>
+              <p id="planPicked" aria-live="polite"></p>
+              <h2>Try your own plan</h2>
+              <div class="filters">
+                <label>Start<select id="startPlan"></select></label>
+                <label>If P<select id="moveP"></select></label>
+                <label>If Q<select id="moveQ"></select></label>
+              </div>
+              <p id="planTry" aria-live="polite"></p>
+            </section>
+          </div>
+          <h2>Full plans solved across all episodes</h2>
+          <p>
+            Compare one proposal with three. The last column scores the
+            checker’s pick from those same three. Whitespace fills a 96-token
+            slot to match the assisted prompts. The adaptive method also spends
+            a separate tool-selection call.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aid</th>
+                  <th>One</th>
+                  <th>Three · model</th>
+                  <th>Three · checker</th>
+                </tr>
+              </thead>
+              <tbody id="planTotals"></tbody>
+            </table>
+          </div>
+          <p id="planReference"></p>
+          <a
+            href="https://github.com/gokuljeyapaul/prism/tree/main/reports/branch-v2"
+            >Read the study and raw logs →</a
+          >
+        </details>
         <details id="branch" class="panel">
-          <summary>Try the planning challenge · <span id="branchCount"></span></summary>
+          <summary>
+            Try the planning challenge · <span id="branchCount"></span>
+          </summary>
           <p>
             Pick a starting pair, see the shock, then choose your final move.
             Your first choice changes the second decision. See how you compare
@@ -232,8 +324,8 @@
               <details id="branchHelp">
                 <summary>See the partial PRISM aid</summary>
                 <p>
-                  Corrected balances after the listed shocks, before the
-                  final move.
+                  Corrected balances after the listed shocks, before the final
+                  move.
                 </p>
                 <pre id="branchAid"></pre>
               </details>

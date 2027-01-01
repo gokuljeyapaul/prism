@@ -2,6 +2,10 @@
 
 PRISM runs staged decision experiments with fictional evidence. Compare a direct language model, a prompted comparator and the same model with explicit evidence checks. Inspect the tool recommendation separately from what the model actually chose.
 
+## Branch v2 · Contingent planning
+
+[Read the 24-episode study](reports/branch-v2/README.md) or open **Benchmarks → Branch v2**. Compare one versus three proposals, direct evidence versus token-matched controls and model-selected tools, and the same candidates before and after symbolic checking. Try your own plan for both shocks. Direct 7B and adaptive 7B with checking each solved 2/24. Checking the direct proposals solved 4/24. The complete symbolic search solved 24/24. [Audit or repeat the local runs](reports/branch-v2/METHOD.md).
+
 ## Branch planning challenge
 
 [Explore the results](reports/branch/README.md) or open **Benchmarks → Try the planning challenge**. Make an irreversible choice, observe the shock and recover. The 24 frozen test episodes cover mural layout and console calibration. The models see raw events with or without a partial arithmetic aid. No recommended action is supplied. The paired runs compare local Qwen2.5 1.5B and 7B with each other, uniform play and two symbolic controls. These episode scores are separate from the original 174-stage trial. [Run and audit the track](reports/branch/METHOD.md).

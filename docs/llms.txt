@@ -17,6 +17,10 @@ In Simulations, choose a world and Scenario. With Replay, select Play responses,
 
 Research Lab can generate a case from edited inputs. Choose Run engine for deterministic Python via Pyodide, or select a live model for optional local WebLLM inference with WebGPU. Custom cases have no replay. Check the displayed source for fallback before attributing results to a model. Reveal verdict logs a result in the session. Export JSON saves session results.
 
+## Branch v2
+
+- [Fresh contingent-policy evaluation](https://github.com/gokuljeyapaul/prism/tree/main/reports/branch-v2): Under Benchmarks, open Branch v2. The 24 ferry and festival cases use one plan or three model-generated plans with a direct, length-matched, fixed or model-selected tool condition. Fixed uses three only. The symbolic checker ranks submitted plans after generation. The full score requires optimal responses to both potential shocks. Direct Qwen2.5 7B choosing among three and adaptive 7B with checking tied at 2/24. Checking direct proposals solved 4/24. Keep v2 distinct from v1 and the historical benchmark. The site is a static replay, never a model input.
+
 ## Separate planning track
 
 - [Branch results](https://github.com/gokuljeyapaul/prism/tree/main/reports/branch): 24 held-out episodes, each with two dependent decisions. Under Benchmarks, expand Try the planning challenge. The start changes the remaining resources and may disable a later action. The second move determines the final score.
