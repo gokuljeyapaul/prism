@@ -17,7 +17,12 @@ In Simulations, choose a world and Scenario. With Replay, select Play responses,
 
 Research Lab can generate a case from edited inputs. Choose Run engine for deterministic Python via Pyodide, or select a live model for optional local WebLLM inference with WebGPU. Custom cases have no replay. Check the displayed source for fallback before attributing results to a model. Reveal verdict logs a result in the session. Export JSON saves session results.
 
-## Evidence and evaluation
+## Separate planning track
+
+- [Branch results](https://github.com/gokuljeyapaul/prism/tree/main/reports/branch): 24 held-out episodes, each with two dependent decisions. Under Benchmarks, expand Try the planning challenge. The start changes the remaining resources and may disable a later action. The second move determines the final score.
+- [Protocol](https://github.com/gokuljeyapaul/prism/blob/main/reports/branch/PROTOCOL.md): Direct and partially assisted Qwen2.5 1.5B and 7B use the same rules. Partial PRISM supplies corrected balances only. An episode passes if the chosen start maximizes the worst-case payoff with optimal follow-up and the chosen final move is optimal for the actual branch. Keep this measure separate from the older stage counts. The browser challenge uses precomputed branches for human play. No browser model is evaluated on this track.
+
+## Historical evidence and evaluation
 
 - [Published replay data](https://gokuljeyapaul.github.io/prism/data.js): JavaScript data for 65 episodes, 174 scored stages.
 - [Supplemental replay data](https://gokuljeyapaul.github.io/prism/supplement.js): 11 additional episodes, 30 stages, reported separately.

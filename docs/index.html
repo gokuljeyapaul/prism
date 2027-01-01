@@ -29,6 +29,9 @@
     <script defer src="guide.js"></script>
     <script defer src="viewer.js"></script>
     <script defer src="story.js"></script>
+    <script defer src="branch-data.js"></script>
+    <script defer src="branch.js"></script>
+    <link rel="stylesheet" href="branch.css" />
   </head>
   <body>
     <header>
@@ -211,6 +214,70 @@
         </div>
       </section>
       <section id="scores" hidden>
+        <details id="branch" class="panel">
+          <summary>Try the planning challenge · <span id="branchCount"></span></summary>
+          <p>
+            Pick a starting pair, see the shock, then choose your final move.
+            Your first choice changes the second decision. See how you compare
+            with recorded local models.
+          </p>
+          <div class="bar">
+            <label>Challenge<select id="branchCase"></select></label>
+            <button id="branchReset">Start over</button>
+          </div>
+          <div class="branchGrid">
+            <div>
+              <p id="branchTask" tabindex="-1"></p>
+              <pre id="branchFacts"></pre>
+              <details id="branchHelp">
+                <summary>See the partial PRISM aid</summary>
+                <p>
+                  Corrected balances after the listed shocks, before the
+                  final move.
+                </p>
+                <pre id="branchAid"></pre>
+              </details>
+            </div>
+            <section>
+              <h2 id="branchTurn" tabindex="-1"></h2>
+              <p id="branchState"></p>
+              <div id="branchChoices"></div>
+              <div id="branchOutcome" hidden></div>
+            </section>
+          </div>
+          <h2>Which systems solved both decisions?</h2>
+          <p>
+            <span id="branchSample"></span> Plan checks the best worst-case
+            start. Finish checks the best move for the state that policy
+            reached. Both requires both decisions to pass.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Policy</th>
+                  <th>Plan</th>
+                  <th>Finish</th>
+                  <th>Both</th>
+                </tr>
+              </thead>
+              <tbody id="branchTotals"></tbody>
+            </table>
+          </div>
+          <p id="branchDelta"></p>
+          <p>
+            Uniform is a mathematical expectation. Greedy ignores the future
+            move. Lookahead plans for both shocks. The models received raw
+            evidence alone or with intermediate balances, never a recommended
+            action. Small, designed sample. The stage benchmark below uses a
+            different protocol.
+          </p>
+          <a
+            id="branchProtocol"
+            href="https://github.com/gokuljeyapaul/prism/tree/main/reports/branch"
+            >Read the protocol, logs and analysis →</a
+          >
+        </details>
         <div class="headline">
           <div>
             <div class="eyebrow">Independent evaluation</div>

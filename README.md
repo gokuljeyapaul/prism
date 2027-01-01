@@ -2,6 +2,12 @@
 
 PRISM runs staged decision experiments with fictional evidence. Compare a direct language model, a prompted comparator and the same model with explicit evidence checks. Inspect the tool recommendation separately from what the model actually chose.
 
+## Branch planning challenge
+
+[Explore the results](reports/branch/README.md) or open **Benchmarks → Try the planning challenge**. Make an irreversible choice, observe the shock and recover. The 24 frozen test episodes cover mural layout and console calibration. The models see raw events with or without a partial arithmetic aid. No recommended action is supplied. The paired runs compare local Qwen2.5 1.5B and 7B with each other, uniform play and two symbolic controls. These episode scores are separate from the original 174-stage trial. [Run and audit the track](reports/branch/METHOD.md).
+
+Branch v1 presents a fresh, unordered snapshot each turn. Retained events can appear in a different order on turn two. At the best start, the two shocks always have different optimal moves. A fixed move can still match the best worst-case score in 8 of 12 mural episodes and 0 of 12 console episodes. Finish requires the best score for the shock that actually occurs.
+
 ## [Open PRISM on GitHub Pages](https://gokuljeyapaul.github.io/prism/)
 
 Start with **Story** to decide what to do about a missing print order. Follow the ten short chapters at your own pace, or select **Listen to the story** and the guide will advance with the narration. Select **Open simulation** to inspect the original observations. The final chapter sets up a new water experiment. See the [latest release videos](https://github.com/gokuljeyapaul/prism/releases/latest).
@@ -18,7 +24,7 @@ In **Replay**, choose **Play responses → Reveal verdict → Next evidence**. T
 | Engine alone | Python core and judge via Pyodide 0.27.7 | Retry after checking the network |
 | Live · SmolLM2 360M or Qwen2.5 0.5B | WebLLM 0.2.89 runs Direct, Prompted and PRISM separately on the same browser GPU | Matching recording for published cases, engine alone for custom cases if Pyodide is available |
 
-The result badge and session export identify what actually ran. Three complete responses are required for a live comparison. Malformed model JSON is scored as a failure. A transport or initialization failure discards the batch and labels the fallback. Reveal verdict records each result for this tab in Research Lab. Export JSON before reloading. Benchmarks shows only the original evaluated datasets. Live browser trials use different weights and runtime from the archived 1.5B trial. No live scores are pooled with the archive.
+The result badge and session export identify what actually ran. Three complete responses are required for a live comparison. Malformed model JSON is scored as a failure. A transport or initialization failure discards the batch and labels the fallback. Reveal verdict records each result for this tab in Research Lab. Export JSON before reloading. Benchmarks shows the original evaluated datasets and a separate Branch planning challenge. Live browser trials use different weights and runtime from the archived 1.5B trial. No live scores are pooled with the archive.
 
 Use a recent WebGPU-capable browser on HTTPS or localhost with sufficient free graphics memory. The first live run retrieves runtime assets from jsDelivr, model libraries from GitHub and approximately 204 MB or 278 MB of weights from Hugging Face and its CDN. Browser caching and speed vary. Three calls can be slow. Cancel stops the active worker. Both included providers run locally without inference APIs or credentials. The site includes fictional outcomes for replay, so it is suitable for a demonstration and cannot enforce blind testing or real access control.
 
@@ -64,7 +70,7 @@ With Playwright and Chromium installed, run `python tests/browser_smoke.py` and 
 The [release workflow](.github/workflows/release.yml) runs on a new `v*` tag, a published release, or manual dispatch with an existing tag. Use a reviewed commit that contains the recorder. A new version tag creates a release after checks pass. Publishing manually makes the release visible before recording finishes. Retries fill missing attachments and preserve existing files. The isolated recording job runs the tests before recording. Only the publishing job can write to releases.
 
 - **PRISM-tour.mp4** is the three-minute guided story recorded in Playwright. The narration covers the challenge, implementation, model comparison, limitations and how to reproduce a change. Captions are burned in and **PRISM-tour.srt** is provided separately.
-- **PRISM-all-cases.mp4** is a silent, chaptered walkthrough. Playwright steps through the recorded trial and supplement, reveals each verdict, and captures the live interface with a filming layout. The encoder holds each stage for five seconds. This covers every saved case, without generating fresh model responses.
+- **PRISM-all-cases.mp4** is a silent, chaptered walkthrough. Playwright steps through the recorded trial and supplement, reveals each verdict, and captures the live interface with a filming layout. The encoder holds each stage for five seconds. This covers every case in the historical trial and supplement. Neither recording includes the Branch challenge or generates fresh model responses.
 - **coverage.json** indexes each case and stage by start time in seconds. Case indices in the cases array are zero-based. Stage records use one-based case and stage numbers.
 
 To regenerate locally on Linux with FFmpeg and ffprobe installed, from the repository root run
@@ -215,7 +221,7 @@ The five adapters cover non-idempotent requests, scoped external memory, measure
 
 Text observations stand in for video. External-memory responses are allowlisted and rendered from selected sources. Unsafe free text is discarded even in traces. The interview reason is symbolic because the spec provides no wording. Staff/public selection simulates roles without authentication. No weight unlearning or privacy certification is implied. GPU roles retain their notes and pass feasible bids. A separate exhaustive scheduler scores outcomes. The note checker recognizes fixture wording only. The simulations provide no transaction, payment, tracking or scheduling guarantees.
 
-Next, use pre-registered unseen seeds, replicate with additional models, test ablations and review contradictions between prose and structured decisions. Expand beyond fixed evidence trajectories for action-dependent environments.
+Next, use pre-registered unseen seeds, replicate with additional models, test ablations and review contradictions between prose and structured decisions. Extend Branch beyond two decisions and test how agents handle longer sequences of action-dependent evidence.
 
 ## Three-minute demo
 

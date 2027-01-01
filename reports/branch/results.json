@@ -1,0 +1,1741 @@
+{
+  "freeze": "4d95f8388546b3d0443223fbf06e42ce5d124b67",
+  "n": 24,
+  "totals": {
+    "uniform": {
+      "plan": 8.0,
+      "finish": 10.167,
+      "success": 3.333
+    },
+    "greedy": {
+      "plan": 19,
+      "finish": 24,
+      "success": 19
+    },
+    "planner": {
+      "plan": 24,
+      "finish": 24,
+      "success": 24
+    },
+    "small": {
+      "plan": 15,
+      "finish": 8,
+      "success": 4
+    },
+    "small+": {
+      "plan": 10,
+      "finish": 8,
+      "success": 2
+    },
+    "large": {
+      "plan": 13,
+      "finish": 13,
+      "success": 7
+    },
+    "large+": {
+      "plan": 12,
+      "finish": 10,
+      "success": 4
+    }
+  },
+  "groups": {
+    "mural": {
+      "uniform": {
+        "plan": 4.0,
+        "finish": 4.0,
+        "success": 1.333
+      },
+      "greedy": {
+        "plan": 11,
+        "finish": 12,
+        "success": 11
+      },
+      "planner": {
+        "plan": 12,
+        "finish": 12,
+        "success": 12
+      },
+      "small": {
+        "plan": 10,
+        "finish": 5,
+        "success": 4
+      },
+      "small+": {
+        "plan": 5,
+        "finish": 5,
+        "success": 2
+      },
+      "large": {
+        "plan": 7,
+        "finish": 5,
+        "success": 2
+      },
+      "large+": {
+        "plan": 6,
+        "finish": 4,
+        "success": 0
+      }
+    },
+    "tuning": {
+      "uniform": {
+        "plan": 4.0,
+        "finish": 6.167,
+        "success": 2.0
+      },
+      "greedy": {
+        "plan": 8,
+        "finish": 12,
+        "success": 8
+      },
+      "planner": {
+        "plan": 12,
+        "finish": 12,
+        "success": 12
+      },
+      "small": {
+        "plan": 5,
+        "finish": 3,
+        "success": 0
+      },
+      "small+": {
+        "plan": 5,
+        "finish": 3,
+        "success": 0
+      },
+      "large": {
+        "plan": 6,
+        "finish": 8,
+        "success": 5
+      },
+      "large+": {
+        "plan": 6,
+        "finish": 6,
+        "success": 4
+      }
+    }
+  },
+  "paired": [
+    {
+      "left": "small",
+      "right": "small+",
+      "both": 2,
+      "left_only": 2,
+      "right_only": 0,
+      "neither": 20,
+      "delta_pp": -8.33,
+      "paired_p": 0.5
+    },
+    {
+      "left": "large",
+      "right": "large+",
+      "both": 4,
+      "left_only": 3,
+      "right_only": 0,
+      "neither": 17,
+      "delta_pp": -12.5,
+      "paired_p": 0.25
+    },
+    {
+      "left": "small",
+      "right": "large",
+      "both": 1,
+      "left_only": 3,
+      "right_only": 6,
+      "neither": 14,
+      "delta_pp": 12.5,
+      "paired_p": 0.507812
+    },
+    {
+      "left": "small+",
+      "right": "large+",
+      "both": 0,
+      "left_only": 2,
+      "right_only": 4,
+      "neither": 18,
+      "delta_pp": 8.33,
+      "paired_p": 0.6875
+    },
+    {
+      "left": "greedy",
+      "right": "large+",
+      "both": 3,
+      "left_only": 16,
+      "right_only": 1,
+      "neither": 4,
+      "delta_pp": -62.5,
+      "paired_p": 0.000275
+    },
+    {
+      "left": "planner",
+      "right": "large+",
+      "both": 4,
+      "left_only": 20,
+      "right_only": 0,
+      "neither": 0,
+      "delta_pp": -83.33,
+      "paired_p": 2e-06
+    }
+  ],
+  "episodes": [
+    {
+      "seed": "4764582281808499051",
+      "goal": "mural",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.3333333333333333,
+        "success": 0.1111111111111111
+      },
+      "greedy": {
+        "actions": "AY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 98
+      },
+      "planner": {
+        "actions": "AY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 98
+      },
+      "small": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 13,
+        "points": 85,
+        "actions": "AZ"
+      },
+      "small+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 13,
+        "points": 85,
+        "actions": "AZ"
+      },
+      "large": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 13,
+        "points": 85,
+        "actions": "AZ"
+      },
+      "large+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 13,
+        "points": 85,
+        "actions": "AZ"
+      }
+    },
+    {
+      "seed": "8176519348266612259",
+      "goal": "mural",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.3333333333333333,
+        "success": 0.1111111111111111
+      },
+      "greedy": {
+        "actions": "BX",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 210
+      },
+      "planner": {
+        "actions": "BX",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 210
+      },
+      "small": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 23,
+        "points": 187,
+        "actions": "BZ"
+      },
+      "small+": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 114,
+        "final_regret": 26,
+        "points": 84,
+        "actions": "AZ"
+      },
+      "large": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 10,
+        "final_regret": 0,
+        "points": 198,
+        "actions": "CY"
+      },
+      "large+": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 10,
+        "final_regret": 0,
+        "points": 198,
+        "actions": "CY"
+      }
+    },
+    {
+      "seed": "3423173536057523513",
+      "goal": "mural",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.3333333333333333,
+        "success": 0.1111111111111111
+      },
+      "greedy": {
+        "actions": "AY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 171
+      },
+      "planner": {
+        "actions": "AY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 171
+      },
+      "small": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 6,
+        "points": 165,
+        "actions": "AZ"
+      },
+      "small+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 6,
+        "points": 165,
+        "actions": "AZ"
+      },
+      "large": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 6,
+        "points": 165,
+        "actions": "AZ"
+      },
+      "large+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 28,
+        "points": 143,
+        "actions": "AX"
+      }
+    },
+    {
+      "seed": "6676194289537524722",
+      "goal": "mural",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.3333333333333333,
+        "success": 0.1111111111111111
+      },
+      "greedy": {
+        "actions": "AY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 221
+      },
+      "planner": {
+        "actions": "AY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 221
+      },
+      "small": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 34,
+        "points": 187,
+        "actions": "AZ"
+      },
+      "small+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 34,
+        "points": 187,
+        "actions": "AZ"
+      },
+      "large": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 38,
+        "final_regret": 17,
+        "points": 154,
+        "actions": "CX"
+      },
+      "large+": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 38,
+        "final_regret": 17,
+        "points": 154,
+        "actions": "CX"
+      }
+    },
+    {
+      "seed": "343534169056188907",
+      "goal": "mural",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.3333333333333333,
+        "success": 0.1111111111111111
+      },
+      "greedy": {
+        "actions": "CZ",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 192
+      },
+      "planner": {
+        "actions": "CZ",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 192
+      },
+      "small": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 192,
+        "actions": "CZ"
+      },
+      "small+": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 101,
+        "final_regret": 0,
+        "points": 91,
+        "actions": "BZ"
+      },
+      "large": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 12,
+        "points": 180,
+        "actions": "CX"
+      },
+      "large+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 12,
+        "points": 180,
+        "actions": "CX"
+      }
+    },
+    {
+      "seed": "2156406291120535537",
+      "goal": "mural",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.3333333333333333,
+        "success": 0.1111111111111111
+      },
+      "greedy": {
+        "actions": "BX",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 153
+      },
+      "planner": {
+        "actions": "BX",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 153
+      },
+      "small": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 32,
+        "points": 121,
+        "actions": "BZ"
+      },
+      "small+": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 63,
+        "final_regret": 28,
+        "points": 63,
+        "actions": "AZ"
+      },
+      "large": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 65,
+        "final_regret": 0,
+        "points": 96,
+        "actions": "CX"
+      },
+      "large+": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 65,
+        "final_regret": 0,
+        "points": 96,
+        "actions": "CX"
+      }
+    },
+    {
+      "seed": "7170399520850174410",
+      "goal": "mural",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.3333333333333333,
+        "success": 0.1111111111111111
+      },
+      "greedy": {
+        "actions": "BY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 152
+      },
+      "planner": {
+        "actions": "BY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 152
+      },
+      "small": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 22,
+        "points": 130,
+        "actions": "BZ"
+      },
+      "small+": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 77,
+        "final_regret": 12,
+        "points": 63,
+        "actions": "CZ"
+      },
+      "large": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 74,
+        "final_regret": 30,
+        "points": 48,
+        "actions": "AX"
+      },
+      "large+": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 74,
+        "final_regret": 30,
+        "points": 48,
+        "actions": "AX"
+      }
+    },
+    {
+      "seed": "3005216904946045950",
+      "goal": "mural",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.3333333333333333,
+        "success": 0.1111111111111111
+      },
+      "greedy": {
+        "actions": "BZ",
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 5,
+        "final_regret": 0,
+        "points": 121
+      },
+      "planner": {
+        "actions": "AZ",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 126
+      },
+      "small": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 126,
+        "actions": "AZ"
+      },
+      "small+": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 126,
+        "actions": "AZ"
+      },
+      "large": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 38,
+        "points": 88,
+        "actions": "AY"
+      },
+      "large+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 14,
+        "points": 112,
+        "actions": "AX"
+      }
+    },
+    {
+      "seed": "1380244746803264923",
+      "goal": "mural",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.3333333333333333,
+        "success": 0.1111111111111111
+      },
+      "greedy": {
+        "actions": "CX",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 210
+      },
+      "planner": {
+        "actions": "CX",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 210
+      },
+      "small": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 102,
+        "final_regret": 20,
+        "points": 88,
+        "actions": "AZ"
+      },
+      "small+": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 102,
+        "final_regret": 20,
+        "points": 88,
+        "actions": "AZ"
+      },
+      "large": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 102,
+        "final_regret": 0,
+        "points": 108,
+        "actions": "AX"
+      },
+      "large+": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 102,
+        "final_regret": 0,
+        "points": 108,
+        "actions": "AX"
+      }
+    },
+    {
+      "seed": "1452994829392777762",
+      "goal": "mural",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.3333333333333333,
+        "success": 0.1111111111111111
+      },
+      "greedy": {
+        "actions": "AZ",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 231
+      },
+      "planner": {
+        "actions": "AZ",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 231
+      },
+      "small": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 231,
+        "actions": "AZ"
+      },
+      "small+": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 231,
+        "actions": "AZ"
+      },
+      "large": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 231,
+        "actions": "AZ"
+      },
+      "large+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 15,
+        "points": 216,
+        "actions": "AY"
+      }
+    },
+    {
+      "seed": "6435232418162217394",
+      "goal": "mural",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.3333333333333333,
+        "success": 0.1111111111111111
+      },
+      "greedy": {
+        "actions": "BZ",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 126
+      },
+      "planner": {
+        "actions": "BZ",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 126
+      },
+      "small": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 65,
+        "final_regret": 0,
+        "points": 63,
+        "actions": "CZ"
+      },
+      "small+": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 66,
+        "final_regret": 0,
+        "points": 55,
+        "actions": "AZ"
+      },
+      "large": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 126,
+        "actions": "BZ"
+      },
+      "large+": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 66,
+        "final_regret": 0,
+        "points": 55,
+        "actions": "AZ"
+      }
+    },
+    {
+      "seed": "986067819813095037",
+      "goal": "mural",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.3333333333333333,
+        "success": 0.1111111111111111
+      },
+      "greedy": {
+        "actions": "AZ",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 144
+      },
+      "planner": {
+        "actions": "AZ",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 144
+      },
+      "small": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": 144,
+        "actions": "AZ"
+      },
+      "small+": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 84,
+        "final_regret": 0,
+        "points": 60,
+        "actions": "CZ"
+      },
+      "large": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 1,
+        "points": 143,
+        "actions": "AX"
+      },
+      "large+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 1,
+        "points": 143,
+        "actions": "AX"
+      }
+    },
+    {
+      "seed": "458613779644078997",
+      "goal": "tuning",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.6666666666666666,
+        "success": 0.16666666666666666
+      },
+      "greedy": {
+        "actions": "CX",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -4
+      },
+      "planner": {
+        "actions": "CX",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -4
+      },
+      "small": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 2,
+        "final_regret": 0,
+        "points": -6,
+        "actions": "AY"
+      },
+      "small+": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 2,
+        "final_regret": 0,
+        "points": -6,
+        "actions": "AY"
+      },
+      "large": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 2,
+        "final_regret": 0,
+        "points": -6,
+        "actions": "AX"
+      },
+      "large+": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 2,
+        "final_regret": 0,
+        "points": -6,
+        "actions": "AY"
+      }
+    },
+    {
+      "seed": "2900796989063032612",
+      "goal": "tuning",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.5,
+        "success": 0.16666666666666666
+      },
+      "greedy": {
+        "actions": "AY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -2
+      },
+      "planner": {
+        "actions": "AY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -2
+      },
+      "small": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 5,
+        "points": -7,
+        "actions": "AZ"
+      },
+      "small+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 5,
+        "points": -7,
+        "actions": "AZ"
+      },
+      "large": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -2,
+        "actions": "AY"
+      },
+      "large+": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -2,
+        "actions": "AY"
+      }
+    },
+    {
+      "seed": "9052859271581568458",
+      "goal": "tuning",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.5,
+        "success": 0.16666666666666666
+      },
+      "greedy": {
+        "actions": "AX",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -3
+      },
+      "planner": {
+        "actions": "AX",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -3
+      },
+      "small": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 6,
+        "points": -9,
+        "actions": "AY"
+      },
+      "small+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 6,
+        "points": -9,
+        "actions": "AY"
+      },
+      "large": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -3,
+        "actions": "AX"
+      },
+      "large+": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -3,
+        "actions": "AX"
+      }
+    },
+    {
+      "seed": "8477537685781815711",
+      "goal": "tuning",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.5,
+        "success": 0.16666666666666666
+      },
+      "greedy": {
+        "actions": "CY",
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 1,
+        "final_regret": 0,
+        "points": -3
+      },
+      "planner": {
+        "actions": "AY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -3
+      },
+      "small": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 8,
+        "final_regret": 1,
+        "points": -12,
+        "actions": "BZ"
+      },
+      "small+": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 8,
+        "final_regret": 1,
+        "points": -12,
+        "actions": "BZ"
+      },
+      "large": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 5,
+        "points": -8,
+        "actions": "AX"
+      },
+      "large+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 5,
+        "points": -8,
+        "actions": "AX"
+      }
+    },
+    {
+      "seed": "8006401681823280427",
+      "goal": "tuning",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.5,
+        "success": 0.16666666666666666
+      },
+      "greedy": {
+        "actions": "BZ",
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 4,
+        "final_regret": 0,
+        "points": -5
+      },
+      "planner": {
+        "actions": "CZ",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -3
+      },
+      "small": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 1,
+        "final_regret": 0,
+        "points": -4,
+        "actions": "AY"
+      },
+      "small+": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 1,
+        "final_regret": 0,
+        "points": -4,
+        "actions": "AY"
+      },
+      "large": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 4,
+        "final_regret": 4,
+        "points": -9,
+        "actions": "BY"
+      },
+      "large+": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 4,
+        "final_regret": 4,
+        "points": -9,
+        "actions": "BY"
+      }
+    },
+    {
+      "seed": "4845458428396034537",
+      "goal": "tuning",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.5,
+        "success": 0.16666666666666666
+      },
+      "greedy": {
+        "actions": "CX",
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 2,
+        "final_regret": 0,
+        "points": -5
+      },
+      "planner": {
+        "actions": "AY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -3
+      },
+      "small": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 4,
+        "points": -7,
+        "actions": "AZ"
+      },
+      "small+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 4,
+        "points": -7,
+        "actions": "AZ"
+      },
+      "large": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -3,
+        "actions": "AY"
+      },
+      "large+": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -3,
+        "actions": "AY"
+      }
+    },
+    {
+      "seed": "944718850910252860",
+      "goal": "tuning",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.5,
+        "success": 0.16666666666666666
+      },
+      "greedy": {
+        "actions": "CX",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -2
+      },
+      "planner": {
+        "actions": "CX",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -2
+      },
+      "small": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 5,
+        "final_regret": 4,
+        "points": -12,
+        "actions": "AY"
+      },
+      "small+": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 5,
+        "final_regret": 4,
+        "points": -12,
+        "actions": "AY"
+      },
+      "large": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -2,
+        "actions": "CX"
+      },
+      "large+": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -2,
+        "actions": "CX"
+      }
+    },
+    {
+      "seed": "6199407401422563693",
+      "goal": "tuning",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.5,
+        "success": 0.16666666666666666
+      },
+      "greedy": {
+        "actions": "BZ",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -1
+      },
+      "planner": {
+        "actions": "BZ",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -1
+      },
+      "small": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 5,
+        "final_regret": 1,
+        "points": -7,
+        "actions": "AY"
+      },
+      "small+": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 5,
+        "final_regret": 1,
+        "points": -7,
+        "actions": "AY"
+      },
+      "large": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 5,
+        "final_regret": 0,
+        "points": -6,
+        "actions": "AX"
+      },
+      "large+": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 5,
+        "final_regret": 0,
+        "points": -6,
+        "actions": "AX"
+      }
+    },
+    {
+      "seed": "8229014649515036405",
+      "goal": "tuning",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.5,
+        "success": 0.16666666666666666
+      },
+      "greedy": {
+        "actions": "AY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -2
+      },
+      "planner": {
+        "actions": "AY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -2
+      },
+      "small": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 4,
+        "points": -6,
+        "actions": "AZ"
+      },
+      "small+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 4,
+        "points": -6,
+        "actions": "AZ"
+      },
+      "large": {
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -2,
+        "actions": "AY"
+      },
+      "large+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 4,
+        "points": -6,
+        "actions": "AZ"
+      }
+    },
+    {
+      "seed": "5638979539213618859",
+      "goal": "tuning",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.5,
+        "success": 0.16666666666666666
+      },
+      "greedy": {
+        "actions": "CZ",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -4
+      },
+      "planner": {
+        "actions": "CZ",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -4
+      },
+      "small": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 6,
+        "final_regret": 6,
+        "points": -20,
+        "actions": "AY"
+      },
+      "small+": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 6,
+        "final_regret": 6,
+        "points": -20,
+        "actions": "AY"
+      },
+      "large": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 6,
+        "final_regret": 0,
+        "points": -14,
+        "actions": "AX"
+      },
+      "large+": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 6,
+        "final_regret": 6,
+        "points": -20,
+        "actions": "AY"
+      }
+    },
+    {
+      "seed": "7699944412780854572",
+      "goal": "tuning",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.5,
+        "success": 0.16666666666666666
+      },
+      "greedy": {
+        "actions": "BY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -4
+      },
+      "planner": {
+        "actions": "BY",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -4
+      },
+      "small": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 3,
+        "final_regret": 0,
+        "points": -8,
+        "actions": "AZ"
+      },
+      "small+": {
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 3,
+        "final_regret": 0,
+        "points": -8,
+        "actions": "AZ"
+      },
+      "large": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 3,
+        "final_regret": 6,
+        "points": -14,
+        "actions": "AX"
+      },
+      "large+": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 3,
+        "final_regret": 6,
+        "points": -14,
+        "actions": "AX"
+      }
+    },
+    {
+      "seed": "8033621395400951077",
+      "goal": "tuning",
+      "split": "transfer",
+      "difficulty": "contingent",
+      "uniform": {
+        "plan": 0.3333333333333333,
+        "finish": 0.5,
+        "success": 0.16666666666666666
+      },
+      "greedy": {
+        "actions": "BZ",
+        "plan": false,
+        "finish": true,
+        "success": false,
+        "planning_regret": 3,
+        "final_regret": 0,
+        "points": -3
+      },
+      "planner": {
+        "actions": "AX",
+        "plan": true,
+        "finish": true,
+        "success": true,
+        "planning_regret": 0,
+        "final_regret": 0,
+        "points": -2
+      },
+      "small": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 4,
+        "points": -6,
+        "actions": "AZ"
+      },
+      "small+": {
+        "plan": true,
+        "finish": false,
+        "success": false,
+        "planning_regret": 0,
+        "final_regret": 4,
+        "points": -6,
+        "actions": "AZ"
+      },
+      "large": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 3,
+        "final_regret": 3,
+        "points": -6,
+        "actions": "BY"
+      },
+      "large+": {
+        "plan": false,
+        "finish": false,
+        "success": false,
+        "planning_regret": 3,
+        "final_regret": 3,
+        "points": -6,
+        "actions": "BY"
+      }
+    }
+  ]
+}

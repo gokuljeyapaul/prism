@@ -19,7 +19,7 @@ const guides = {
       "Compare passes per stage",
       "Check where both succeeded",
     ],
-    "Read across a row to compare methods on the same decisions. The last row combines the displayed worlds. The summary below the table compares the direct model with PRISM. On small screens, swipe across the table.",
+    "Expand the planning challenge to try action-dependent decisions. For the historical stage results, read across a row to compare methods on the same decisions. The last row combines the displayed worlds. The summary below the table compares the direct model with PRISM. On small screens, swipe across the table.",
   ],
 };
 

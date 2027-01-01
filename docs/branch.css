@@ -1,0 +1,58 @@
+#branch {
+  margin-top: 20px;
+  border-left: 5px solid var(--green);
+}
+#branch summary,
+#branch a {
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 700;
+}
+#branch .bar {
+  flex-wrap: wrap;
+}
+#branch label {
+  min-width: 0;
+  max-width: 100%;
+}
+.branchGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 20px 0;
+}
+.branchGrid section {
+  background: var(--tint);
+  padding: 18px;
+  border-radius: 12px;
+  align-self: start;
+}
+#branch pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+#branchChoices {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#branchChoices button {
+  min-width: 56px;
+}
+#branchOutcome button {
+  margin-top: 12px;
+}
+#branchTotals tr:last-child {
+  background: transparent;
+  font-weight: normal;
+}
+#branchTask,
+#branchTurn {
+  scroll-margin-top: 20px;
+}
+@media (max-width: 760px) {
+  .branchGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

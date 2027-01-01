@@ -5,8 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 
-from .branch import BranchWorld, prompt
-from .branch_judge import evaluate, heldout
+from .branch import prompt
+from .branch_registry import DEFAULT, tracks
 from .model import load
 
 SYSTEM = "Choose the optimal action. Reply with exactly one legal letter."
@@ -55,8 +55,9 @@ def local(size, root):
     return infer
 
 
-def run_pair(trial, infer):
-    worlds = {name: BranchWorld(trial) for name in ("direct", "prism")}
+def run_pair(trial, infer, *, track=DEFAULT):
+    spec = tracks[track]
+    worlds = {name: spec.world(trial) for name in ("direct", "prism")}
     logs = {name: [] for name in worlds}
     for _ in range(2):
         for name, world in worlds.items():
@@ -68,7 +69,7 @@ def run_pair(trial, infer):
                 {"text": text, "legal": legal, "answer": answer, "state": list(state)}
             )
     return {
-        name: dict(turns=logs[name], **evaluate(trial, w.actions))
+        name: dict(turns=logs[name], **spec.score(trial, w.actions))
         for name, w in worlds.items()
     }
 
@@ -79,11 +80,12 @@ def main():
     parser.add_argument("nonce", type=int)
     parser.add_argument("output", type=Path)
     parser.add_argument("--models", type=Path, default=Path(".models"))
+    parser.add_argument("--track", choices=tracks, default=DEFAULT)
     args = parser.parse_args()
     infer = local(args.model, args.models)
     with args.output.open("x") as f:
-        for i, (seed, t) in enumerate(heldout(args.nonce)):
-            result = run_pair(t, infer)
+        for i, (seed, t) in enumerate(tracks[args.track].generate(args.nonce)):
+            result = run_pair(t, infer, track=args.track)
             row = dict(
                 nonce=args.nonce,
                 model=args.model,
@@ -93,6 +95,8 @@ def main():
                 system=SYSTEM,
                 **result,
             )
+            if args.track != DEFAULT:
+                row["track"] = args.track
             print(json.dumps(row), file=f, flush=True)
             print(i + 1, t.goal, flush=True)
 
