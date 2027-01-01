@@ -118,7 +118,7 @@
           card("B · Timetable", "06:00", "Public record"),
         ) +
         row(
-          "↓ Caption → audio → cache",
+          "Caption → audio + cache",
           open ? "Time only" : "Mixed sources",
           open ? "green" : "amber",
         ) +
@@ -275,7 +275,7 @@
     answered = false;
   const voice = el("narrator");
   let cues;
-  function sync() {
+  function sync(reposition = false) {
     if (!cues || el("story").hidden) return;
     const t = voice.currentTime;
     const chapter = Math.max(
@@ -285,16 +285,20 @@
     const revealed =
       t >= cues[chapter * 3 + ([2, 7, 8].includes(chapter) ? 1 : 2)][0];
     if (chapter !== index || revealed !== answered) {
+      reposition ||= index !== chapter;
       index = chapter;
       answered = revealed;
       render();
+    }
+    const journey = el("journey");
+    if (reposition && journey.getBoundingClientRect().top < 0) {
+      journey.scrollIntoView({ block: "start" });
     }
   }
   voice.ontimeupdate = () => {
     if (!voice.paused) sync();
   };
-  voice.onseeked = sync;
-  voice.onplay = sync;
+  voice.onseeked = voice.onplay = () => sync(true);
   let generation = 0;
   el("listen").onclick = async () => {
     const attempt = ++generation;

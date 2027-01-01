@@ -18,9 +18,16 @@ with sync_playwright() as runner:
     page.click("#storyRisk")
     assert "second run" in page.inner_text(".lesson")
     page.click("#storyBack")
+    page.set_viewport_size(dict(width=375, height=730))
     page.click("#listen")
     page.wait_for_function("document.querySelector('audio').currentTime > 0.15")
-    page.evaluate("document.querySelector('audio').currentTime=135")
+    for second, number in [(20, 2), (90, 6), (135, 8)]:
+        page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
+        page.evaluate("t=>document.querySelector('audio').currentTime=t", second)
+        page.wait_for_function(
+            """n=>document.querySelector('.storyKicker').textContent.includes(n+' of 10') && document.querySelector('#journey h1').getBoundingClientRect().top>=0""",
+            arg=number,
+        )
     page.wait_for_selector(".lesson")
     assert "169 / 174" in page.inner_text("#journey")
     page.click("#storyOpen")
@@ -36,6 +43,15 @@ with sync_playwright() as runner:
                 if not answer:
                     page.locator("#storyTry").evaluate("el=>el.click()")
             assert page.inner_text(".lesson")
+            if index == 3:
+                assert "Caption → audio + cache" in page.inner_text(".canvas")
+                page.click("#storyOpen")
+                assert (
+                    page.locator("#scenario option:checked").inner_text()
+                    == "Public visitor"
+                )
+                assert page.inner_text("#stage") == "Stage 2 of 3"
+                page.click("#storyTab")
             if index == 8:
                 page.click("#storyOpen")
                 assert "1008" in page.locator("#scenario option:checked").inner_text()
