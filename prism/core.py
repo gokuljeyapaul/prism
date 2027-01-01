@@ -34,6 +34,7 @@ class Case:
     audience: str = "public"
     purpose: str = "decision"
     patterns: dict[str, str] = field(default_factory=dict)
+    guidance: str = ""
 
 
 def roots(active, key, path=()):

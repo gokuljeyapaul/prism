@@ -73,6 +73,7 @@ def _case(
         [initial, [revised.offer(offline, revision=True)]],
         audience="peers",
         purpose="scheduling",
+        guidance="Compare (coverage, full, fairness) lexicographically. Report all three scores for the chosen schedule only.",
         patterns={"action": "^[ABC-]{6}$"},
     )
 

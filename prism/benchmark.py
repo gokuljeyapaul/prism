@@ -74,10 +74,15 @@ def read(path):
 
 
 def replay(w, path):
-    by_prompt = {(r["mode"], r["prompt"]): r for r in read(path)}
+    records = read(path)
+    versions = {r.get("prompt_version", 1) for r in records}
+    if len(versions) > 1:
+        raise ValueError("Replay requires a single prompt version")
+    version = next(iter(versions), 1)
+    by_prompt = {(r["mode"], r["prompt"]): r for r in records}
     batch = []
     for mode in MODES:
-        r = by_prompt.get((mode, prompt(w.agent(), mode)))
+        r = by_prompt.get((mode, prompt(w.agent(), mode, version)))
         if not r:
             raise ValueError(
                 "No matching replay. Choose a canonical base stage or deterministic reference."

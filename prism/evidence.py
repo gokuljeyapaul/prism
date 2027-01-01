@@ -57,6 +57,7 @@ def make(west=10000, corrected=13000, reverse=False, meters=None, east=6000):
             verified_water="boolean",
         ),
         [start] + (changes[::-1] if reverse else changes),
+        guidance="For each metric use 100*(P2/P1 - 1), rounded to nearest integer with ties to even. Compute litres per metre separately in each period.",
     )
 
 

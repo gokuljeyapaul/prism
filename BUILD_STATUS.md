@@ -19,3 +19,9 @@
 - Python 3.12.14, editable install, pip check clean. Final pytest -q passed 78 tests including minute rollover.
 - Started python -m prism.app on loopback. Once Gradio was listening, python smoke.py passed HTTP readiness, all five world selectors and 12 base replay verdicts, the Spanish exhibit reference and 4/4 GPU batch stages. Smoke uses the Gradio client and does not test visual layout.
 - All 36 local calls used the same model and decoding budget. No hosted inference, deployment or real transactions. Generated and transfer cases have deterministic results only. Transfer seeds were separated but the domains were visible during adapter testing. See README for remaining limitations.
+
+## Follow-up investigation
+
+- Reconstructed the 36 original prompts and scores. Four PRISM answers differed from checked fields, one GPU stage and all three mill stages. The recommendation was correct at each of those stages.
+- Version 2 puts the recommendation last in schema order, leaves alternatives in the evidence panel and gives all modes the same rounding and ranking conventions. Raw model decisions are still judged. Repeated the five relevant PRISM calls on the original model. It still passed 1/5 (see reports/recheck.jsonl). This intervention alone did not recover the lost stages.
+- pytest -q passed 78 existing tests. Three additional audit tests passed, checking prompt alignment throughout the dataset and rejecting dropped, duplicated or modified records.

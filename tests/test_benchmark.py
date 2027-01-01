@@ -108,7 +108,7 @@ def test_all_replays_are_matched_and_rescore():
                     r for r in records if (r["world"], r["stage"], r["mode"]) == key
                 ]
                 seen.add(key)
-                assert original["prompt"] == prompt(w.agent(), rec["mode"])
+                assert original["prompt"] == prompt(w.agent(), rec["mode"], version=1)
                 assert "gold" not in rec and "passed" not in rec
                 assert original["answer"] == rec["answer"]
                 assert original["errors"] == w.verdict(w.index, rec["answer"])["errors"]

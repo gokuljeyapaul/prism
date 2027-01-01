@@ -1,0 +1,72 @@
+{
+  "world": [
+    {
+      "world": "evidence",
+      "mode": "prism",
+      "stages": 3,
+      "passed": 0,
+      "uncertain_expected": 1,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "scope": 1,
+        "arithmetic": 3,
+        "unsupported_intensity": 1
+      },
+      "seconds": 33.153
+    },
+    {
+      "world": "gpu",
+      "mode": "prism",
+      "stages": 2,
+      "passed": 1,
+      "uncertain_expected": 0,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "infeasible_booking": 1
+      },
+      "seconds": 10.5
+    }
+  ],
+  "split": [
+    {
+      "split": "original",
+      "mode": "prism",
+      "stages": 5,
+      "passed": 1,
+      "uncertain_expected": 1,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "scope": 1,
+        "arithmetic": 3,
+        "unsupported_intensity": 1,
+        "infeasible_booking": 1
+      },
+      "seconds": 43.653
+    }
+  ],
+  "difficulty": [
+    {
+      "difficulty": "medium",
+      "mode": "prism",
+      "stages": 5,
+      "passed": 1,
+      "uncertain_expected": 1,
+      "false_certainty": 0,
+      "abstain_expected": 0,
+      "proper_abstain": 0,
+      "errors": {
+        "scope": 1,
+        "arithmetic": 3,
+        "unsupported_intensity": 1,
+        "infeasible_booking": 1
+      },
+      "seconds": 43.653
+    }
+  ]
+}

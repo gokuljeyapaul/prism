@@ -12,7 +12,13 @@ SETTINGS = dict(seed=42, temperature=0, max_tokens=192)
 lock = Lock()
 
 
-def prompt(engine, mode):
+PROMPT_VERSION = 2
+
+
+def prompt(engine, mode, version=PROMPT_VERSION):
+    """Version 1 is retained for exact matching of the original recorded trial."""
+    if version not in (1, 2):
+        raise ValueError("Unknown prompt version")
     case = engine.case
     data = dict(
         task=case.task,
@@ -23,6 +29,16 @@ def prompt(engine, mode):
             for e in engine.visible_history()
         ],
     )
+    fields = {
+        **case.schema,
+        "uncertain": "boolean",
+        "reason": "one short sentence",
+    }
+    if version == 2:
+        if case.guidance:
+            data["task"] += " " + case.guidance
+        # Keep this prefix identical across modes and leave the tool result last.
+        data["required_json"] = fields
     if mode == "prompted":
         data["instruction"] = (
             "Check times, independent origins, permissions and competing possibilities before choosing."
@@ -36,13 +52,18 @@ def prompt(engine, mode):
         ]
         engine = engine.snapshot(engine.adapter, case, events)
     if mode in ("prism", "receipt_only"):
-        checks = engine.assess()
-        data["tools"] = dict(**checks, recommendation=engine.decide())
-    data["required_json"] = {
-        **case.schema,
-        "uncertain": "boolean",
-        "reason": "one short sentence",
-    }
+        if version == 1:
+            data["tools"] = dict(**engine.assess(), recommendation=engine.decide())
+        else:
+            decision = engine.decide()
+            # Competing actions remain in the trace. Sending all candidates as
+            # answer-shaped blocks can mix actions and scores across proposals.
+            data["tools"] = {
+                "instruction": "Review the constraint engine's recommendation against the observations. Preserve signs, nulls and linked fields together unless the evidence contradicts them.",
+                "recommendation": {k: decision[k] for k in fields if k in decision},
+            }
+    if version == 1:
+        data["required_json"] = fields
     return json.dumps(data, separators=(",", ":"), ensure_ascii=False)
 
 
@@ -100,7 +121,8 @@ class Provider:
         if self.path:
             with lock:
                 llm = load(self.path)
-                llm.reset()
+                # llama.cpp caches only the exact common token prefix and
+                # discards the unmatched tail. Every request supplies a full chat.
                 res = llm.create_chat_completion(
                     **args,
                     response_format={
@@ -133,6 +155,8 @@ class Provider:
         return dict(
             answer=answer,
             model=self.name,
+            prompt_version=PROMPT_VERSION,
+            finish_reason=res["choices"][0].get("finish_reason"),
             mode=mode,
             **SETTINGS,
             calls=1,
