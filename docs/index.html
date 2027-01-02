@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Explore HackOrbit's five fictional problems with staged evidence, browser inference and replay."
+      content="PRISM investigates how evidence, uncertainty and explicit constraints affect AI decisions. Explore the research and run five fictional simulations."
     />
     <link rel="icon" href="data:," />
     <link
@@ -14,7 +14,7 @@
       href="llms.txt"
       title="PRISM guide for language models"
     />
-    <title>PRISM Arena · HackOrbit</title>
+    <title>PRISM — Reasoning Beyond the Prompt</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="labs.css" />
     <script defer src="data.js"></script>
@@ -37,6 +37,7 @@
     <script defer src="challenges.js"></script>
     <script defer src="plans-data.js"></script>
     <script defer src="plans.js"></script>
+    <script defer src="routes.js"></script>
   </head>
   <body>
     <header>
@@ -55,7 +56,7 @@
           ><button id="scoresTab" aria-pressed="false">Benchmarks</button>
         </nav>
         <div class="utilities">
-          <a href="https://github.com/gokuljeyapaul/prism">GitHub</a>
+          <a class="publication" href="research/">Research ↗</a>
           <select id="theme" aria-label="Color theme">
             <option value="light">☀ Light</option>
             <option value="dark">☾ Dark</option>
@@ -133,7 +134,7 @@
             <summary id="sessionSummary">
               Session results · Reveal a verdict to log it
             </summary>
-            <div class="scroll">
+            <div class="scroll" tabindex="0" role="region" aria-label="Session results">
               <table>
                 <thead>
                   <tr>
@@ -169,7 +170,7 @@
         <div id="simulation"></div>
         <div class="toolbar">
           <button id="reset">Reset</button
-          ><button id="previous" aria-label="Previous evidence">Back</button>
+          ><button id="previous" aria-label="Back to previous evidence">Back</button>
           <div id="progress"></div>
           <span id="stage" aria-live="polite"></span>
           <button id="next">Next evidence →</button>
@@ -187,7 +188,7 @@
         <div class="grid">
           <section class="panel">
             <h2>Evidence <span class="sub" id="count"></span></h2>
-            <div id="events"></div>
+            <div id="events" tabindex="0" role="region" aria-label="Evidence history"></div>
           </section>
           <section class="panel" id="decisions">
             <div class="bar">
@@ -220,7 +221,7 @@
       </section>
       <section id="scores" hidden>
         <details class="panel" id="challenges-v3">
-          <summary>PRISM Challenges v3 · Does the label change the decision?</summary>
+          <summary>Decision consistency · Does the label change the decision?</summary>
           <p>A dispatcher must book a ferry before demand is known. The model writes three plans. We show them back to it nine ways, changing only the letters and row order. Does it stick with the same plan number?</p>
           <p><strong>Try episode 2.</strong> Click <strong>Change letters</strong> once. Watch the verdict change while the plans stay put. Reset, then try <strong>Change row order</strong>.</p>
           <div id="v3stats"></div>
@@ -253,7 +254,7 @@
           <a href="https://github.com/gokuljeyapaul/prism/tree/main/reports/challenges-v3">Read the results and inspect the recordings →</a>
         </details>
         <details id="plans" class="panel">
-          <summary>PRISM Challenges v2 · Can the model plan for both outcomes?</summary>
+          <summary>Contingent policy reasoning · Can the model plan for both outcomes?</summary>
           <p>
             Choose a model and episode, inspect the proposed moves, then try a
             different plan. This replay uses recorded local decisions. A pass
@@ -291,7 +292,7 @@
                 checker picks the highest lower score among these proposals.
                 Ties favor the larger sum, then earlier order.
               </p>
-              <div class="scroll">
+              <div class="scroll" tabindex="0" role="region" aria-label="Proposed plans">
                 <table>
                   <thead>
                     <tr>
@@ -321,7 +322,7 @@
             slot to match the assisted prompts. The adaptive method also spends
             a separate tool-selection call.
           </p>
-          <div class="scroll">
+          <div class="scroll" tabindex="0" role="region" aria-label="Full plans solved">
             <table>
               <thead>
                 <tr>
@@ -342,7 +343,7 @@
         </details>
         <details id="branch" class="panel">
           <summary>
-            PRISM Challenges v1 · <span id="branchCount"></span>
+            Sequential planning under uncertainty · <span id="branchCount"></span>
           </summary>
           <p>
             Pick a starting pair, see the shock, then choose your final move.
@@ -379,7 +380,7 @@
             start. Finish checks the best move for the state that policy
             reached. Both requires both decisions to pass.
           </p>
-          <div class="scroll">
+          <div class="scroll" tabindex="0" role="region" aria-label="Two-step decisions">
             <table>
               <thead>
                 <tr>
@@ -423,13 +424,13 @@
               <option value="original">Originals</option>
               <option value="variation">Generated</option>
               <option value="transfer">Domain transfer</option>
-              <option value="supplement">HackOrbit supplement</option>
+              <option value="supplement">Additional cases</option>
             </select></label
           >
         </div>
         <div class="panel">
           <h2 id="totals"></h2>
-          <div class="scroll">
+          <div class="scroll" tabindex="0" role="region" aria-label="Stage results">
             <table>
               <thead>
                 <tr>
@@ -455,7 +456,7 @@
       </section>
     </main>
     <footer class="wrap">
-      HackOrbit · Fictional cases · Browser inference, verified replays and
+      <a href="research/">Research overview</a> · <a href="research/#framework">Framework</a> · <a href="research/#documents">Documentation</a> · <a href="https://github.com/gokuljeyapaul/prism">GitHub</a><br>Fictional cases · Browser inference, verified replays and
       deterministic tools · No live transactions ·
       <a href="llms.txt">LLM guide</a>
     </footer>

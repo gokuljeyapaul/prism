@@ -7,6 +7,7 @@ Set PRISM_DEMO_URL to a running viewer with trailing slash.
 import json
 import os
 import shutil
+import subprocess
 
 from playwright.sync_api import sync_playwright
 
@@ -46,6 +47,23 @@ with sync_playwright() as runner:
     p.add_init_script(
         """window.PRISMProviders = new Map([["cpu-test", {label:"CPU fixture"}]])"""
     )
+    # Chromium may lack the workspace's system CA. Keep TLS verification
+    # enabled by fetching only the pinned runtime via the system curl.
+    if os.getenv("PRISM_CDN_CURL") == "1":
+
+        def serve_cdn(route):
+            resource = route.request.url
+            route.fulfill(
+                body=subprocess.check_output(
+                    ["curl", "-fsSL", "--retry", "2", resource]
+                ),
+                headers={"Access-Control-Allow-Origin": "*"},
+                content_type="application/wasm"
+                if resource.endswith(".wasm")
+                else "application/javascript",
+            )
+
+        p.route("https://cdn.jsdelivr.net/pyodide/v0.27.7/full/*", serve_cdn)
     p.goto(url)
     p.click("#researchTab")
     p.select_option("#provider", value="cpu-test")
@@ -75,7 +93,7 @@ with sync_playwright() as runner:
             p.fill('[name="corrected"]', "18000")
         click("#generate")
         wait()
-        assert p.input_value("#scenario") == "custom", p.inner_text("#status")
+        assert p.input_value("#scenario") == "custom", p.inner_text("#generation")
         assert p.input_value("#provider") == "engine"
         while True:
             run()
@@ -91,9 +109,9 @@ with sync_playwright() as runner:
                 == 20
             )
             assert "corrected=18000" in p.locator("#history").text_content()
-        p.set_viewport_size(dict(width=360, height=850))
+        p.set_viewport_size({"width": 360, "height": 850})
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
-    p.set_viewport_size(dict(width=1320, height=900))
+    p.set_viewport_size({"width": 1320, "height": 900})
     with p.expect_download() as download:
         click("#download")
     records = json.loads(download.value.path().read_text())

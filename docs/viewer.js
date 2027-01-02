@@ -114,7 +114,7 @@ function describeProvider() {
       : model +
         " · " +
         (current.split === "supplement"
-          ? "HackOrbit supplement"
+          ? "Additional cases"
           : "Published trial");
 }
 function recorded() {
@@ -228,7 +228,7 @@ function changeCase(step = 0) {
   if (current === custom && provider.value === "replay")
     provider.value = "engine";
   el("category").textContent =
-    "HackOrbit  /  " +
+    "PRISM  /  " +
     String(worlds.indexOf(current.world) + 1).padStart(2, "0") +
     "  ·  " +
     current.audience +
@@ -400,7 +400,7 @@ function score() {
   el("scoreNote").textContent =
     el("split").value === "supplement"
       ? "This separate experiment tests changes in authorization, consent and clock precision. It does not change the published trial."
-      : "The published trial uses the original 65 scenarios. Choose HackOrbit supplement for the additional cases.";
+      : "The published trial uses the original 65 scenarios. Choose Additional cases for the additional cases.";
   const frames = subset.flatMap((e) => e.stages);
   el("totals").textContent =
     subset.length + " scenarios · " + frames.length + " stages";

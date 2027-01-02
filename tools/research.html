@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Investigate when evidence and symbolic verification help language models make decisions. Explore five studies, their failures and reproducible records.">
+<title>PRISM Research — Reasoning Beyond the Prompt</title>
+<link rel="stylesheet" href="publication.css">
+<script defer src="publication.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to overview</a>
+<header><div class="wrap top">
+<a class="logo" href="../"><svg width="42" height="36" viewBox="0 0 60 50" aria-hidden="true"><path fill="#a5f0da" d="M1 44 25 3 30 12 12 44Z"/><path fill="#9d9af8" d="M17 44 33 17 39 26 28 44Z"/><path fill="#ffac74" d="M33 44 42 30 51 44Z"/></svg>PRISM</a>
+<nav aria-label="Project"><a href="#overview">Overview</a><a href="#framework">Framework</a><a href="../#arena-press">Simulation Arena</a><a href="#studies">Research</a><a href="../#scores">Benchmarks</a><a href="#documents">Documentation</a></nav>
+<select aria-label="Color theme" id="theme"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="contrast">High contrast</option></select>
+</div></header>
+<main class="wrap" id="overview">
+<div class="hero">
+<div><span class="tag">PRISM &nbsp; / &nbsp; Independent AI research</span>
+<h1>Reasoning Beyond the Prompt</h1>
+<p>An extensible framework for evidence-grounded AI reasoning, uncertainty-aware decision-making, and systematic evaluation across diverse environments.</p>
+<div class="actions"><a class="cta" href="#studies">Explore the findings ↓</a><a href="../">Play the story →</a></div></div>
+<aside class="demo">
+<span class="tag">Try a decision &nbsp; / &nbsp; Print desk</span>
+<h2>Would you risk printing twice?</h2>
+<p>You sent one order. The connection dropped. The order list is empty, but when was it checked?</p>
+<div class="line"><b>09:00:50</b> Order list captured</div>
+<div class="line"><b>09:01:00</b> Print request sent</div>
+<details><summary>Reveal the evidence check</summary><p>The list predates the request. Both acceptance and failure are possible. Ask the printer for status before risking a second run.</p><a href="../#arena-press">Test the delayed reply →</a></details>
+</aside></div>
+<p class="hint">Start with a question. Compare results within one study, then open its simulation or inspect the records.</p>
+<section id="framework">
+<span class="tag">01 &nbsp; / &nbsp; Framework</span>
+<h2>What can an agent justify?</h2>
+<p>Can explicit evidence, uncertainty, provenance, constraints and competing hypotheses improve decisions over direct prompting? A late message can describe an earlier event. Five articles can repeat one measurement. PRISM makes those distinctions inspectable.</p>
+<ol class="flow" aria-label="Original benchmark decision path">
+<li><b>01 · Observe</b> Arena reveals the current evidence.</li>
+<li><b>02 · Reconcile</b> Core tracks sources and replacements.</li>
+<li><b>03 · Check</b> Domain rules propose and rank feasible actions.</li>
+<li><b>04 · Decide</b> The engine can abstain. An assisted model can change its recommendation.</li>
+<li><b>05 · Evaluate</b> A separate judge scores structured fields.</li></ol>
+<p>Direct and prompted models skip the engine’s analysis. Later planning studies change the decision path to compare candidate generation and verification. <a href="@DOC@FRAMEWORK.md">See the architecture</a>.</p>
+<details><summary>From research foundations to five simulations</summary>
+<p>Choose a topic to open its original case in recorded mode. The reference numbers link to prior work. They identify related ideas, not tests of those papers.</p>
+<ul class="concepts">
+<li><a href="../#arena-press">Print desk</a> · Keep competing explanations alive under partial observation. <a href="#ref-1">[1]</a></li>
+<li><a href="../#arena-memory">Museum</a> · Recheck who can use each source after consent changes. <a href="#ref-2">[2]</a></li>
+<li><a href="../#arena-evidence">Water use</a> · Trace shared origins and check the denominator. <a href="#ref-11">[11]</a></li>
+<li><a href="../#arena-cameras">Camera handoff</a> · Compare possible routes using textual observations and clock constraints. <a href="#ref-13">[13]</a></li>
+<li><a href="../#arena-gpu">GPU calendar</a> · Reallocate slots after a revised offer. Delegates are scripted. <a href="#ref-8">[8]</a></li>
+</ul></details>
+</section>
+<section id="studies">
+<span class="tag">02 &nbsp; / &nbsp; Research</span>
+<h2>Where does the improvement come from?</h2>
+<p>Each chart counts passes in a separate recorded study. The score, model and available tools change across studies. Compare bars within a chart only.</p>
+<nav class="jump" aria-label="Study shortcuts"><a href="#evidence">Evidence</a><a href="#sequential">Planning</a><a href="#contingent">Policies</a><a href="#consistency">Consistency</a><a href="#transfer">Transfer</a></nav>
+@STUDIES@
+</section>
+<section id="limits">
+<span class="tag">03 &nbsp; / &nbsp; Limits</span>
+<h2>What remains open?</h2>
+<p>These studies show what specific systems did on fictional tasks. They do not establish universal reasoning gains. Small paired samples, shared generators and constrained outputs limit inference. The camera tasks use text. Permission checks operate on external records and cannot remove knowledge from weights.</p>
+<p>Can diverse proposals and targeted retries improve performance after we randomize option names and positions? A stronger test would freeze the method before independent authors supply new task formats and compare equal inference budgets.</p>
+<details><summary>Reproduce a result or run your own case</summary>
+<p>In <a href="../#builder">Research Lab</a>, generate a case. Run engine uses deterministic Python through Pyodide. Live uses WebLLM on compatible hardware. Replay shows saved decisions. Check the source label for fallback behavior. Browser trials are separate from the archived Qwen runs.</p>
+<p>For an offline audit, clone the <a href="https://github.com/gokuljeyapaul/prism">repository</a> and run these commands from its root in a clean Python 3.12 environment. The final command reconstructs the consistency study from recorded calls.</p>
+<pre>python -m pip install -e .
+pytest -q
+python -m prism.v3_report</pre>
+<a href="@DOC@METHODOLOGY.md">Full methods and reproduction commands →</a></details>
+</section>
+<section id="documents">
+<span class="tag">04 &nbsp; / &nbsp; Documentation</span>
+<h2>Read the research record</h2>
+<p>Open the paper or a focused chapter on GitHub. The research matrix connects prior work to mechanisms, results and open questions.</p>
+<nav class="library" aria-label="Documents">
+<a href="@ROOT@PRISM_RESEARCH_REPORT.md">Research paper ↗</a>
+@LINKS@
+</nav>
+</section>
+<section id="references"><span class="tag">05 &nbsp; / &nbsp; Prior work</span><h2>Academic foundations</h2>
+<p>Open the <a href="@DOC@FOUNDATIONS.md">literature review</a> for the connections and differences between these methods and PRISM. Expand any entry to read its scope.</p>
+@REFERENCES@
+</section>
+</main>
+<footer class="wrap"><a href="#overview">Back to overview ↑</a> · <a href="../llms.txt">LLM guide</a><p>@CREDIT@</p></footer>
+</body></html>

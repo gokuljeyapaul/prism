@@ -1,22 +1,34 @@
-# PRISM Engine + Arena
+# PRISM — Reasoning Beyond the Prompt
+
+An extensible framework for evidence-grounded AI reasoning, uncertainty-aware decision-making, and systematic evaluation across diverse environments.
+
+[Research overview](https://gokuljeyapaul.github.io/prism/research/) · [Research report](PRISM_RESEARCH_REPORT.md) · [Implementation map](docs/research/IMPLEMENTATION_MAP.md) · [Open the Arena](https://gokuljeyapaul.github.io/prism/)
+
+**Core** represents evidence and checks domain proposals. **Arena** runs simulations. **Research** compares the contributions of models, tools and verification. The original problems came from HackOrbit. PRISM is independent.
+
+## Adaptive tool selection across domains
+
+[Inspect the 14B pilot](reports/transfer/README.md). A model selected pairs of tools on fresh geometry, time and conversion tasks. The study did not meet its cross-domain improvement criterion.
+
+## Evidence-grounded decision-making
 
 PRISM runs staged decision experiments with fictional evidence. Compare a direct language model, a prompted comparator and the same model with explicit evidence checks. Inspect the tool recommendation separately from what the model actually chose.
 
-## [PRISM Challenges v3 · Does the label change the decision?](https://gokuljeyapaul.github.io/prism/#challenges-v3)
+## [Decision consistency · Does the label change the decision?](https://gokuljeyapaul.github.io/prism/#challenges-v3)
 
 A ferry must be booked before passenger demand is known. Would you still choose the same plan if someone changed its letter or moved it down the list? Test this with recorded local Qwen2.5 7B decisions. The replay keeps the proposals fixed. [Results, protocol and reproduction](reports/challenges-v3/README.md).
 
-PRISM Challenges is the evaluation series. The first two versions retain their original file paths, command names and frozen protocols for reproducibility.
+Historical study identifiers and frozen protocols are preserved for reproducibility.
 
-## PRISM Challenges v2 · Contingent planning
+## Contingent policy reasoning
 
-[Read the 24-episode study](reports/branch-v2/README.md) or open **Benchmarks → PRISM Challenges v2**. Compare one versus three proposals, direct evidence versus token-matched controls and model-selected tools, and the same candidates before and after symbolic checking. Try your own plan for both shocks. Direct 7B and adaptive 7B with checking each solved 2/24. Checking the direct proposals solved 4/24. The complete symbolic search solved 24/24. [Audit or repeat the local runs](reports/branch-v2/METHOD.md).
+[Read the 24-episode study](reports/branch-v2/README.md) or open **Benchmarks → Contingent policy reasoning**. Compare one versus three proposals, direct evidence versus token-matched controls and model-selected tools, and the same candidates before and after symbolic checking. Try your own plan for both shocks. Direct 7B and adaptive 7B with checking each solved 2/24. Checking the direct proposals solved 4/24. The complete symbolic search solved 24/24. [Audit or repeat the local runs](reports/branch-v2/METHOD.md).
 
-## PRISM Challenges v1 · Planning under uncertainty
+## Sequential planning under uncertainty
 
-[Explore the results](reports/branch/README.md) or open **Benchmarks → PRISM Challenges v1**. Make an irreversible choice, observe the shock and recover. The 24 frozen test episodes cover mural layout and console calibration. The models see raw events with or without a partial arithmetic aid. No recommended action is supplied. The paired runs compare local Qwen2.5 1.5B and 7B with each other, uniform play and two symbolic controls. These episode scores are separate from the original 174-stage trial. [Run and audit the track](reports/branch/METHOD.md).
+[Explore the results](reports/branch/README.md) or open **Benchmarks → Sequential planning under uncertainty**. Make an irreversible choice, observe the shock and recover. The 24 frozen test episodes cover mural layout and console calibration. The models see raw events with or without a partial arithmetic aid. No recommended action is supplied. The paired runs compare local Qwen2.5 1.5B and 7B with each other, uniform play and two symbolic controls. These episode scores are separate from the original 174-stage trial. [Run and audit the track](reports/branch/METHOD.md).
 
-PRISM Challenges v1 presents a fresh, unordered snapshot each turn. Retained events can appear in a different order on turn two. At the best start, the two shocks always have different optimal moves. A fixed move can still match the best worst-case score in 8 of 12 mural episodes and 0 of 12 console episodes. Finish requires the best score for the shock that actually occurs.
+Sequential planning under uncertainty presents a fresh, unordered snapshot each turn. Retained events can appear in a different order on turn two. At the best start, the two shocks always have different optimal moves. A fixed move can still match the best worst-case score in 8 of 12 mural episodes and 0 of 12 console episodes. Finish requires the best score for the shock that actually occurs.
 
 ## [Open PRISM on GitHub Pages](https://gokuljeyapaul.github.io/prism/)
 

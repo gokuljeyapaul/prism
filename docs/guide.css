@@ -289,3 +289,14 @@ footer a {
 .posterScene aside p {
   color: #365069;
 }
+header .publication {
+  color: #9cead9;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1080px) {
+  header .bar { flex-wrap: wrap; padding: 10px 0; }
+  nav { order: 3; width: 100%; }
+  nav button { flex: 1; }
+}

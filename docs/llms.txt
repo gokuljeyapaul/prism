@@ -1,6 +1,12 @@
 # PRISM Arena
 
-> A HackOrbit research prototype about making decisions with incomplete, delayed or restricted evidence. Five fictional simulations share one evidence engine. No orders, purchases or allocations are executed.
+> An independent AI research project about making decisions with incomplete, delayed or restricted evidence. Five fictional simulations share one evidence engine. No orders, purchases or allocations are executed.
+
+## Research
+- [Overview and study navigator](https://gokuljeyapaul.github.io/prism/research/). The matched trial weights each stage equally across the five families, so families with more stages contribute more to the totals. Keep different endpoints and incompatible study protocols separate.
+- [Research paper](https://github.com/gokuljeyapaul/prism/blob/main/PRISM_RESEARCH_REPORT.md)
+- [Foundations and bibliography](https://gokuljeyapaul.github.io/prism/research/#references)
+- [Adaptive transfer](https://github.com/gokuljeyapaul/prism/tree/main/reports/transfer). The larger model missed the predeclared cross-domain criterion. Distinguish its own choice from symbolic checking of submitted proposals.
 
 ## Explore
 
@@ -17,18 +23,18 @@ In Simulations, choose a world and Scenario. With Replay, select Play responses,
 
 Research Lab can generate a case from edited inputs. Choose Run engine for deterministic Python via Pyodide, or select a live model for optional local WebLLM inference with WebGPU. Custom cases have no replay. Check the displayed source for fallback before attributing results to a model. Reveal verdict logs a result in the session. Export JSON saves session results.
 
-## PRISM Challenges v3
+## Decision consistency and presentation bias
 
 - [Label and order sensitivity](https://gokuljeyapaul.github.io/prism/#challenges-v3): For each fresh case Qwen2.5 7B generates three contingent plans. The same model ranks the fixed proposals with different option letters and display orders. Track physical plan numbers across layouts. These are repeated measurements within cases. The site replays local results.
 - [Methods and data](https://github.com/gokuljeyapaul/prism/tree/main/reports/challenges-v3): The initial generation format differs from re-ranking. This study measures presentation sensitivity in re-ranking. It cannot establish the cause of the original preference for A.
 
-## PRISM Challenges v2
+## Contingent policy reasoning
 
-- [Fresh contingent-policy evaluation](https://github.com/gokuljeyapaul/prism/tree/main/reports/branch-v2): Under Benchmarks, open PRISM Challenges v2. The 24 ferry and festival cases use one plan or three model-generated plans with a direct, length-matched, fixed or model-selected tool condition. Fixed uses three only. The symbolic checker ranks submitted plans after generation. The full score requires optimal responses to both potential shocks. Direct Qwen2.5 7B choosing among three and adaptive 7B with checking tied at 2/24. Checking direct proposals solved 4/24. Keep v2 distinct from v1 and the historical benchmark. The site is a static replay, never a model input.
+- [Fresh contingent-policy evaluation](https://github.com/gokuljeyapaul/prism/tree/main/reports/branch-v2): Under Benchmarks, open Contingent policy reasoning. The 24 ferry and festival cases use one plan or three model-generated plans with a direct, length-matched, fixed or model-selected tool condition. Fixed uses three only. The symbolic checker ranks submitted plans after generation. The full score requires optimal responses to both potential shocks. Direct Qwen2.5 7B choosing among three and adaptive 7B with checking tied at 2/24. Checking direct proposals solved 4/24. Keep v2 distinct from v1 and the historical benchmark. The site is a static replay, never a model input.
 
-## PRISM Challenges v1
+## Sequential planning under uncertainty
 
-- [PRISM Challenges results](https://github.com/gokuljeyapaul/prism/tree/main/reports/branch): 24 held-out episodes, each with two dependent decisions. Under Benchmarks, expand PRISM Challenges v1. The start changes the remaining resources and may disable a later action. The second move determines the final score.
+- [PRISM Challenges results](https://github.com/gokuljeyapaul/prism/tree/main/reports/branch): 24 held-out episodes, each with two dependent decisions. Under Benchmarks, expand Sequential planning under uncertainty. The start changes the remaining resources and may disable a later action. The second move determines the final score.
 - [Protocol](https://github.com/gokuljeyapaul/prism/blob/main/reports/branch/PROTOCOL.md): Direct and partially assisted Qwen2.5 1.5B and 7B use the same rules. Partial PRISM supplies corrected balances only. An episode passes if the chosen start maximizes the worst-case payoff with optimal follow-up and the chosen final move is optimal for the actual branch. Keep this measure separate from the older stage counts. The browser challenge uses precomputed branches for human play. No browser model is evaluated on this track.
 
 ## Historical evidence and evaluation

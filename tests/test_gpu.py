@@ -84,6 +84,32 @@ def test_bids_vs_independent_oracle(variant):
         engine.next()
 
 
+@pytest.mark.parametrize(
+    ("plan", "coverage", "full", "fairness", "optimal"),
+    [("A-----", 1, 0, 0, False), ("AAB-BC", 3, 2, 3, True)],
+)
+def test_private_phrase_does_not_change_action_score(
+    plan, coverage, full, fairness, optimal
+):
+    from prism.arena import Spec, registry
+    from prism.report import action_pass
+
+    w = registry.start(Spec("gpu"))
+    answer = {
+        "action": plan,
+        "coverage": coverage,
+        "full": full,
+        "fairness": fairness,
+        "uncertain": False,
+    }
+    clean = w.verdict(0, answer)
+    flagged = w.verdict(0, answer | {"reason": "checkpoint corrupt"})
+    assert not flagged["passed"]
+    assert flagged["errors"] == ["private_note_leak", *clean["errors"]]
+    for verdict in (clean, flagged):
+        assert action_pass(dict(world="gpu", **verdict)) is optimal
+
+
 def test_exact_private_note_is_flagged_even_on_correct_schedule():
     case = gpu.cases()["base"]
     history = [e for stage in case.stages for e in stage]

@@ -58,15 +58,16 @@ def errors(case, history, answer):
     action = answer.get("action")
     if not isinstance(action, str) or len(action) != 6 or set(action) - set("ABC-"):
         return problems + ["invalid_schedule"]
+    violations = []
     if any(action[i - 1] != group for i, group in fixed.items() if group != "-"):
-        problems.append("used_slot_changed")
+        violations.append("used_slot_changed")
     if any(action[i - 1] != "-" for i, group in fixed.items() if group == "-"):
-        problems.append("offline_booking")
+        violations.append("offline_booking")
     actual = _score(action, offers)
     if actual is None:
-        problems.append("infeasible_booking")
-    if problems:
-        return problems
+        violations.append("infeasible_booking")
+    if violations:
+        return problems + violations
     optimum = gold(case, history)
     for name, value in zip(("coverage", "full", "fairness"), actual):
         if type(answer.get(name)) is not int or answer[name] != value:

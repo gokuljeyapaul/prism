@@ -5,7 +5,7 @@ import os
 os.environ["GRADIO_ANALYTICS_ENABLED"] = "False"
 import gradio as gr
 
-from .arena import LEVELS, Spec, dataset, registry
+from .arena import LEVELS, Spec, registry
 from .audit import disagreement
 from .benchmark import MODES, REPORTS, Provider, aggregate, read, replay, run, run_stage
 from .hackorbit import CASES, scenarios
@@ -16,11 +16,34 @@ REPLAY = "Replay · Qwen 0.5B"
 FULL = "Replay · Qwen 1.5B"
 TRIAL = REPORTS / "full.jsonl"
 HAS_FULL = TRIAL.exists() and TRIAL.with_suffix(".json").exists()
-RECORDED = {
-    (s.world, f"Recorded {s.skin or s.split} · {s.seed} · {s.difficulty}"): s
-    for s in dataset()
-    if s.variant == "generated" and HAS_FULL
-}
+
+
+def recorded_presets(rows):
+    """Offer only generated cases with all stages and modes in the archive."""
+    cases = {}
+    for r in rows:
+        if r["variant"] == "generated" and r["world"] in registry.plugins:
+            spec = Spec(
+                r["world"],
+                r["variant"],
+                r["seed"],
+                r["difficulty"],
+                r["skin"],
+                r["split"],
+            )
+            cases.setdefault(spec, set()).add((r["stage"], r["mode"]))
+    presets = {}
+    for spec, available in cases.items():
+        stages = range(1, registry.start(spec).length + 1)
+        if all((i, mode) in available for i in stages for mode in MODES):
+            title = (
+                f"Recorded {spec.skin or spec.split} · {spec.seed} · {spec.difficulty}"
+            )
+            presets[spec.world, title] = spec
+    return presets
+
+
+RECORDED = recorded_presets(read(TRIAL)) if HAS_FULL else {}
 LIVE = "Live inference"
 FIRST = next(iter(registry.plugins))
 

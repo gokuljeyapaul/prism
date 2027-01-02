@@ -30,7 +30,8 @@ class Spec:
 
 
 class World:
-    def __init__(self, adapter, judge, skins):
+    def __init__(self, adapter, judge, skins, *, name=None):
+        self.name = name
         self.adapter = adapter
         self.judge = judge
         self.skins = skins
@@ -122,7 +123,7 @@ class Registry:
         self.plugins[name] = (adapter, judge, skins)
 
     def create(self, name):
-        return World(*self.plugins[name])
+        return World(*self.plugins[name], name=name)
 
     def start(self, spec):
         w = self.create(spec.world)

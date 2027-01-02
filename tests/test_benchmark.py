@@ -39,7 +39,7 @@ def test_matched_trials(tmp_path):
     assert all(r["passed"] == 0 for r in aggregate(rows))
 
 
-def test_external_registration():
+def test_external_registration(monkeypatch):
     def create(seed, difficulty, parameters):
         return Case(
             "Sensor",
@@ -66,14 +66,47 @@ def test_external_registration():
         gold=lambda c, h: dict(action="up", uncertain=False),
         errors=lambda c, h, a: [] if a["action"] == "up" else ["direction"],
     )
-    reg = Registry()
-    reg.register("sensor", adapter, judge)
-    w = reg.start(Spec("sensor", "generated", 5))
+    from prism import app
+
+    monkeypatch.setattr(registry, "plugins", registry.plugins.copy())
+    registry.register("sensor", adapter, judge)
+    presets = app.recorded_presets(read(app.TRIAL))
+    monkeypatch.setattr(app, "RECORDED", presets)
+    assert app.options("sensor") == ["base", "generated"]
+    w = registry.start(Spec("sensor", "generated", 5))
     w.step(w.agent().decide())
     assert w.evaluate(w.trajectory)[0]["passed"]
     assert w.is_terminal()
     with pytest.raises(ValueError):
         w.step({})
+
+
+def test_replay_rejects_unrecorded_alias():
+    from prism.benchmark import REPORTS, replay
+    from prism.model import prompt
+
+    reg = Registry()
+    reg.register("alias", *registry.plugins["press"])
+    alias = reg.start(Spec("alias"))
+    press = registry.start(Spec("press"))
+    assert prompt(alias.agent(), "direct") == prompt(press.agent(), "direct")
+    with pytest.raises(ValueError, match="No matching replay"):
+        replay(alias, REPORTS / "full.jsonl")
+
+
+def test_recorded_presets_require_complete_archived_case():
+    from prism import app
+    from prism.arena import dataset
+
+    rows = read(app.TRIAL)
+    assert set(app.recorded_presets(rows).values()) == {
+        s for s in dataset() if s.variant == "generated"
+    }
+    subset = [r for r in rows if r["world"] == "press" and r["seed"] == 1000]
+    assert list(app.recorded_presets(subset).values()) == [
+        Spec("press", "generated", 1000, "easy", split="variation")
+    ]
+    assert not app.recorded_presets(subset[:-1])
 
 
 def test_stage_gate():

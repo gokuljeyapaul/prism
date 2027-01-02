@@ -165,7 +165,7 @@
       why: "Both cameras saw one flash. The dock clock is 7 seconds ahead. The striped case would have only 2 seconds to reach the north van. The circle fits in 6.",
       next: "Negotiate a schedule",
       draw: (open) =>
-        tag("04   /   HackOrbit camera stills") +
+        tag("04   /   camera stills") +
         head(
           open ? "One flash · seven seconds apart" : "Two clocks, two routes",
         ) +

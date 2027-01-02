@@ -85,7 +85,8 @@ def replay(w, path):
     records = [
         r
         for r in read(path)
-        if r["variant"] == variant
+        if r["world"] == w.name
+        and r["variant"] == variant
         and r["stage"] == w.index + 1
         and (
             variant != "generated"
