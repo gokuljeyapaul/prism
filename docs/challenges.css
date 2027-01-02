@@ -138,3 +138,35 @@
     gap: 6px;
   }
 }
+@media (max-width: 400px) {
+  #challenges-v3 {
+    padding-inline: 10px;
+  }
+  .v3card b {
+    width: 28px;
+    line-height: 28px;
+  }
+  .v3controls {
+    gap: 6px;
+  }
+  .v3controls button {
+    padding: 6px 4px;
+    min-height: 44px;
+  }
+  #v3grid {
+    margin-top: 10px;
+    line-height: 1.3;
+  }
+  .v3card {
+    padding: 5px;
+    margin-bottom: 6px;
+    gap: 4px;
+  }
+  #v3change,
+  #v3outcome {
+    margin: 6px 0;
+  }
+  #v3grid section {
+    padding: 10px;
+  }
+}

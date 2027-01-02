@@ -55,7 +55,7 @@
       ? previous === vote.plan
         ? "Same choice · Plan " + id(vote.plan)
         : "Changed from Plan " + id(previous) + " to Plan " + id(vote.plan)
-      : "Each plan number is its starting choice. P and Q are possible events. X, Y and Z are responses.";
+      : "Plan numbers show starts. P and Q are events. X, Y and Z are responses.";
     previous = vote.plan;
     el("v3pick").textContent =
       "Picked " + vote.answer + " · Plan " + id(vote.plan);

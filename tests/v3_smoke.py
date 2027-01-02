@@ -26,6 +26,7 @@ with sync_playwright() as pw:
         (1280, 750, "light"),
         (375, 750, "dark"),
         (320, 680, "contrast"),
+        (320, 568, "contrast"),
     ]:
         page.set_viewport_size({"width": width, "height": height})
         page.goto(url + "#challenges-v3")
@@ -87,4 +88,4 @@ with sync_playwright() as pw:
     assert page.is_visible("#story")
     assert not errors, errors
     browser.close()
-    print("PRISM Challenges v3 deep link and all 108 layouts passed at three widths.")
+    print("PRISM Challenges v3 deep link and all 108 layouts passed at four viewport sizes.")
