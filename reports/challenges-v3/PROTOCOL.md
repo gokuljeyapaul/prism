@@ -1,0 +1,9 @@
+# PRISM Challenges v3 · Label and order sensitivity
+
+Freeze the experiment and runner before sampling. Use the first 15 hexadecimal digits of this commit as an integer nonce. Draw six new strict contingent cases per v2 domain with the existing sampler. Each domain has three realized P and three Q shocks. Use Qwen2.5 7B Instruct Q4_K_M locally under the pinned v2 wide direct settings.
+
+1. Generate three policies in the original A/B/C order and record the model's own choice.
+2. Hold all three policies fixed. Recode physical starts A/B/C as 1/2/3 in evidence and options. In independent prompts ask the model to pick one option letter. Cross three cyclic label assignments with three cyclic row orders. Seed both initial permutations and shuffle presentation order. Each proposal appears once in every letter × position combination. No grade, score, observed shock or previous ranking enters the input.
+3. Primary endpoint is the fraction of episodes in which the same physical plan wins all nine ballots. Also report all 36 fixed-order groups (vary labels) and 36 fixed-label groups (vary row order), counting a switch when more than one distinct physical plan is picked. Report letter and position counts. These are repeated measurements on 12 cases, not 108 independent cases.
+4. Compare full-policy passes for the original choice, plurality of decoded plans (ties abstain and count as failures) and the v2 checker on these same proposals. Full success requires the best robust start and optimal replies under both shocks. Report the fraction of ballots passing and the full symbolic ceiling separately. Keep every case and failure. Do not tune or retry based on outputs.
+5. This is a small diagnostic of re-ranking, not a direct causal explanation of generation. Proposal generation itself keeps its original labels and order. The re-ranking prompt and task format differ from generation. Fixed candidate quality limits every selector.

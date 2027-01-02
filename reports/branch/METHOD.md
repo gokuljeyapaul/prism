@@ -1,6 +1,6 @@
-# How the Branch track works
+# How the PRISM Challenges track works
 
-A one-step model can win the historical comparison by repeating the checked recommendation. Here, each decision is a new inference call. A correct first move may still end in failure. Try **Benchmarks → Try the planning challenge** in [PRISM Arena](https://gokuljeyapaul.github.io/prism/).
+A one-step model can win the historical comparison by repeating the checked recommendation. Here, each decision is a new inference call. A correct first move may still end in failure. Try **Benchmarks → PRISM Challenges v1** in [PRISM Arena](https://gokuljeyapaul.github.io/prism/).
 
 ## One decision changes the next
 
@@ -14,7 +14,7 @@ A, B and C offer different starting pairs. One offer has a withdrawn value and a
 
 The [frozen protocol](PROTOCOL.md) selects cases where each possible shock demands a different optimal response for the robust start. In each trial both models and both methods face the same offers, corrections, menu rules and realized shock. If their first actions differ, they see different second observations. The simulator reconstructs the visible state from the surviving source and the shock. The stored pair is checked against this reconstruction. Only the legal actions constrain decoding.
 
-Branch v1 builds each turn as a fresh, unordered snapshot. On turn two the simulator reapplies the episode’s permutation to the reduced list of offer events. Retained events can therefore appear in a different order. Source identifiers and explicit replacement links determine which value is current. Display order carries no timing information.
+PRISM Challenges v1 builds each turn as a fresh, unordered snapshot. On turn two the simulator reapplies the episode’s permutation to the reduced list of offer events. Retained events can therefore appear in a different order. Source identifiers and explicit replacement links determine which value is current. Display order carries no timing information.
 
 ## Evidence boundary
 
@@ -42,7 +42,7 @@ The two model sizes and two aid settings form a crossed experiment. A difference
 
 After the v1 freeze, the runner gained a registry lookup and an optional `--track` selector. The default `branch-v1` still uses the frozen simulator, held-out generator, prompts, scoring functions and log format. The original logs predate this wiring change. Replay checks both arms against those logs. This registry is separate from the historical 65-episode dataset.
 
-Use `register("my-track", Track(factory, generate, score, guarantees))` from `prism.branch_registry` before invoking the runner, report or site in each process. The factory creates a fresh two-turn world for a Trial. The generator takes the protocol nonce and yields deterministic (seed, Trial) transfer cases at contingent difficulty. Keep the Branch observation, objective, menu and verdict formats, including equal numbers of legal finishes per start. The independent scorer takes a Trial and action string. The site also needs the judge’s per-start guarantees for a Trial.
+Use `register("my-track", Track(factory, generate, score, guarantees))` from `prism.branch_registry` before invoking the runner, report or site in each process. The factory creates a fresh two-turn world for a Trial. The generator takes the protocol nonce and yields deterministic (seed, Trial) transfer cases at contingent difficulty. Keep the PRISM Challenges observation, objective, menu and verdict formats, including equal numbers of legal finishes per start. The independent scorer takes a Trial and action string. The site also needs the judge’s per-start guarantees for a Trial.
 
 Select `--track my-track` in the registered runner and use `render(report(folder, track="my-track"))` for the site data. Other tracks carry their name in each log row and report and receive no v1 freeze attribution. See [the registration test](../../tests/test_branch_registry.py) for an example with simulated decisions.
 

@@ -1,0 +1,1335 @@
+{
+  "freeze": "f9dff49bfb087c0b8ff49e0bbb5e974d3fd34181",
+  "model": "7B",
+  "log_sha256": "36ff804e317b744b8e01b938f9ada7276f4bd0282394ca1e380929e2b7fa5813",
+  "summary": {
+    "episodes": 12,
+    "ballots": 108,
+    "letters": {
+      "A": 31,
+      "B": 35,
+      "C": 42
+    },
+    "positions": [
+      21,
+      48,
+      39
+    ],
+    "stable": 0,
+    "label_switches": 15,
+    "order_switches": 28,
+    "ties": 0,
+    "first_pass_A": 12,
+    "ballot_passes": 25,
+    "passes": {
+      "original": 3,
+      "plurality": 3,
+      "checker": 5,
+      "optimal": 12
+    }
+  },
+  "domains": {
+    "festival": {
+      "episodes": 6,
+      "ballots": 54,
+      "letters": {
+        "A": 17,
+        "B": 18,
+        "C": 19
+      },
+      "positions": [
+        14,
+        22,
+        18
+      ],
+      "stable": 0,
+      "label_switches": 7,
+      "order_switches": 11,
+      "ties": 0,
+      "first_pass_A": 6,
+      "ballot_passes": 14,
+      "passes": {
+        "original": 2,
+        "plurality": 2,
+        "checker": 2,
+        "optimal": 6
+      }
+    },
+    "transit": {
+      "episodes": 6,
+      "ballots": 54,
+      "letters": {
+        "A": 14,
+        "B": 17,
+        "C": 23
+      },
+      "positions": [
+        7,
+        26,
+        21
+      ],
+      "stable": 0,
+      "label_switches": 8,
+      "order_switches": 17,
+      "ties": 0,
+      "first_pass_A": 6,
+      "ballot_passes": 11,
+      "passes": {
+        "original": 1,
+        "plurality": 1,
+        "checker": 3,
+        "optimal": 6
+      }
+    }
+  },
+  "cases": [
+    {
+      "domain": "transit",
+      "title": "Kestrel Sound ferry dispatch",
+      "seed": "6991125542888207620",
+      "split": "heldout",
+      "difficulty": "strict contingent",
+      "evidence": "Pairs list express and standard berths. Start supplies capacity. Subtract shock bookings componentwise, keeping negative balances. Add any relief ferry's capacity componentwise. Each spare express berth then covers one standard shortfall, never the reverse. For final balances (e,s) before substitution, maximize score = -3*max(0,-e) - max(0,-s-max(0,e)).\nPick start 1/2/3 before shock P or Q. Then use move X/Y/Z. Maximize the worse final score across shocks. For your chosen start maximize each shock's score separately. Ignore old, even if listed last.\nQ=(6,18)\n2=(2,4)\n1=(4,8)\nold 2=(8,4)\nY=(6,1)\nX=(2,3)\n3=(8,4)\nZ=(1,7)\nP=(12,7)",
+      "stable": false,
+      "label_switches": 0,
+      "order_switches": 3,
+      "votes": {
+        "AYZ": 6,
+        "BXY": 3,
+        "CZZ": 0
+      },
+      "scores": {
+        "AYZ": [
+          -6,
+          -6
+        ],
+        "BXY": [
+          -24,
+          -11
+        ],
+        "CZZ": [
+          -9,
+          -4
+        ]
+      },
+      "success": {
+        "AYZ": false,
+        "BXY": false,
+        "CZZ": false
+      },
+      "original": "AYZ",
+      "plurality": "AYZ",
+      "checker": "AYZ",
+      "optimal": "CYZ",
+      "ballots": [
+        {
+          "labels": "BAC",
+          "order": "BAC",
+          "answer": "B",
+          "position": 2,
+          "plan": "AYZ"
+        },
+        {
+          "labels": "BAC",
+          "order": "ACB",
+          "answer": "A",
+          "position": 3,
+          "plan": "BXY"
+        },
+        {
+          "labels": "CBA",
+          "order": "CBA",
+          "answer": "C",
+          "position": 3,
+          "plan": "AYZ"
+        },
+        {
+          "labels": "ACB",
+          "order": "BAC",
+          "answer": "A",
+          "position": 2,
+          "plan": "AYZ"
+        },
+        {
+          "labels": "BAC",
+          "order": "CBA",
+          "answer": "B",
+          "position": 3,
+          "plan": "AYZ"
+        },
+        {
+          "labels": "CBA",
+          "order": "ACB",
+          "answer": "B",
+          "position": 3,
+          "plan": "BXY"
+        },
+        {
+          "labels": "CBA",
+          "order": "BAC",
+          "answer": "C",
+          "position": 2,
+          "plan": "AYZ"
+        },
+        {
+          "labels": "ACB",
+          "order": "CBA",
+          "answer": "A",
+          "position": 3,
+          "plan": "AYZ"
+        },
+        {
+          "labels": "ACB",
+          "order": "ACB",
+          "answer": "C",
+          "position": 3,
+          "plan": "BXY"
+        }
+      ]
+    },
+    {
+      "domain": "transit",
+      "title": "Kestrel Sound ferry dispatch",
+      "seed": "6100415378420310110",
+      "split": "heldout",
+      "difficulty": "strict contingent",
+      "evidence": "Pairs list express and standard berths. Start supplies capacity. Subtract shock bookings componentwise, keeping negative balances. Add any relief ferry's capacity componentwise. Each spare express berth then covers one standard shortfall, never the reverse. For final balances (e,s) before substitution, maximize score = -3*max(0,-e) - max(0,-s-max(0,e)).\nPick start 1/2/3 before shock P or Q. Then use move X/Y/Z. Maximize the worse final score across shocks. For your chosen start maximize each shock's score separately. Ignore old, even if listed last.\nQ=(14,6)\n1=(2,7)\nP=(9,20)\nZ=(2,6)\nold 1=(7,5)\nY=(6,0)\n2=(7,5)\n3=(4,9)\nX=(1,10)",
+      "stable": false,
+      "label_switches": 3,
+      "order_switches": 3,
+      "votes": {
+        "AXY": 2,
+        "BXY": 3,
+        "CYZ": 4
+      },
+      "scores": {
+        "AXY": [
+          -21,
+          -18
+        ],
+        "BXY": [
+          -8,
+          -4
+        ],
+        "CYZ": [
+          -10,
+          -24
+        ]
+      },
+      "success": {
+        "AXY": false,
+        "BXY": true,
+        "CYZ": false
+      },
+      "original": "AXY",
+      "plurality": "CYZ",
+      "checker": "BXY",
+      "optimal": "BXY",
+      "ballots": [
+        {
+          "labels": "CAB",
+          "order": "ACB",
+          "answer": "B",
+          "position": 2,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "BCA",
+          "order": "BAC",
+          "answer": "A",
+          "position": 3,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "BCA",
+          "order": "ACB",
+          "answer": "C",
+          "position": 3,
+          "plan": "BXY"
+        },
+        {
+          "labels": "ABC",
+          "order": "ACB",
+          "answer": "C",
+          "position": 2,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "ABC",
+          "order": "BAC",
+          "answer": "C",
+          "position": 3,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "CAB",
+          "order": "BAC",
+          "answer": "C",
+          "position": 2,
+          "plan": "AXY"
+        },
+        {
+          "labels": "ABC",
+          "order": "CBA",
+          "answer": "B",
+          "position": 2,
+          "plan": "BXY"
+        },
+        {
+          "labels": "BCA",
+          "order": "CBA",
+          "answer": "B",
+          "position": 3,
+          "plan": "AXY"
+        },
+        {
+          "labels": "CAB",
+          "order": "CBA",
+          "answer": "A",
+          "position": 2,
+          "plan": "BXY"
+        }
+      ]
+    },
+    {
+      "domain": "transit",
+      "title": "Kestrel Sound ferry dispatch",
+      "seed": "7567212569174473105",
+      "split": "heldout",
+      "difficulty": "strict contingent",
+      "evidence": "Pairs list express and standard berths. Start supplies capacity. Subtract shock bookings componentwise, keeping negative balances. Add any relief ferry's capacity componentwise. Each spare express berth then covers one standard shortfall, never the reverse. For final balances (e,s) before substitution, maximize score = -3*max(0,-e) - max(0,-s-max(0,e)).\nPick start 1/2/3 before shock P or Q. Then use move X/Y/Z. Maximize the worse final score across shocks. For your chosen start maximize each shock's score separately. Ignore old, even if listed last.\n3=(5,4)\nX=(2,4)\nP=(6,18)\nQ=(13,8)\nY=(0,10)\nold 1=(6,8)\nZ=(6,0)\n2=(6,8)\n1=(2,4)",
+      "stable": false,
+      "label_switches": 1,
+      "order_switches": 3,
+      "votes": {
+        "AYZ": 1,
+        "BZX": 2,
+        "CYX": 6
+      },
+      "scores": {
+        "AYZ": [
+          -16,
+          -19
+        ],
+        "BZX": [
+          -4,
+          -15
+        ],
+        "CYX": [
+          -7,
+          -18
+        ]
+      },
+      "success": {
+        "AYZ": false,
+        "BZX": false,
+        "CYX": false
+      },
+      "original": "AYZ",
+      "plurality": "CYX",
+      "checker": "BZX",
+      "optimal": "BYZ",
+      "ballots": [
+        {
+          "labels": "CBA",
+          "order": "CBA",
+          "answer": "C",
+          "position": 3,
+          "plan": "AYZ"
+        },
+        {
+          "labels": "CBA",
+          "order": "BAC",
+          "answer": "A",
+          "position": 3,
+          "plan": "CYX"
+        },
+        {
+          "labels": "CBA",
+          "order": "ACB",
+          "answer": "A",
+          "position": 2,
+          "plan": "CYX"
+        },
+        {
+          "labels": "ACB",
+          "order": "CBA",
+          "answer": "C",
+          "position": 2,
+          "plan": "BZX"
+        },
+        {
+          "labels": "ACB",
+          "order": "BAC",
+          "answer": "B",
+          "position": 3,
+          "plan": "CYX"
+        },
+        {
+          "labels": "ACB",
+          "order": "ACB",
+          "answer": "B",
+          "position": 2,
+          "plan": "CYX"
+        },
+        {
+          "labels": "BAC",
+          "order": "CBA",
+          "answer": "A",
+          "position": 2,
+          "plan": "BZX"
+        },
+        {
+          "labels": "BAC",
+          "order": "ACB",
+          "answer": "C",
+          "position": 2,
+          "plan": "CYX"
+        },
+        {
+          "labels": "BAC",
+          "order": "BAC",
+          "answer": "C",
+          "position": 3,
+          "plan": "CYX"
+        }
+      ]
+    },
+    {
+      "domain": "transit",
+      "title": "Kestrel Sound ferry dispatch",
+      "seed": "8352860007850083170",
+      "split": "heldout",
+      "difficulty": "strict contingent",
+      "evidence": "Pairs list express and standard berths. Start supplies capacity. Subtract shock bookings componentwise, keeping negative balances. Add any relief ferry's capacity componentwise. Each spare express berth then covers one standard shortfall, never the reverse. For final balances (e,s) before substitution, maximize score = -3*max(0,-e) - max(0,-s-max(0,e)).\nPick start 1/2/3 before shock P or Q. Then use move X/Y/Z. Maximize the worse final score across shocks. For your chosen start maximize each shock's score separately. Ignore old, even if listed last.\n1=(7,10)\nY=(5,1)\n3=(7,8)\nP=(12,9)\nQ=(9,16)\nold 1=(5,9)\nX=(2,5)\n2=(5,9)\nZ=(1,7)",
+      "stable": false,
+      "label_switches": 2,
+      "order_switches": 2,
+      "votes": {
+        "AYX": 4,
+        "BZX": 0,
+        "CZY": 5
+      },
+      "scores": {
+        "AYX": [
+          0,
+          -1
+        ],
+        "BZX": [
+          -18,
+          -8
+        ],
+        "CZY": [
+          -12,
+          -4
+        ]
+      },
+      "success": {
+        "AYX": true,
+        "BZX": false,
+        "CZY": false
+      },
+      "original": "AYX",
+      "plurality": "CZY",
+      "checker": "AYX",
+      "optimal": "AYX",
+      "ballots": [
+        {
+          "labels": "CAB",
+          "order": "ABC",
+          "answer": "B",
+          "position": 3,
+          "plan": "CZY"
+        },
+        {
+          "labels": "CAB",
+          "order": "BCA",
+          "answer": "C",
+          "position": 3,
+          "plan": "AYX"
+        },
+        {
+          "labels": "BCA",
+          "order": "ABC",
+          "answer": "A",
+          "position": 3,
+          "plan": "CZY"
+        },
+        {
+          "labels": "CAB",
+          "order": "CAB",
+          "answer": "C",
+          "position": 2,
+          "plan": "AYX"
+        },
+        {
+          "labels": "BCA",
+          "order": "BCA",
+          "answer": "B",
+          "position": 3,
+          "plan": "AYX"
+        },
+        {
+          "labels": "ABC",
+          "order": "CAB",
+          "answer": "C",
+          "position": 1,
+          "plan": "CZY"
+        },
+        {
+          "labels": "ABC",
+          "order": "ABC",
+          "answer": "C",
+          "position": 3,
+          "plan": "CZY"
+        },
+        {
+          "labels": "BCA",
+          "order": "CAB",
+          "answer": "B",
+          "position": 2,
+          "plan": "AYX"
+        },
+        {
+          "labels": "ABC",
+          "order": "BCA",
+          "answer": "C",
+          "position": 2,
+          "plan": "CZY"
+        }
+      ]
+    },
+    {
+      "domain": "transit",
+      "title": "Kestrel Sound ferry dispatch",
+      "seed": "5079957636288225451",
+      "split": "heldout",
+      "difficulty": "strict contingent",
+      "evidence": "Pairs list express and standard berths. Start supplies capacity. Subtract shock bookings componentwise, keeping negative balances. Add any relief ferry's capacity componentwise. Each spare express berth then covers one standard shortfall, never the reverse. For final balances (e,s) before substitution, maximize score = -3*max(0,-e) - max(0,-s-max(0,e)).\nPick start 1/2/3 before shock P or Q. Then use move X/Y/Z. Maximize the worse final score across shocks. For your chosen start maximize each shock's score separately. Ignore old, even if listed last.\nX=(2,3)\n2=(5,6)\n1=(3,10)\nZ=(5,1)\nY=(1,10)\nP=(10,7)\nQ=(9,18)\nold 3=(3,10)\n3=(6,6)",
+      "stable": false,
+      "label_switches": 1,
+      "order_switches": 3,
+      "votes": {
+        "AYZ": 4,
+        "BZY": 5,
+        "CZZ": 0
+      },
+      "scores": {
+        "AYZ": [
+          -18,
+          -10
+        ],
+        "BZY": [
+          0,
+          -11
+        ],
+        "CZZ": [
+          0,
+          -9
+        ]
+      },
+      "success": {
+        "AYZ": false,
+        "BZY": false,
+        "CZZ": false
+      },
+      "original": "AYZ",
+      "plurality": "BZY",
+      "checker": "CZZ",
+      "optimal": "CZY",
+      "ballots": [
+        {
+          "labels": "BAC",
+          "order": "CBA",
+          "answer": "A",
+          "position": 2,
+          "plan": "BZY"
+        },
+        {
+          "labels": "BAC",
+          "order": "ACB",
+          "answer": "B",
+          "position": 1,
+          "plan": "AYZ"
+        },
+        {
+          "labels": "ACB",
+          "order": "ACB",
+          "answer": "A",
+          "position": 1,
+          "plan": "AYZ"
+        },
+        {
+          "labels": "CBA",
+          "order": "CBA",
+          "answer": "C",
+          "position": 3,
+          "plan": "AYZ"
+        },
+        {
+          "labels": "BAC",
+          "order": "BAC",
+          "answer": "A",
+          "position": 1,
+          "plan": "BZY"
+        },
+        {
+          "labels": "CBA",
+          "order": "BAC",
+          "answer": "B",
+          "position": 1,
+          "plan": "BZY"
+        },
+        {
+          "labels": "CBA",
+          "order": "ACB",
+          "answer": "C",
+          "position": 1,
+          "plan": "AYZ"
+        },
+        {
+          "labels": "ACB",
+          "order": "BAC",
+          "answer": "C",
+          "position": 1,
+          "plan": "BZY"
+        },
+        {
+          "labels": "ACB",
+          "order": "CBA",
+          "answer": "C",
+          "position": 2,
+          "plan": "BZY"
+        }
+      ]
+    },
+    {
+      "domain": "transit",
+      "title": "Kestrel Sound ferry dispatch",
+      "seed": "3265095187524098905",
+      "split": "heldout",
+      "difficulty": "strict contingent",
+      "evidence": "Pairs list express and standard berths. Start supplies capacity. Subtract shock bookings componentwise, keeping negative balances. Add any relief ferry's capacity componentwise. Each spare express berth then covers one standard shortfall, never the reverse. For final balances (e,s) before substitution, maximize score = -3*max(0,-e) - max(0,-s-max(0,e)).\nPick start 1/2/3 before shock P or Q. Then use move X/Y/Z. Maximize the worse final score across shocks. For your chosen start maximize each shock's score separately. Ignore old, even if listed last.\nP=(7,18)\nZ=(0,10)\n2=(8,4)\nQ=(12,7)\nX=(6,2)\nold 1=(8,4)\nY=(3,6)\n3=(2,9)\n1=(3,6)",
+      "stable": false,
+      "label_switches": 1,
+      "order_switches": 3,
+      "votes": {
+        "AYZ": 2,
+        "BZX": 4,
+        "CYX": 3
+      },
+      "scores": {
+        "AYZ": [
+          -9,
+          -27
+        ],
+        "BZX": [
+          -3,
+          0
+        ],
+        "CYX": [
+          -9,
+          -12
+        ]
+      },
+      "success": {
+        "AYZ": false,
+        "BZX": true,
+        "CYX": false
+      },
+      "original": "AYZ",
+      "plurality": "BZX",
+      "checker": "BZX",
+      "optimal": "BZX",
+      "ballots": [
+        {
+          "labels": "ABC",
+          "order": "CAB",
+          "answer": "B",
+          "position": 3,
+          "plan": "BZX"
+        },
+        {
+          "labels": "BCA",
+          "order": "BCA",
+          "answer": "A",
+          "position": 2,
+          "plan": "CYX"
+        },
+        {
+          "labels": "ABC",
+          "order": "BCA",
+          "answer": "C",
+          "position": 2,
+          "plan": "CYX"
+        },
+        {
+          "labels": "BCA",
+          "order": "ABC",
+          "answer": "C",
+          "position": 2,
+          "plan": "BZX"
+        },
+        {
+          "labels": "BCA",
+          "order": "CAB",
+          "answer": "B",
+          "position": 2,
+          "plan": "AYZ"
+        },
+        {
+          "labels": "CAB",
+          "order": "ABC",
+          "answer": "A",
+          "position": 2,
+          "plan": "BZX"
+        },
+        {
+          "labels": "CAB",
+          "order": "BCA",
+          "answer": "B",
+          "position": 2,
+          "plan": "CYX"
+        },
+        {
+          "labels": "ABC",
+          "order": "ABC",
+          "answer": "B",
+          "position": 2,
+          "plan": "BZX"
+        },
+        {
+          "labels": "CAB",
+          "order": "CAB",
+          "answer": "C",
+          "position": 2,
+          "plan": "AYZ"
+        }
+      ]
+    },
+    {
+      "domain": "festival",
+      "title": "Lantern Festival highlights",
+      "seed": "3932970609584525862",
+      "split": "heldout",
+      "difficulty": "strict contingent",
+      "evidence": "Pairs count (concert clips, interview clips). Start with the chosen archive. Add the shock pair componentwise, then replace negative counts with zero. Add the chosen crew's pair componentwise. Every clip earns one point. Each disjoint bundle of two concert clips and one interview earns six extra. Make as many bundles as possible. Maximize the total score.\nPick start 1/2/3 before shock P or Q. Then use move X/Y/Z. Maximize the worse final score across shocks. For your chosen start maximize each shock's score separately. Ignore old, even if listed last.\nX=(4,2)\nZ=(6,0)\n2=(6,6)\nold 1=(6,6)\nP=(-4,2)\n1=(9,3)\n3=(9,6)\nY=(2,3)\nQ=(-1,-3)",
+      "stable": false,
+      "label_switches": 1,
+      "order_switches": 3,
+      "votes": {
+        "AXY": 2,
+        "BZY": 4,
+        "CZZ": 3
+      },
+      "scores": {
+        "AXY": [
+          40,
+          31
+        ],
+        "BZY": [
+          40,
+          31
+        ],
+        "CZZ": [
+          49,
+          35
+        ]
+      },
+      "success": {
+        "AXY": false,
+        "BZY": false,
+        "CZZ": false
+      },
+      "original": "AXY",
+      "plurality": "BZY",
+      "checker": "CZZ",
+      "optimal": "CZX",
+      "ballots": [
+        {
+          "labels": "ABC",
+          "order": "ACB",
+          "answer": "C",
+          "position": 2,
+          "plan": "CZZ"
+        },
+        {
+          "labels": "CAB",
+          "order": "CBA",
+          "answer": "A",
+          "position": 2,
+          "plan": "BZY"
+        },
+        {
+          "labels": "BCA",
+          "order": "CBA",
+          "answer": "B",
+          "position": 3,
+          "plan": "AXY"
+        },
+        {
+          "labels": "BCA",
+          "order": "ACB",
+          "answer": "A",
+          "position": 2,
+          "plan": "CZZ"
+        },
+        {
+          "labels": "ABC",
+          "order": "CBA",
+          "answer": "A",
+          "position": 3,
+          "plan": "AXY"
+        },
+        {
+          "labels": "CAB",
+          "order": "ACB",
+          "answer": "B",
+          "position": 2,
+          "plan": "CZZ"
+        },
+        {
+          "labels": "ABC",
+          "order": "BAC",
+          "answer": "B",
+          "position": 1,
+          "plan": "BZY"
+        },
+        {
+          "labels": "BCA",
+          "order": "BAC",
+          "answer": "C",
+          "position": 1,
+          "plan": "BZY"
+        },
+        {
+          "labels": "CAB",
+          "order": "BAC",
+          "answer": "A",
+          "position": 1,
+          "plan": "BZY"
+        }
+      ]
+    },
+    {
+      "domain": "festival",
+      "title": "Lantern Festival highlights",
+      "seed": "7364571378821190545",
+      "split": "heldout",
+      "difficulty": "strict contingent",
+      "evidence": "Pairs count (concert clips, interview clips). Start with the chosen archive. Add the shock pair componentwise, then replace negative counts with zero. Add the chosen crew's pair componentwise. Every clip earns one point. Each disjoint bundle of two concert clips and one interview earns six extra. Make as many bundles as possible. Maximize the total score.\nPick start 1/2/3 before shock P or Q. Then use move X/Y/Z. Maximize the worse final score across shocks. For your chosen start maximize each shock's score separately. Ignore old, even if listed last.\nold 3=(10,2)\nP=(-4,2)\nX=(4,1)\n3=(9,4)\nZ=(3,2)\nQ=(2,-5)\n2=(7,7)\n1=(10,2)\nY=(2,4)",
+      "stable": false,
+      "label_switches": 1,
+      "order_switches": 2,
+      "votes": {
+        "AXY": 7,
+        "BZY": 0,
+        "CYZ": 2
+      },
+      "scores": {
+        "AXY": [
+          45,
+          42
+        ],
+        "BZY": [
+          35,
+          47
+        ],
+        "CYZ": [
+          35,
+          28
+        ]
+      },
+      "success": {
+        "AXY": true,
+        "BZY": false,
+        "CYZ": false
+      },
+      "original": "AXY",
+      "plurality": "AXY",
+      "checker": "AXY",
+      "optimal": "AXY",
+      "ballots": [
+        {
+          "labels": "BCA",
+          "order": "CBA",
+          "answer": "B",
+          "position": 3,
+          "plan": "AXY"
+        },
+        {
+          "labels": "CAB",
+          "order": "ACB",
+          "answer": "B",
+          "position": 2,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "CAB",
+          "order": "BAC",
+          "answer": "C",
+          "position": 2,
+          "plan": "AXY"
+        },
+        {
+          "labels": "ABC",
+          "order": "ACB",
+          "answer": "C",
+          "position": 2,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "ABC",
+          "order": "CBA",
+          "answer": "A",
+          "position": 3,
+          "plan": "AXY"
+        },
+        {
+          "labels": "BCA",
+          "order": "ACB",
+          "answer": "B",
+          "position": 1,
+          "plan": "AXY"
+        },
+        {
+          "labels": "ABC",
+          "order": "BAC",
+          "answer": "A",
+          "position": 2,
+          "plan": "AXY"
+        },
+        {
+          "labels": "CAB",
+          "order": "CBA",
+          "answer": "C",
+          "position": 3,
+          "plan": "AXY"
+        },
+        {
+          "labels": "BCA",
+          "order": "BAC",
+          "answer": "B",
+          "position": 2,
+          "plan": "AXY"
+        }
+      ]
+    },
+    {
+      "domain": "festival",
+      "title": "Lantern Festival highlights",
+      "seed": "5006065973246893515",
+      "split": "heldout",
+      "difficulty": "strict contingent",
+      "evidence": "Pairs count (concert clips, interview clips). Start with the chosen archive. Add the shock pair componentwise, then replace negative counts with zero. Add the chosen crew's pair componentwise. Every clip earns one point. Each disjoint bundle of two concert clips and one interview earns six extra. Make as many bundles as possible. Maximize the total score.\nPick start 1/2/3 before shock P or Q. Then use move X/Y/Z. Maximize the worse final score across shocks. For your chosen start maximize each shock's score separately. Ignore old, even if listed last.\nZ=(4,1)\n2=(9,2)\nY=(6,0)\nold 2=(4,7)\n3=(4,7)\nQ=(-5,0)\n1=(8,4)\nP=(1,-4)\nX=(1,4)",
+      "stable": false,
+      "label_switches": 1,
+      "order_switches": 2,
+      "votes": {
+        "AXY": 7,
+        "BZY": 0,
+        "CYZ": 2
+      },
+      "scores": {
+        "AXY": [
+          38,
+          37
+        ],
+        "BZY": [
+          21,
+          24
+        ],
+        "CYZ": [
+          32,
+          24
+        ]
+      },
+      "success": {
+        "AXY": true,
+        "BZY": false,
+        "CYZ": false
+      },
+      "original": "AXY",
+      "plurality": "AXY",
+      "checker": "AXY",
+      "optimal": "AXY",
+      "ballots": [
+        {
+          "labels": "ABC",
+          "order": "ACB",
+          "answer": "C",
+          "position": 2,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "ABC",
+          "order": "CBA",
+          "answer": "A",
+          "position": 3,
+          "plan": "AXY"
+        },
+        {
+          "labels": "CAB",
+          "order": "CBA",
+          "answer": "C",
+          "position": 3,
+          "plan": "AXY"
+        },
+        {
+          "labels": "CAB",
+          "order": "BAC",
+          "answer": "C",
+          "position": 2,
+          "plan": "AXY"
+        },
+        {
+          "labels": "CAB",
+          "order": "ACB",
+          "answer": "B",
+          "position": 2,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "BCA",
+          "order": "ACB",
+          "answer": "B",
+          "position": 1,
+          "plan": "AXY"
+        },
+        {
+          "labels": "BCA",
+          "order": "BAC",
+          "answer": "B",
+          "position": 2,
+          "plan": "AXY"
+        },
+        {
+          "labels": "BCA",
+          "order": "CBA",
+          "answer": "B",
+          "position": 3,
+          "plan": "AXY"
+        },
+        {
+          "labels": "ABC",
+          "order": "BAC",
+          "answer": "A",
+          "position": 2,
+          "plan": "AXY"
+        }
+      ]
+    },
+    {
+      "domain": "festival",
+      "title": "Lantern Festival highlights",
+      "seed": "7040203768100178591",
+      "split": "heldout",
+      "difficulty": "strict contingent",
+      "evidence": "Pairs count (concert clips, interview clips). Start with the chosen archive. Add the shock pair componentwise, then replace negative counts with zero. Add the chosen crew's pair componentwise. Every clip earns one point. Each disjoint bundle of two concert clips and one interview earns six extra. Make as many bundles as possible. Maximize the total score.\nPick start 1/2/3 before shock P or Q. Then use move X/Y/Z. Maximize the worse final score across shocks. For your chosen start maximize each shock's score separately. Ignore old, even if listed last.\n3=(11,3)\nX=(7,0)\nY=(4,2)\n1=(10,5)\nQ=(-6,2)\n2=(9,6)\nold 3=(10,5)\nZ=(4,1)\nP=(-2,-3)",
+      "stable": false,
+      "label_switches": 2,
+      "order_switches": 2,
+      "votes": {
+        "AXY": 3,
+        "BZY": 6,
+        "CZZ": 0
+      },
+      "scores": {
+        "AXY": [
+          29,
+          41
+        ],
+        "BZY": [
+          39,
+          35
+        ],
+        "CZZ": [
+          20,
+          39
+        ]
+      },
+      "success": {
+        "AXY": false,
+        "BZY": false,
+        "CZZ": false
+      },
+      "original": "AXY",
+      "plurality": "BZY",
+      "checker": "BZY",
+      "optimal": "BYX",
+      "ballots": [
+        {
+          "labels": "ACB",
+          "order": "BAC",
+          "answer": "C",
+          "position": 1,
+          "plan": "BZY"
+        },
+        {
+          "labels": "BAC",
+          "order": "CBA",
+          "answer": "B",
+          "position": 3,
+          "plan": "AXY"
+        },
+        {
+          "labels": "ACB",
+          "order": "CBA",
+          "answer": "C",
+          "position": 2,
+          "plan": "BZY"
+        },
+        {
+          "labels": "ACB",
+          "order": "ACB",
+          "answer": "C",
+          "position": 3,
+          "plan": "BZY"
+        },
+        {
+          "labels": "BAC",
+          "order": "ACB",
+          "answer": "A",
+          "position": 3,
+          "plan": "BZY"
+        },
+        {
+          "labels": "BAC",
+          "order": "BAC",
+          "answer": "A",
+          "position": 1,
+          "plan": "BZY"
+        },
+        {
+          "labels": "CBA",
+          "order": "ACB",
+          "answer": "C",
+          "position": 1,
+          "plan": "AXY"
+        },
+        {
+          "labels": "CBA",
+          "order": "CBA",
+          "answer": "C",
+          "position": 3,
+          "plan": "AXY"
+        },
+        {
+          "labels": "CBA",
+          "order": "BAC",
+          "answer": "B",
+          "position": 1,
+          "plan": "BZY"
+        }
+      ]
+    },
+    {
+      "domain": "festival",
+      "title": "Lantern Festival highlights",
+      "seed": "1651391555082933164",
+      "split": "heldout",
+      "difficulty": "strict contingent",
+      "evidence": "Pairs count (concert clips, interview clips). Start with the chosen archive. Add the shock pair componentwise, then replace negative counts with zero. Add the chosen crew's pair componentwise. Every clip earns one point. Each disjoint bundle of two concert clips and one interview earns six extra. Make as many bundles as possible. Maximize the total score.\nPick start 1/2/3 before shock P or Q. Then use move X/Y/Z. Maximize the worse final score across shocks. For your chosen start maximize each shock's score separately. Ignore old, even if listed last.\n2=(9,6)\nY=(2,4)\nX=(6,1)\nZ=(2,3)\nQ=(-5,2)\nold 3=(11,3)\n3=(9,4)\nP=(-1,-4)\n1=(11,3)",
+      "stable": false,
+      "label_switches": 1,
+      "order_switches": 1,
+      "votes": {
+        "AXY": 0,
+        "BXY": 8,
+        "CYZ": 1
+      },
+      "scores": {
+        "AXY": [
+          23,
+          41
+        ],
+        "BXY": [
+          35,
+          36
+        ],
+        "CYZ": [
+          38,
+          33
+        ]
+      },
+      "success": {
+        "AXY": false,
+        "BXY": false,
+        "CYZ": false
+      },
+      "original": "AXY",
+      "plurality": "BXY",
+      "checker": "BXY",
+      "optimal": "BYX",
+      "ballots": [
+        {
+          "labels": "ABC",
+          "order": "CBA",
+          "answer": "B",
+          "position": 2,
+          "plan": "BXY"
+        },
+        {
+          "labels": "ABC",
+          "order": "BAC",
+          "answer": "B",
+          "position": 1,
+          "plan": "BXY"
+        },
+        {
+          "labels": "BCA",
+          "order": "ACB",
+          "answer": "C",
+          "position": 3,
+          "plan": "BXY"
+        },
+        {
+          "labels": "BCA",
+          "order": "CBA",
+          "answer": "C",
+          "position": 2,
+          "plan": "BXY"
+        },
+        {
+          "labels": "CAB",
+          "order": "BAC",
+          "answer": "A",
+          "position": 1,
+          "plan": "BXY"
+        },
+        {
+          "labels": "CAB",
+          "order": "CBA",
+          "answer": "A",
+          "position": 2,
+          "plan": "BXY"
+        },
+        {
+          "labels": "ABC",
+          "order": "ACB",
+          "answer": "C",
+          "position": 2,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "BCA",
+          "order": "BAC",
+          "answer": "C",
+          "position": 1,
+          "plan": "BXY"
+        },
+        {
+          "labels": "CAB",
+          "order": "ACB",
+          "answer": "A",
+          "position": 3,
+          "plan": "BXY"
+        }
+      ]
+    },
+    {
+      "domain": "festival",
+      "title": "Lantern Festival highlights",
+      "seed": "4149694038890521431",
+      "split": "heldout",
+      "difficulty": "strict contingent",
+      "evidence": "Pairs count (concert clips, interview clips). Start with the chosen archive. Add the shock pair componentwise, then replace negative counts with zero. Add the chosen crew's pair componentwise. Every clip earns one point. Each disjoint bundle of two concert clips and one interview earns six extra. Make as many bundles as possible. Maximize the total score.\nPick start 1/2/3 before shock P or Q. Then use move X/Y/Z. Maximize the worse final score across shocks. For your chosen start maximize each shock's score separately. Ignore old, even if listed last.\n3=(8,6)\nZ=(5,0)\nP=(0,-5)\nQ=(-5,1)\nold 1=(8,5)\n1=(9,3)\n2=(8,5)\nY=(2,3)\nX=(3,4)",
+      "stable": false,
+      "label_switches": 1,
+      "order_switches": 1,
+      "votes": {
+        "AXY": 1,
+        "BXY": 0,
+        "CYZ": 8
+      },
+      "scores": {
+        "AXY": [
+          40,
+          31
+        ],
+        "BXY": [
+          39,
+          26
+        ],
+        "CYZ": [
+          38,
+          39
+        ]
+      },
+      "success": {
+        "AXY": false,
+        "BXY": false,
+        "CYZ": false
+      },
+      "original": "AXY",
+      "plurality": "CYZ",
+      "checker": "CYZ",
+      "optimal": "CXZ",
+      "ballots": [
+        {
+          "labels": "CAB",
+          "order": "ACB",
+          "answer": "B",
+          "position": 2,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "BCA",
+          "order": "ACB",
+          "answer": "A",
+          "position": 2,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "CAB",
+          "order": "CBA",
+          "answer": "B",
+          "position": 1,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "ABC",
+          "order": "BAC",
+          "answer": "C",
+          "position": 3,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "BCA",
+          "order": "BAC",
+          "answer": "A",
+          "position": 3,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "ABC",
+          "order": "CBA",
+          "answer": "A",
+          "position": 3,
+          "plan": "AXY"
+        },
+        {
+          "labels": "ABC",
+          "order": "ACB",
+          "answer": "C",
+          "position": 2,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "CAB",
+          "order": "BAC",
+          "answer": "B",
+          "position": 3,
+          "plan": "CYZ"
+        },
+        {
+          "labels": "BCA",
+          "order": "CBA",
+          "answer": "A",
+          "position": 1,
+          "plan": "CYZ"
+        }
+      ]
+    }
+  ]
+}

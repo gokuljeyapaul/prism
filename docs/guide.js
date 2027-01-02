@@ -15,11 +15,11 @@ const guides = {
   ],
   scores: [
     [
-      "Choose a dataset",
-      "Compare passes per stage",
-      "Check where both succeeded",
+      "Open a challenge",
+      "Change one setting",
+      "Compare the results",
     ],
-    "Open Branch v2 to compare tools and test both outcomes. Expand the original planning challenge to try action-dependent decisions. For the historical stage results, read across a row to compare methods on the same decisions. The last row combines the displayed worlds. The summary below the table compares the direct model with PRISM. On small screens, swipe across the table.",
+    "In v3, change labels or row order and watch the selected plan. Open PRISM Challenges v2 to compare tools and test both outcomes. Expand the original planning challenge to try action-dependent decisions. For the historical stage results, read across a row to compare methods on the same decisions. The last row combines the displayed worlds. The summary below the table compares the direct model with PRISM. On small screens, swipe across the table.",
   ],
 };
 

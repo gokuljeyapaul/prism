@@ -1,4 +1,4 @@
-"""Check the static Branch v2 explorer against independent Python scoring."""
+"""Check the static PRISM Challenges v2 explorer against independent Python scoring."""
 
 import json
 import os

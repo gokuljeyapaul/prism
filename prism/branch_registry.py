@@ -1,4 +1,4 @@
-"""Two-turn Branch registrations, separate from the staged Arena dataset."""
+"""Two-turn PRISM Challenges registrations, separate from the staged Arena dataset."""
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
@@ -21,7 +21,7 @@ tracks: dict[str, Track] = {}
 
 def register(name: str, track: Track):
     if not name or name in tracks:
-        raise ValueError(f"Invalid or duplicate Branch track: {name!r}")
+        raise ValueError(f"Invalid or duplicate PRISM Challenges track: {name!r}")
     tracks[name] = track
 
 
