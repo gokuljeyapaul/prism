@@ -1,4 +1,4 @@
-"""Branch track. Only the visible Case and Events cross the policy boundary."""
+"""PRISM Challenges track. Only the visible Case and Events cross the policy boundary."""
 
 from dataclasses import dataclass
 from itertools import product

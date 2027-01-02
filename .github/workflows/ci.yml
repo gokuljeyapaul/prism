@@ -28,3 +28,11 @@ jobs:
           python -m prism.package_browser
           git diff --exit-code -- docs/engine.json
           for f in docs/*.js; do node --check "$f"; done
+      - name: Test the PRISM Challenges replay
+        run: |
+          python -m playwright install --with-deps chromium
+          python -m http.server 7900 --bind 127.0.0.1 --directory docs &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:7900/ -o /dev/null
+          python tests/v3_smoke.py

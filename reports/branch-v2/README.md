@@ -1,4 +1,4 @@
-# Branch v2 · Can a model plan for both shocks?
+# PRISM Challenges v2 · Can a model plan for both shocks?
 
 **The primary comparison tied at 2/24.** With three proposals per episode, Qwen2.5 7B chose two fully correct plans directly. With a model-selected tool and symbolic checking, the system also solved two. Only one success overlapped. The clearest diagnostic was a different comparison. Checking the original unaided proposals recovered two additional solutions. In most episodes the winning plan was absent from the proposals altogether.
 

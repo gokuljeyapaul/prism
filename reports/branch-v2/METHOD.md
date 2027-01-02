@@ -1,8 +1,8 @@
-# Reproduce the Branch v2 study
+# Reproduce the PRISM Challenges v2 study
 
 [Read the pre-sampling protocol](PROTOCOL.md) · [Frozen source](https://github.com/gokuljeyapaul/prism/tree/c7fe76255362527a41fec983ca5be35911b86175) · [Explore in Benchmarks](https://gokuljeyapaul.github.io/prism/)
 
-## What changed from Branch v1?
+## What changed from PRISM Challenges v1?
 
 The earlier track asked the model to act again after a shock. V2 asks it to **commit to a complete contingent policy**. In `AYZ`, A is the initial choice, Y is the response to P and Z is the response to Q. The simulator applies the start and executes the move for the actual shock. The independent judge checks both possible responses, including the one never executed. A planning failure cannot be erased by a lucky draw. Do not pool this metric with v1 or the original five simulations.
 
@@ -46,7 +46,7 @@ git diff --exit-code -- docs/plans-data.js
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open http://127.0.0.1:8000/ and choose **Benchmarks → Branch v2**. To exercise the browser from another terminal in the same virtual environment, install Playwright and Chromium if needed, then run this command.
+Open http://127.0.0.1:8000/ and choose **Benchmarks → PRISM Challenges v2**. To exercise the browser from another terminal in the same virtual environment, install Playwright and Chromium if needed, then run this command.
 
 ```bash
 python -m pip install playwright

@@ -32,6 +32,9 @@
     <script defer src="branch-data.js"></script>
     <script defer src="branch.js"></script>
     <link rel="stylesheet" href="branch.css" />
+    <link rel="stylesheet" href="challenges.css" />
+    <script defer src="challenges-data.js"></script>
+    <script defer src="challenges.js"></script>
     <script defer src="plans-data.js"></script>
     <script defer src="plans.js"></script>
   </head>
@@ -216,8 +219,41 @@
         </div>
       </section>
       <section id="scores" hidden>
+        <details class="panel" id="challenges-v3">
+          <summary>PRISM Challenges v3 · Does the label change the decision?</summary>
+          <p>A dispatcher must book a ferry before demand is known. The model writes three plans. We show them back to it nine ways, changing only the letters and row order. Does it stick with the same plan number?</p>
+          <p><strong>Try episode 2.</strong> Click <strong>Change letters</strong> once. Watch the verdict change while the plans stay put. Reset, then try <strong>Change row order</strong>.</p>
+          <div id="v3stats"></div>
+          <div class="v3controls">
+            <label>Episode<select id="v3case"></select></label>
+            <button id="v3labels">Change letters</button>
+            <button id="v3order">Change row order</button>
+            <button id="v3reset">Reset</button>
+          </div>
+          <div id="v3grid">
+            <div>
+              <div id="v3list"></div>
+              <p id="v3change" role="status"></p>
+            </div>
+            <section>
+              <div class="eyebrow">Recorded · Qwen2.5 7B</div>
+              <h2 id="v3pick"></h2>
+              <p id="v3outcome"></p>
+              <div id="v3votes"></div>
+              <p id="v3check"></p>
+            </section>
+          </div>
+          <details>
+            <summary>What makes a plan correct?</summary>
+            <p>Each plan commits to a start before shock P or Q occurs. To pass, it must guarantee the best worst-case score and choose an optimal response to each shock. The checker ranks the submitted plans by their lower score, then their sum, then their original order. The judge can examine all 27 plans.</p>
+            <pre id="v3facts"></pre>
+            <p id="v3best"></p>
+          </details>
+          <p id="v3summary"></p>
+          <a href="https://github.com/gokuljeyapaul/prism/tree/main/reports/challenges-v3">Read the results and inspect the recordings →</a>
+        </details>
         <details id="plans" class="panel">
-          <summary>Branch v2 · Can the model plan for both outcomes?</summary>
+          <summary>PRISM Challenges v2 · Can the model plan for both outcomes?</summary>
           <p>
             Choose a model and episode, inspect the proposed moves, then try a
             different plan. This replay uses recorded local decisions. A pass
@@ -306,7 +342,7 @@
         </details>
         <details id="branch" class="panel">
           <summary>
-            Try the planning challenge · <span id="branchCount"></span>
+            PRISM Challenges v1 · <span id="branchCount"></span>
           </summary>
           <p>
             Pick a starting pair, see the shock, then choose your final move.

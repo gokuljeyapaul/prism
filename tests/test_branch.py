@@ -1,4 +1,4 @@
-"""Branch track invariants, independent of model installation."""
+"""PRISM Challenges v1 invariants, independent of model installation."""
 
 from dataclasses import replace
 from itertools import product

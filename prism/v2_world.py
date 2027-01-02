@@ -1,4 +1,4 @@
-"""Branch v2 public mechanics and private realization. No model access to the draw."""
+"""PRISM Challenges v2 public mechanics and private realization. No model access to the draw."""
 
 from dataclasses import dataclass
 from random import Random

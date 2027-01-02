@@ -1,4 +1,4 @@
-"""Replay Branch v2 without a model. Optional input-token audit with pinned vocabularies."""
+"""Replay PRISM Challenges v2 without a model. Optional input-token audit with pinned vocabularies."""
 
 import argparse
 import functools

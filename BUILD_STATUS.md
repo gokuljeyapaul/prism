@@ -64,20 +64,27 @@
 - Research smoke passed 13 generated stages, export, simulated WebLLM, cancellation and fallback. Chromium rejected the CDN certificate here. Playwright intercepted only pinned Pyodide CDN requests and fulfilled them with the actual files fetched using curl with system trust. No production network behavior changed.
 - Independent xhigh review caught Next evidence contrast and fallback visibility after scrolling. Both fixed. Re-review returned zero P0, P1, P2 and P3 findings.
 
-## Branch track
+## PRISM Challenges v1
 
 - Frozen protocol, prompts, simulator, oracle and model hashes in 4d95f83 before drawing the 24 transfer episodes. PRISM aids include the current balances only. Agents see no future shock, full strategy or passed/failed fields.
 - 52 deterministic checks passed, including all legal branches under both shocks. The symbolic one-step policy solved 19/24, and the lookahead policy solved 24/24. The 1.5B run finished all 96 calls. Reconstructed all of its prompts and scores. Direct passed 4/24, partial aid 2/24. Verified both 7B shard hashes and started local inference.
 - Completed all 96 calls with Qwen2.5 7B Q4_K_M. Direct solved 7/24 and partial PRISM 4/24. The audit replayed all 192 calls across both models against the frozen prompts, menus, transitions and verdicts. Report regeneration matched byte for byte. See reports/branch/README.md for outcomes, limitations and pair counts.
 - Local pytest passed 187 tests. Playwright exercised all 180 possible two-action choices under the sampled shocks in three themes, plus the original 204 stages, mobile story, narration, guide, theme switching and keyboard replay. The human challenge serves precomputed branches. Fresh model inference runs locally through the Python command only.
-- Branch review fixes passed 188 tests and the three-theme browser smoke test. At 375×670, choosing C in episode 16 and restarting after the verdict both return focus to the visible task above the evidence. The final move focuses the result heading.
+- PRISM Challenges v1 review fixes passed 188 tests and the three-theme browser smoke test. At 375×670, choosing C in episode 16 and restarting after the verdict both return focus to the visible task above the evidence. The final move focuses the result heading.
 - Added registration for compatible two-turn worlds, generators and judges outside the staged benchmark. The independent second and third reviews identified missing registration and hardcoded v1 UI labels. The medium-effort fixes include a second registration test and single-episode browser test. All 189 pytest tests passed. The frozen score report and recorded outputs were unchanged by these fixes.
 - Fourth independent xhigh review returned zero P0, P1, P2 or P3 findings. Final local run passed 189 tests and the browser challenge checks.
 
-## Branch v2
+## PRISM Challenges v2
 
 - Froze the trial design and inference code before sampling in c7fe762. Two independently assigned domain authors produced ferry and festival generators with separate payoff implementations. Both mechanics agreed with the alternative judges across 36,000 development outcomes.
 - 59 deterministic v2 checks passed on development and new transfer inputs. The suite checks disjoint optimal moves, strict fixed-response loss, evidence isolation, all four selector choices and bounded verification. Started the matched local runs using pinned 1.5B and 7B GGUF checkpoints.
 - Both runs completed without retries. Replayed 179 small-model and 187 large-model calls. Verified prompt counts and digests with both pinned checkpoint vocabularies. The 7B primary comparison tied at 2/24. Checking direct 7B proposals scored 4/24. Full symbolic search scored 24/24.
 - All 250 pytest checks passed. The v2 Playwright test verified 648 policies and 192 model/aid views in each of three viewport/theme combinations.
 - First independent xhigh review reported one P3 methods wording issue. A medium-effort agent corrected the distinction between verifier scores and independent optimality flags, and documented the constant-A diagnostic. A separate second xhigh review returned zero P0–P3 findings. Final pytest passed 250 tests. V1, original replay, story, mobile guides and accessibility theme smoke checks remained green.
+
+## PRISM Challenges v3
+
+- Opened feature PR #1. GitHub Actions passed the initial checks and the protocol commit f9dff49 before the final site and recordings were added. Renamed the evaluation series while preserving existing Python imports, URLs, frozen protocols and recorded evidence.
+- Fourteen initial checks passed for disjoint seeds, counterbalancing, hidden-shock isolation and synthetic selectors. The pinned local 7B run uses six new cases in each v2 domain.
+- Completed 12 generations and 108 rankings. Verified token counts and digests using both pinned 7B shards. No case kept a single plan throughout. Changes occurred in 15/36 fixed-order groups and 28/36 fixed-label groups. Generation and plurality each passed 3/12, checking passed 5/12 and full search passed 12/12.
+- Local pytest passed 266 tests. Chromium verified all 108 saved choices at widths 1280, 375 and 320, plus the episode 2 walkthrough. The static Python bundle was unchanged and all site scripts passed Node syntax checks.

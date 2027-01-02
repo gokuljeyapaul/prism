@@ -1,4 +1,4 @@
-"""Pinned CPU inference for Branch v2. Local GGUF weights only."""
+"""Pinned CPU inference for PRISM Challenges v2. Local GGUF weights only."""
 
 import argparse
 import hashlib
