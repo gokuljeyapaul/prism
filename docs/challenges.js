@@ -99,19 +99,29 @@
         ? "The model proposed it."
         : "The model did not propose it, so the checker could not select it.");
   }
+  function showChoice() {
+    display();
+    const controls = challenge.querySelector(".v3controls");
+    if (
+      controls.getBoundingClientRect().top < 0 ||
+      el("v3outcome").getBoundingClientRect().bottom > window.innerHeight
+    ) {
+      controls.scrollIntoView({ block: "start" });
+    }
+  }
   function reset() {
     previous = null;
     letterSet = rowSet = 0;
-    display();
+    showChoice();
   }
   pick.onchange = el("v3reset").onclick = reset;
   el("v3labels").onclick = () => {
     letterSet = (letterSet + 1) % 3;
-    display();
+    showChoice();
   };
   el("v3order").onclick = () => {
     rowSet = (rowSet + 1) % 3;
-    display();
+    showChoice();
   };
   const s = summary.passes;
   el("v3summary").textContent =
@@ -124,7 +134,7 @@
     " and the checker passed " +
     s.checker +
     ". Ties count as failures. These repeated votes are not independent trials.";
-  reset();
+  display();
   function openShared() {
     if (location.hash !== "#challenges-v3") return;
     el("scoresTab").click();

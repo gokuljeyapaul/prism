@@ -5,7 +5,13 @@ import os
 import shutil
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
+
+
+def assert_feedback_visible(page):
+    for selector in (".v3controls", "#v3change", "#v3pick", "#v3outcome"):
+        expect(page.locator(selector)).to_be_in_viewport(ratio=1)
+
 
 url = os.getenv("PRISM_DEMO_URL", "http://127.0.0.1:7900/")
 data = json.loads(Path("reports/challenges-v3/results.json").read_text())
@@ -16,18 +22,31 @@ with sync_playwright() as pw:
     page = browser.new_page(reduced_motion="reduce")
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(10000)
-    page.goto(url + "#challenges-v3")
-    assert page.is_visible("#v3case")
-    assert page.locator("#scoresTab").get_attribute("aria-pressed") == "true"
-    for width, theme in [(1280, "light"), (375, "dark"), (320, "contrast")]:
-        page.set_viewport_size({"width": width, "height": 750})
+    for width, height, theme in [
+        (1280, 750, "light"),
+        (375, 750, "dark"),
+        (320, 680, "contrast"),
+    ]:
+        page.set_viewport_size({"width": width, "height": height})
+        page.goto(url + "#challenges-v3")
+        assert page.is_visible("#v3case")
+        assert page.locator("#scoresTab").get_attribute("aria-pressed") == "true"
+        expect(page.locator("#challenges-v3 > summary")).to_be_in_viewport(ratio=1)
         page.select_option("#theme", theme)
         page.select_option("#v3case", "1")
         assert page.inner_text("#v3outcome").startswith("Fail")
+        assert_feedback_visible(page)
         page.click("#v3labels")
+        expect(page.locator("#v3labels")).to_be_focused()
         assert page.inner_text("#v3outcome").startswith("Pass")
+        assert_feedback_visible(page)
         page.click("#v3order")
+        expect(page.locator("#v3order")).to_be_focused()
+        assert_feedback_visible(page)
         page.click("#v3reset")
+        expect(page.locator("#v3reset")).to_be_focused()
+        assert_feedback_visible(page)
+        assert page.inner_text("#v3outcome").startswith("Fail")
         for i, case in enumerate(data["cases"]):
             page.select_option("#v3case", str(i))
             states = page.evaluate("""()=>{

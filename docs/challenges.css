@@ -47,6 +47,7 @@
 }
 .v3controls {
   align-items: end;
+  scroll-margin-top: 6px;
 }
 .v3controls label {
   min-width: 0;
