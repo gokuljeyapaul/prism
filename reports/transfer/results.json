@@ -1,0 +1,598 @@
+{
+  "freeze": "02eff9ca2888ce6831d0036fc96c94ad2ccf9a85",
+  "model": "Qwen2.5-14B-Instruct-Q4_K_M",
+  "sha256": "2b105a4722902660a8a4013169032afdf2c4fa1291761226ea31e35248cac964",
+  "summary": {
+    "n": 18,
+    "pass": {
+      "direct_first": 2,
+      "direct_checked": 6,
+      "FC_first": 2,
+      "FC_checked": 5,
+      "GC_first": 2,
+      "GC_checked": 8,
+      "FG_first": 2,
+      "FG_checked": 6,
+      "adaptive_first": 1,
+      "adaptive_checked": 7,
+      "hindsight": 9,
+      "exhaustive": 18
+    },
+    "paired": {
+      "direct_first": {
+        "both": 1,
+        "adaptive_only": 6,
+        "other_only": 1,
+        "neither": 10,
+        "p": 0.125
+      },
+      "direct_checked": {
+        "both": 4,
+        "adaptive_only": 3,
+        "other_only": 2,
+        "neither": 9,
+        "p": 1
+      },
+      "FG_checked": {
+        "both": 6,
+        "adaptive_only": 1,
+        "other_only": 0,
+        "neither": 11,
+        "p": 1
+      }
+    },
+    "uniform_checked_wins": 90,
+    "uniform_pairs": 270,
+    "routes": {
+      "FG": 8,
+      "FC": 7,
+      "GC": 3
+    },
+    "gold": {
+      "B": 2,
+      "A": 5,
+      "D": 6,
+      "F": 2,
+      "C": 2,
+      "E": 1
+    },
+    "prompt_tokens": {
+      "selector": 3052,
+      "direct": 2656,
+      "FG": 3460,
+      "FC": 3420,
+      "GC": 3396
+    },
+    "generated_tokens": 162
+  },
+  "domains": {
+    "one": {
+      "n": 6,
+      "pass": {
+        "direct_first": 0,
+        "direct_checked": 3,
+        "FC_first": 0,
+        "FC_checked": 3,
+        "GC_first": 0,
+        "GC_checked": 3,
+        "FG_first": 0,
+        "FG_checked": 3,
+        "adaptive_first": 0,
+        "adaptive_checked": 3,
+        "hindsight": 3,
+        "exhaustive": 6
+      },
+      "paired": {
+        "direct_first": {
+          "both": 0,
+          "adaptive_only": 3,
+          "other_only": 0,
+          "neither": 3,
+          "p": 0.25
+        },
+        "direct_checked": {
+          "both": 3,
+          "adaptive_only": 0,
+          "other_only": 0,
+          "neither": 3,
+          "p": 1
+        },
+        "FG_checked": {
+          "both": 3,
+          "adaptive_only": 0,
+          "other_only": 0,
+          "neither": 3,
+          "p": 1
+        }
+      },
+      "uniform_checked_wins": 30,
+      "uniform_pairs": 90,
+      "routes": {
+        "FG": 3,
+        "FC": 3
+      },
+      "gold": {
+        "B": 1,
+        "A": 3,
+        "D": 2
+      },
+      "prompt_tokens": {
+        "selector": 984,
+        "direct": 852,
+        "FG": 1126,
+        "FC": 1128,
+        "GC": 1126
+      },
+      "generated_tokens": 54
+    },
+    "three": {
+      "n": 6,
+      "pass": {
+        "direct_first": 1,
+        "direct_checked": 2,
+        "GC_first": 1,
+        "GC_checked": 3,
+        "FG_first": 1,
+        "FG_checked": 1,
+        "FC_first": 1,
+        "FC_checked": 1,
+        "adaptive_first": 1,
+        "adaptive_checked": 2,
+        "hindsight": 3,
+        "exhaustive": 6
+      },
+      "paired": {
+        "direct_first": {
+          "both": 1,
+          "adaptive_only": 1,
+          "other_only": 0,
+          "neither": 4,
+          "p": 1
+        },
+        "direct_checked": {
+          "both": 1,
+          "adaptive_only": 1,
+          "other_only": 1,
+          "neither": 3,
+          "p": 1
+        },
+        "FG_checked": {
+          "both": 1,
+          "adaptive_only": 1,
+          "other_only": 0,
+          "neither": 4,
+          "p": 1
+        }
+      },
+      "uniform_checked_wins": 30,
+      "uniform_pairs": 90,
+      "routes": {
+        "GC": 2,
+        "FC": 3,
+        "FG": 1
+      },
+      "gold": {
+        "F": 1,
+        "C": 1,
+        "E": 1,
+        "A": 1,
+        "D": 1,
+        "B": 1
+      },
+      "prompt_tokens": {
+        "selector": 1054,
+        "direct": 922,
+        "FG": 1195,
+        "FC": 1170,
+        "GC": 1167
+      },
+      "generated_tokens": 54
+    },
+    "two": {
+      "n": 6,
+      "pass": {
+        "direct_first": 1,
+        "direct_checked": 1,
+        "GC_first": 1,
+        "GC_checked": 2,
+        "FG_first": 1,
+        "FG_checked": 2,
+        "FC_first": 1,
+        "FC_checked": 1,
+        "adaptive_first": 0,
+        "adaptive_checked": 2,
+        "hindsight": 3,
+        "exhaustive": 6
+      },
+      "paired": {
+        "direct_first": {
+          "both": 0,
+          "adaptive_only": 2,
+          "other_only": 1,
+          "neither": 3,
+          "p": 1
+        },
+        "direct_checked": {
+          "both": 0,
+          "adaptive_only": 2,
+          "other_only": 1,
+          "neither": 3,
+          "p": 1
+        },
+        "FG_checked": {
+          "both": 2,
+          "adaptive_only": 0,
+          "other_only": 0,
+          "neither": 4,
+          "p": 1
+        }
+      },
+      "uniform_checked_wins": 30,
+      "uniform_pairs": 90,
+      "routes": {
+        "FG": 4,
+        "FC": 1,
+        "GC": 1
+      },
+      "gold": {
+        "D": 3,
+        "C": 1,
+        "A": 1,
+        "F": 1
+      },
+      "prompt_tokens": {
+        "selector": 1014,
+        "direct": 882,
+        "FG": 1139,
+        "FC": 1122,
+        "GC": 1103
+      },
+      "generated_tokens": 54
+    }
+  },
+  "criterion": false,
+  "cases": [
+    {
+      "domain": "one",
+      "seed": "5212328796153463760",
+      "route": "FG",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": false,
+        "FC_first": false,
+        "FC_checked": false,
+        "GC_first": false,
+        "GC_checked": false,
+        "FG_first": false,
+        "FG_checked": false,
+        "adaptive_first": false,
+        "adaptive_checked": false,
+        "hindsight": false,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "one",
+      "seed": "3103604040259166883",
+      "route": "FG",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": true,
+        "FC_first": false,
+        "FC_checked": true,
+        "FG_first": false,
+        "FG_checked": true,
+        "GC_first": false,
+        "GC_checked": true,
+        "adaptive_first": false,
+        "adaptive_checked": true,
+        "hindsight": true,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "one",
+      "seed": "1012209076610497298",
+      "route": "FC",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": false,
+        "GC_first": false,
+        "GC_checked": false,
+        "FG_first": false,
+        "FG_checked": false,
+        "FC_first": false,
+        "FC_checked": false,
+        "adaptive_first": false,
+        "adaptive_checked": false,
+        "hindsight": false,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "one",
+      "seed": "1184563947591551773",
+      "route": "FC",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": true,
+        "FG_first": false,
+        "FG_checked": true,
+        "GC_first": false,
+        "GC_checked": true,
+        "FC_first": false,
+        "FC_checked": true,
+        "adaptive_first": false,
+        "adaptive_checked": true,
+        "hindsight": true,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "one",
+      "seed": "6832262452129343071",
+      "route": "FG",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": false,
+        "FC_first": false,
+        "FC_checked": false,
+        "GC_first": false,
+        "GC_checked": false,
+        "FG_first": false,
+        "FG_checked": false,
+        "adaptive_first": false,
+        "adaptive_checked": false,
+        "hindsight": false,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "one",
+      "seed": "6949058781752183157",
+      "route": "FC",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": true,
+        "GC_first": false,
+        "GC_checked": true,
+        "FG_first": false,
+        "FG_checked": true,
+        "FC_first": false,
+        "FC_checked": true,
+        "adaptive_first": false,
+        "adaptive_checked": true,
+        "hindsight": true,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "three",
+      "seed": "2348445932267151077",
+      "route": "GC",
+      "pass": {
+        "direct_first": true,
+        "direct_checked": true,
+        "GC_first": false,
+        "GC_checked": true,
+        "FG_first": true,
+        "FG_checked": true,
+        "FC_first": true,
+        "FC_checked": true,
+        "adaptive_first": false,
+        "adaptive_checked": true,
+        "hindsight": true,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "three",
+      "seed": "4280681139386977742",
+      "route": "FC",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": false,
+        "FC_first": false,
+        "FC_checked": false,
+        "FG_first": false,
+        "FG_checked": false,
+        "GC_first": false,
+        "GC_checked": false,
+        "adaptive_first": false,
+        "adaptive_checked": false,
+        "hindsight": false,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "three",
+      "seed": "5805483679813337080",
+      "route": "FC",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": false,
+        "FC_first": false,
+        "FC_checked": false,
+        "GC_first": false,
+        "GC_checked": false,
+        "FG_first": false,
+        "FG_checked": false,
+        "adaptive_first": false,
+        "adaptive_checked": false,
+        "hindsight": false,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "three",
+      "seed": "1015210681961930882",
+      "route": "GC",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": false,
+        "GC_first": true,
+        "GC_checked": true,
+        "FG_first": false,
+        "FG_checked": false,
+        "FC_first": false,
+        "FC_checked": false,
+        "adaptive_first": true,
+        "adaptive_checked": true,
+        "hindsight": true,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "three",
+      "seed": "8356105373620686306",
+      "route": "FG",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": true,
+        "FG_first": false,
+        "FG_checked": false,
+        "GC_first": false,
+        "GC_checked": true,
+        "FC_first": false,
+        "FC_checked": false,
+        "adaptive_first": false,
+        "adaptive_checked": false,
+        "hindsight": true,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "three",
+      "seed": "1587169754534215795",
+      "route": "FC",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": false,
+        "FG_first": false,
+        "FG_checked": false,
+        "GC_first": false,
+        "GC_checked": false,
+        "FC_first": false,
+        "FC_checked": false,
+        "adaptive_first": false,
+        "adaptive_checked": false,
+        "hindsight": false,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "two",
+      "seed": "7040317407598225427",
+      "route": "FG",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": false,
+        "GC_first": false,
+        "GC_checked": false,
+        "FG_first": false,
+        "FG_checked": false,
+        "FC_first": false,
+        "FC_checked": false,
+        "adaptive_first": false,
+        "adaptive_checked": false,
+        "hindsight": false,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "two",
+      "seed": "4015310151125570190",
+      "route": "FG",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": false,
+        "FG_first": false,
+        "FG_checked": false,
+        "GC_first": false,
+        "GC_checked": false,
+        "FC_first": false,
+        "FC_checked": false,
+        "adaptive_first": false,
+        "adaptive_checked": false,
+        "hindsight": false,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "two",
+      "seed": "3659973306029228595",
+      "route": "FG",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": false,
+        "FG_first": false,
+        "FG_checked": true,
+        "FC_first": false,
+        "FC_checked": false,
+        "GC_first": false,
+        "GC_checked": false,
+        "adaptive_first": false,
+        "adaptive_checked": true,
+        "hindsight": true,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "two",
+      "seed": "5412619982522054853",
+      "route": "FC",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": false,
+        "FG_first": false,
+        "FG_checked": false,
+        "FC_first": false,
+        "FC_checked": false,
+        "GC_first": false,
+        "GC_checked": false,
+        "adaptive_first": false,
+        "adaptive_checked": false,
+        "hindsight": false,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "two",
+      "seed": "5710685893308252385",
+      "route": "FG",
+      "pass": {
+        "direct_first": true,
+        "direct_checked": true,
+        "FG_first": false,
+        "FG_checked": false,
+        "FC_first": false,
+        "FC_checked": false,
+        "GC_first": true,
+        "GC_checked": true,
+        "adaptive_first": false,
+        "adaptive_checked": false,
+        "hindsight": true,
+        "exhaustive": true
+      }
+    },
+    {
+      "domain": "two",
+      "seed": "6252708529317742929",
+      "route": "GC",
+      "pass": {
+        "direct_first": false,
+        "direct_checked": false,
+        "GC_first": false,
+        "GC_checked": true,
+        "FC_first": true,
+        "FC_checked": true,
+        "FG_first": true,
+        "FG_checked": true,
+        "adaptive_first": false,
+        "adaptive_checked": true,
+        "hindsight": true,
+        "exhaustive": true
+      }
+    }
+  ]
+}
