@@ -90,3 +90,8 @@
 - Local pytest passed 266 tests. Chromium verified all 108 saved choices at widths 1280, 375 and 320, plus the episode 2 walkthrough. The static Python bundle was unchanged and all site scripts passed Node syntax checks.
 - Fixed the offscreen episode 2 verdict. Episode changes, letter and row changes, and reset now scroll only when needed. Chromium passed tests/v3_smoke.py at 320×680, 375×750 and 1280×750, including the initial linked heading, full visibility of controls and feedback, retained button focus and all 108 saved layouts. Node syntax validation passed for docs/challenges.js.
 - After CI reported a clipped verdict, tightened spacing at widths up to 400px and shortened the plan key. Local Chromium passed all 108 layouts and full-visibility assertions at 1280×750, 375×750, 320×680 and 320×568. At 320×568 the episode 2 verdict ended at or above 528px across five local font settings. CI rerun pending.
+
+## HackOrbit video and adaptive transfer
+
+- Published the captioned three-minute submission at v0.3.0 from main 068c1d0. Downloaded both new assets and compared them byte for byte. The MP4 has 4,500 frames and 180 seconds of video and audio. It reuses the earlier Playwright capture for the five simulations and adds new v3 footage and local Kokoro narration.
+- Frozen routing design ead17d3. Three separately authored domain modules matched independent scoring implementations on all 18,000 development options. Four development checks passed. The final pre-sampling implementation spells out the tool labels and counts malformed answers as failures.

@@ -5,7 +5,7 @@ from random import Random
 
 LABELS = "ABCDEF"
 PAIRS = ("FG", "FC", "GC")
-SETTINGS = dict(seed=42, temperature=0, repeat_penalty=1.0)
+SETTINGS = {"seed": 42, "temperature": 0, "repeat_penalty": 1.0}
 HEADER = """Maximize gain minus cost among feasible options. All quantities are integers.
 """
 TASK = "Give your best and second-best options as two distinct letters, best first."
@@ -16,7 +16,9 @@ ROUTER = 'root ::= "FG" | "FC" | "GC"'
 
 def tools(values, pair):
     return "\n".join(
-        name + " A-F: " + " ".join(str(int(v["FGC".index(name)])) for v in values)
+        {"F": "Feasible (1=yes)", "G": "Gain", "C": "Cost"}[name]
+        + " A-F: "
+        + " ".join(str(int(v["FGC".index(name)])) for v in values)
         for name in pair
     )
 
@@ -36,18 +38,16 @@ def solve(evidence, values, infer, seed):
     order = list(PAIRS)
     Random(seed).shuffle(order)
     selector = infer(prefix + ROUTE + ", ".join(order), ROUTER)
-    selected = selector["text"]
-    if selected not in PAIRS:
-        raise ValueError(selected)
     arms = {}
     for k in ("direct", *order):
         aid = "" if k == "direct" else tools(values, k) + "\n"
         call = infer(prefix + aid + TASK, GRAMMAR)
         p = call["text"]
         if len(p) != 2 or len(set(p)) != 2 or not set(p) <= set(LABELS):
-            raise ValueError(p)
-        arms[k] = dict(call=call, first=p[0], checked=check(values, p))
-    return dict(selector=selector, arms=arms)
+            arms[k] = {"call": call, "first": None, "checked": None}
+            continue
+        arms[k] = {"call": call, "first": p[0], "checked": check(values, p)}
+    return {"selector": selector, "arms": arms}
 
 
 def controls(values):
